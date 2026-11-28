@@ -3,7 +3,7 @@
 
     // ===== CONFIGURATION =====
     const DAYS = 3;                     // refresh interval
-    const VERSION = 'v2026-01';         // change on deployment
+    const VERSION = 'v2026-11';         // change on deployment
     const STORAGE_KEY = 'siteCacheMeta';
 
     // =========================
