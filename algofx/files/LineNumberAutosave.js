@@ -19,17 +19,7 @@
 
         // Initialize
         updateLineNumbers();
-
-        // Theme toggle
-        function toggleTheme() {
-            const root = document.documentElement;
-            const currentTheme = root.getAttribute('data-theme');
-            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-            root.setAttribute('data-theme', newTheme);
-            document.getElementById('themeIcon').textContent = newTheme === 'light' ? '☀️' : '🌙';
-        }
-
-  // ============================================
+// ============================================
 // AUTO-SAVE SYSTEM
 // ============================================
 

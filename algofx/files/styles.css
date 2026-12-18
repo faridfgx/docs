@@ -27,6 +27,7 @@
 
     --text-main: #e5e7eb;
     --text-muted: #94a3b8;
+    --text-dim: #94a3b8;
     --text-title: #f8fafc;
 
     --accent-primary: #3b82f6;
@@ -54,6 +55,7 @@
 
     --text-main: #1e293b;
     --text-muted: #64748b;
+    --text-dim: #64748b;
     --text-title: #0f172a;
 
     --accent-primary: #3b82f6;
@@ -1488,7 +1490,7 @@ html[data-theme="dark"] .autocomplete-item.active {
 .app-subtitle {
     margin: 2px 0 0 0;
     font-size: 14px;
-    color: #6b7280; /* subtle professional gray */
+    color: var(--text-muted);
 }
 /* ===== LOGIN MODAL ===== */
 .login-modal {
@@ -1807,8 +1809,8 @@ html[data-theme="dark"] .autocomplete-item.active {
     padding: 18px 14px;
     border-radius: 10px;
 
-    border: 1px solid #e5e7eb;
-    background: #ffffff;
+    border: 1px solid var(--border-soft);
+    background: var(--bg-panel);
 
     display: flex;
     flex-direction: column;
@@ -1826,19 +1828,19 @@ html[data-theme="dark"] .autocomplete-item.active {
 .plan-title {
     font-size: 14px;
     font-weight: 600;
-    color: #111827;
+    color: var(--text-main);
 }
 
 /* Price */
 .plan-price {
     font-size: 16px;
     font-weight: 700;
-    color: #374151;
+    color: var(--text-muted);
 }
 
 /* Hover */
 .plan-card:hover {
-    border-color: #cbd5e1;
+    border-color: var(--border-strong);
 }
 
 /* Selected state */
@@ -1848,12 +1850,12 @@ html[data-theme="dark"] .autocomplete-item.active {
 
 /* Featured (Lifetime) subtle emphasis */
 .plan-card.featured {
-    border: 1px solid #d1d5db;
-    background: #fafafa;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-editor);
 }
 
 .plan-card.featured .plan-price {
-    color: #111827;
+    color: var(--text-main);
 }
 /* ── Modals hidden by default ─────────────────────────── */
 .login-modal,

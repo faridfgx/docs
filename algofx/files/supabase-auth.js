@@ -396,12 +396,13 @@ async function logout() {
 
 function renderUI() {
   const isPro = hasValidLicense();
-  const show  = (id, v) => { const el = document.getElementById(id); if (el) el.style.display = v ? 'inline-block' : 'none'; };
+  const show  = (id, v) => document.querySelectorAll(`#${id}`).forEach(el => { el.style.display = v ? '' : 'none'; });
 
   show('cloudSaveBtn', isPro);
   show('cloudLoadBtn', isPro);
   show('logoutBtn',    !!currentUser);
   show('loginMenuBtn', !isPro);
+  show('loginMobileBtn', !isPro);
 
   const badge = document.getElementById('proBadge');
   if (badge) {

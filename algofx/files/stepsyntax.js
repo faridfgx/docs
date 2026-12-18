@@ -25,42 +25,6 @@ function confirmDownload() {
     document.body.removeChild(link);
 }
 
-/* ===============================
-   THEME TOGGLE (LIGHT / DARK)
-   =============================== */
-
-function toggleTheme() {
-    const root = document.documentElement;
-    const themeIcon = document.getElementById("themeIcon");
-    if (!themeIcon) return;
-
-    const currentTheme = root.getAttribute("data-theme") || "dark";
-    const nextTheme = currentTheme === "dark" ? "light" : "dark";
-
-    root.setAttribute("data-theme", nextTheme);
-    themeIcon.textContent = nextTheme === "light" ? "☀️" : "🌙";
-    localStorage.setItem("theme", nextTheme);
-}
-
-/* ===============================
-   LOAD SAVED THEME (EARLY)
-   =============================== */
-
-(function loadTheme() {
-    const savedTheme = localStorage.getItem("theme") || "dark";
-    const root = document.documentElement;
-
-    root.setAttribute("data-theme", savedTheme);
-
-    // Update icon after DOM is ready
-    document.addEventListener("DOMContentLoaded", () => {
-        const themeIcon = document.getElementById("themeIcon");
-        if (themeIcon) {
-            themeIcon.textContent = savedTheme === "light" ? "☀️" : "🌙";
-        }
-    });
-})();
-
 function showStepUI() {
     document.getElementById('variablePanel').style.display = 'block';
     document.getElementById('nextStepBtn').style.display = 'inline-block';
@@ -78,12 +42,14 @@ function hideStepUI() {
 let stepMode = false;
 let stepPaused = false;
 let stepResolve = null;
+let executionCancelled = false;
 let currentLineIndex = -1;
 let processedLines = [];
 let previousVariables = {};
 
 // Initialize step-by-step execution
 async function runStepByStep() {
+    executionCancelled = false;
     showStepUI(); 
     stepMode = true;
     stepPaused = true;
@@ -103,6 +69,7 @@ async function runStepByStep() {
 
 // Stop step-by-step execution
 function stopStepExecution() {
+    executionCancelled = true;
     stepMode = false;
     stepPaused = false;
     currentLineIndex = -1;
@@ -210,6 +177,7 @@ async function executeLines(lines, start, end) {
     let i = start;
     
     while (i <= end) {
+        if (executionCancelled) throw new Error('EXECUTION_CANCELLED');
         let line = lines[i].trim();
         
         if (!line || line.startsWith('//')) {
@@ -221,6 +189,7 @@ async function executeLines(lines, start, end) {
         if (stepMode) {
             await waitForStep(i);
         }
+        if (executionCancelled) throw new Error('EXECUTION_CANCELLED');
         
         // Assignment
         if (line.includes('<-')) {
@@ -313,6 +282,7 @@ async function executeLines(lines, start, end) {
             const loopEnd = findBlockEnd(lines, i, 'tantque', 'fintantque');
             
             while (true) {
+                if (executionCancelled) throw new Error('EXECUTION_CANCELLED');
                 const result = evaluateExpression(condition);
                 if (typeof result !== 'boolean') {
                     throw new Error(`La condition doit être booléenne, reçu: ${typeof result}`);
@@ -342,6 +312,10 @@ async function executeLines(lines, start, end) {
             const start = evaluateExpression(match[2]);
             const end = evaluateExpression(match[3]);
             const step = match[4] ? evaluateExpression(match[4]) : 1;
+
+            if (step === 0) {
+                throw new Error('Le pas de la boucle doit être différent de zéro');
+            }
             
             if (!Number.isInteger(start) || !Number.isInteger(end) || !Number.isInteger(step)) {
                 throw new Error(`Les bornes de boucle doivent être des entiers`);
@@ -350,6 +324,7 @@ async function executeLines(lines, start, end) {
             const loopEnd = findBlockEnd(lines, i, 'pour', 'finpour');
             
             for (let val = start; step > 0 ? val <= end : val >= end; val += step) {
+                if (executionCancelled) throw new Error('EXECUTION_CANCELLED');
                 variables[varName] = val;
                 try {
                     await executeLines(lines, i + 1, loopEnd - 1);

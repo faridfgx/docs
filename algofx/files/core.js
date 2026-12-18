@@ -771,6 +771,7 @@ function lowercasePreservingStrings(code) {
 }
 
 async function runAlgorithm() {
+    executionCancelled = false;
 	if (!stepMode) {
     hideStepUI();
 }
@@ -889,7 +890,7 @@ async function runAlgorithm() {
         print('\n=== Terminé ===', 'success');
         
     } catch (e) {
-        if (e.message !== 'BREAK') {
+        if (e.message !== 'BREAK' && e.message !== 'EXECUTION_CANCELLED') {
             print(`\n❌ Erreur: ${e.message}`, 'error');
         }
     }
