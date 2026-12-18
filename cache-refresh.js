@@ -2,8 +2,8 @@
     'use strict';
 
     // ===== CONFIGURATION =====
-    const DAYS = 3;                     // refresh interval
-    const VERSION = 'v2026-11';         // change on deployment
+    const DAYS = 5;                     // refresh interval
+    const VERSION = 'v2026-12';         // change on deployment
     const STORAGE_KEY = 'siteCacheMeta';
 
     // =========================
