@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>اقتراح تحسينات الموقع - وثائق أستاذ المعلوماتية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
     <style>
         * {
             margin: 0;
@@ -12,8 +16,8 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Noto Sans Arabic', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
             min-height: 100vh;
             padding: 20px;
         }
@@ -29,9 +33,9 @@
         }
 
         .header {
-            background: linear-gradient(135deg, #2196F3, #21CBF3);
+            background: linear-gradient(135deg, #1e40af, #06b6d4);
             color: white;
-            padding: 40px 30px;
+            padding: 96px 30px 40px;
             text-align: center;
             position: relative;
             overflow: hidden;
@@ -134,10 +138,15 @@
         select:focus,
         textarea:focus {
             outline: none;
-            border-color: #2196F3;
+            border-color: #3b82f6;
             background: white;
-            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
             transform: translateY(-2px);
+        }
+
+        :where(a, button, input, select, textarea):focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 3px;
         }
 
         textarea {
@@ -156,7 +165,7 @@
         .checkbox-group input[type="checkbox"] {
             width: 20px;
             height: 20px;
-            accent-color: #2196F3;
+            accent-color: #1e40af;
         }
 
         .checkbox-group label {
@@ -168,7 +177,7 @@
         .submit-btn {
             width: 100%;
             padding: 18px;
-            background: linear-gradient(135deg, #2196F3, #21CBF3);
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
             color: white;
             border: none;
             border-radius: 10px;
@@ -182,7 +191,7 @@
 
         .submit-btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(33, 150, 243, 0.4);
+            box-shadow: 0 10px 25px rgba(30, 64, 175, 0.28);
         }
 
         .submit-btn:active {
@@ -208,15 +217,15 @@
         }
 
         .form-note {
-            background: #e3f2fd;
+            background: #eff6ff;
             padding: 20px;
             border-radius: 10px;
             margin-bottom: 25px;
-            border-right: 4px solid #2196F3;
+            border-right: 4px solid #3b82f6;
         }
 
         .form-note h3 {
-            color: #1976D2;
+            color: #1e40af;
             margin-bottom: 10px;
         }
 
@@ -236,11 +245,11 @@
             }
 
             .header {
-                padding: 30px 20px;
+                padding: 88px 20px 30px;
             }
 
             .header h1 {
-                font-size: 2em;
+                font-size: 1.7em;
             }
 
             .form-container {
@@ -248,10 +257,21 @@
             }
 
             .return-btn {
-                top: 15px;
-                right: 15px;
-                padding: 10px 20px;
-                font-size: 12px;
+                top: 12px;
+                right: 12px;
+                padding: 8px 14px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
             }
         }
 

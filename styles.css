@@ -1,6 +1,7 @@
 /* ===== CSS RESET AND VARIABLES ===== */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 * {
@@ -11,6 +12,7 @@ html {
 
 :root {
     --primary-color: #1e40af;
+    --primary-hover: #1d4ed8;
     --secondary-color: #3b82f6;
     --accent-color: #06b6d4;
     --success-color: #10b981;
@@ -41,6 +43,26 @@ body {
     direction: rtl;
     color: var(--gray-900);
     line-height: 1.6;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid var(--secondary-color);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 .container {
@@ -851,7 +873,7 @@ span .emoji {
     left: 30px;
     width: 50px;
     height: 50px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     color: white;
     border: none;
     border-radius: 50%;
@@ -879,7 +901,7 @@ span .emoji {
 .back-to-top:hover {
     transform: translateY(-3px);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    background: linear-gradient(135deg, var(--primary-hover), var(--primary-color));
 }
 
 /* ===== JUMP BUTTONS ===== */
@@ -1035,30 +1057,6 @@ span .emoji {
     transform: translateY(-1px);
 }
 
-.guide-buttons .notice-button-header:nth-child(1) {
-    background: linear-gradient(135deg, #10b981, #059669);
-}
-
-.guide-buttons .notice-button-header:nth-child(1):hover {
-    background: linear-gradient(135deg, #059669, #047857);
-}
-
-.guide-buttons .notice-button-header:nth-child(3) {
-    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
-}
-
-.guide-buttons .notice-button-header:nth-child(3):hover {
-    background: linear-gradient(135deg, #7c3aed, #6d28d9);
-}
-
-.guide-buttons .notice-button-header:nth-child(5) {
-    background: linear-gradient(135deg, #f59e0b, #d97706);
-}
-
-.guide-buttons .notice-button-header:nth-child(5):hover {
-    background: linear-gradient(135deg, #d97706, #b45309);
-}
-
 /* ===== NOTICE MODAL ===== */
 .notice-modal {
     position: fixed;
@@ -1134,7 +1132,7 @@ span .emoji {
 }
 
 .notice-button-header {
-    background: var(--error-color);
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     color: var(--white);
     border: none;
     padding: 0.75rem 1.5rem;
@@ -1144,12 +1142,13 @@ span .emoji {
     font-weight: 600;
     box-shadow: var(--shadow-lg);
     margin-top: 1rem;
-    animation: pulse 2s infinite;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .notice-button-header:hover {
-    background: #dc2626;
+    background: linear-gradient(135deg, var(--primary-hover), var(--primary-color));
     transform: translateY(-2px);
+    box-shadow: var(--shadow-xl);
 }
 
 @keyframes pulse {
@@ -1467,7 +1466,7 @@ span .emoji {
 
         .suggestion-btn {
             display: inline-block;
-            background: linear-gradient(45deg, #f39c12, #e67e22);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
             color: white;
             padding: 10px 15px;
             border-radius: 20px;
@@ -1489,8 +1488,8 @@ span .emoji {
 
         .suggestion-btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(243, 156, 18, 0.4);
-            background: linear-gradient(45deg, #e67e22, #d35400);
+            box-shadow: var(--shadow-lg);
+            background: linear-gradient(135deg, var(--primary-hover), var(--primary-color));
             border-color: rgba(255, 255, 255, 0.2);
         }
 
@@ -1688,9 +1687,9 @@ span .emoji {
     top: 0;
     left: 0;
     right: 0;
-    background: rgba(255, 255, 255, 0.95);
+    background: rgb(255 255 255 / 0.96);
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid var(--gray-200);
     z-index: 1000;
     padding: 0 20px;
     box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
@@ -1710,7 +1709,7 @@ span .emoji {
 .nav-brand {
     font-size: 1.2em;
     font-weight: bold;
-    color: #333;
+    color: var(--gray-800);
     text-decoration: none;
     display: inline-flex;
     align-items: center;
@@ -1718,14 +1717,14 @@ span .emoji {
 
     /* Button-like styles */
     padding: 6px 12px;
-    background-color: #f5f5f5;
-    border: 1px solid #ddd;
-    border-radius: 6px;
+    background-color: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
     transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .nav-brand:hover {
-    background-color: #e9ecef;
+    background-color: var(--gray-100);
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
@@ -1734,7 +1733,7 @@ span .emoji {
 }
 
 .nav-toggle {
-    background: #667eea;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     color: white;
     border: none;
     padding: 8px 16px;
@@ -1750,7 +1749,7 @@ span .emoji {
 }
 
 .nav-toggle:hover {
-    background: #5a6fd8;
+    background: linear-gradient(135deg, var(--primary-hover), var(--primary-color));
 }
 
 .nav-toggle:active {
@@ -1761,7 +1760,7 @@ span .emoji {
     position: absolute;
     top: 100%;
     left: 0;
-    background: white;
+    background: var(--white);
     min-width: 300px;
     max-height: 70vh;
     overflow-y: auto;
@@ -1771,7 +1770,7 @@ span .emoji {
     visibility: hidden;
     transform: translateY(-10px);
     transition: all 0.3s ease;
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--gray-200);
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
@@ -1787,9 +1786,9 @@ span .emoji {
 .dropdown-item {
     display: block;
     padding: 12px 16px;
-    color: #333;
+    color: var(--gray-800);
     text-decoration: none;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid var(--gray-100);
     transition: background 0.2s ease;
     display: flex;
     align-items: center;
@@ -1803,12 +1802,12 @@ span .emoji {
 }
 
 .dropdown-item:hover {
-    background: #f8f9ff;
-    color: #667eea;
+    background: var(--gray-50);
+    color: var(--primary-color);
 }
 
 .dropdown-item:active {
-    background: #e8ebff;
+    background: var(--gray-100);
 }
 
 .dropdown-item .icon {

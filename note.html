@@ -64,8 +64,6 @@
     <link rel="dns-prefetch" href="//www.mediafire.com">
     
     <!-- Fonts -->
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
     
@@ -199,7 +197,7 @@ window.addEventListener("load", function() {
     align-items: center;
     padding: 24px 30px;
     border-bottom: 2px solid #e5e7eb;
-    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
     border-radius: 16px 16px 0 0;
 }
 
@@ -243,7 +241,7 @@ window.addEventListener("load", function() {
     padding: 16px;
     border: 2px solid #e5e7eb;
     border-radius: 12px;
-    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    font-family: inherit;
     font-size: 1em;
     line-height: 1.8;
     resize: vertical;
@@ -254,9 +252,9 @@ window.addEventListener("load", function() {
 
 .prompt-textarea:focus {
     outline: none;
-    border-color: #8b5cf6;
+    border-color: #3b82f6;
     background: white;
-    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
 }
 
 .prompt-editor-footer {
@@ -271,7 +269,7 @@ window.addEventListener("load", function() {
 .btn-primary {
     flex: 1;
     padding: 14px 24px;
-    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
     color: white;
     border: none;
     border-radius: 10px;
@@ -279,13 +277,13 @@ window.addEventListener("load", function() {
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s;
-    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+    box-shadow: 0 4px 15px rgba(30, 64, 175, 0.25);
 }
 
 .btn-primary:hover {
-    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+    box-shadow: 0 6px 20px rgba(30, 64, 175, 0.3);
 }
 
 .btn-primary:active {
@@ -377,7 +375,7 @@ window.addEventListener("load", function() {
 }
 </style>
 </head>
-<body data-page="sub">
+<body class="note-builder-page" data-page="sub">
 <nav class="navbar">
     <div class="nav-content">
         <a href="index.html" class="nav-brand">
@@ -481,9 +479,9 @@ window.addEventListener("load", function() {
     </div>
 </nav>
 
-<div class="container">
-    <div class="container">
-        <div class="header">
+<div class="note-builder-container">
+    <div class="note-builder-container">
+        <div class="note-builder-header">
             <h1>نظام بناء المذكرات التعاوني</h1>
             <p>شارك في بناء مذكرات دروس شاملة مع زملائك الأساتذة</p>
             <button class="btn" onclick="showCreateModal()">+ إنشاء مذكرة جديدة</button>
@@ -512,11 +510,11 @@ window.addEventListener("load", function() {
     <!-- Create/Edit Modal -->
 <div id="createModal" class="modal">
     <div class="modal-content">
-        <button class="close-btn" onclick="closeCreateModal()">×</button>
+        <button class="note-builder-close-btn" onclick="closeCreateModal()">×</button>
         <h2 style="margin-bottom: 30px; color: #333;">إنشاء مذكرة درس جديدة</h2>
 
         <div class="form-grid">
-            <div class="form-group">
+            <div class="note-builder-form-group">
                 <label>المجال التعلمي</label>
                 <select id="area" onchange="updateUnits()" required>
                     <option value="">اختر المجال</option>
@@ -527,14 +525,14 @@ window.addEventListener("load", function() {
                 </select>
             </div>
 
-            <div class="form-group">
+            <div class="note-builder-form-group">
                 <label>الوحدة التعلمية</label>
                 <select id="unit" onchange="autoFillCurriculumData()" required>
                     <option value="">اختر المجال أولاً</option>
                 </select>
             </div>
 
-            <div class="form-group">
+            <div class="note-builder-form-group">
                 <label>الشعبة</label>
                 <div class="radio-group">
                     <label>
@@ -548,7 +546,7 @@ window.addEventListener("load", function() {
                 </div>
             </div>
 
-            <div class="form-group">
+            <div class="note-builder-form-group">
                 <label>نوع المذكرة</label>
                 <div class="radio-group">
                     <label>
@@ -580,7 +578,7 @@ window.addEventListener("load", function() {
             id="generateWithAI" 
             class="btn" 
             onclick="generateLessonPlanWithAI()" 
-            style="background: #8b5cf6; border: none; flex: 2; min-width: 200px; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);"
+            style="background: #3b82f6; border: none; flex: 2; min-width: 200px; box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);"
             disabled>
              إقراح المحتوى
         </button>
@@ -590,36 +588,36 @@ window.addEventListener("load", function() {
     </p>
 </div>
 
-        <div class="form-group">
+        <div class="note-builder-form-group">
             <label>عنوان ورقم المذكرة</label>
             <input type="text" id="lessonName" placeholder="أدخل عنوان المذكرة" required>
         </div>
 
         <!-- الحقول الجديدة -->
         <div class="form-grid">
-            <div class="form-group">
+            <div class="note-builder-form-group">
                 <label>الوسائل المستخدمة</label>
                 <textarea id="usedResources" placeholder="أدخل الوسائل المستخدمة في الدرس"></textarea>
             </div>
 
-            <div class="form-group">
+            <div class="note-builder-form-group">
                 <label>المدة</label>
                 <input type="text" id="lessonDuration" placeholder="مثال: 1 ساعة">
             </div>
 
-            <div class="form-group">
+            <div class="note-builder-form-group">
                 <label>الاستراتيجيات المستعملة</label>
                 <textarea id="usedStrategies" placeholder="أدخل الاستراتيجيات المستعملة"></textarea>
             </div>
         </div>
 
         <div class="form-grid">
-            <div class="form-group">
+            <div class="note-builder-form-group">
                 <label>الأهداف التعلمية</label>
                 <textarea id="objectives" placeholder="أدخل الأهداف التعلمية" style="transition: background-color 0.3s ease;"></textarea>
             </div>
 
-            <div class="form-group">
+            <div class="note-builder-form-group">
                 <label>الكفاءة المستهدفة</label>
                 <textarea id="competency" placeholder="أدخل الكفاءة المستهدفة" style="transition: background-color 0.3s ease;"></textarea>
             </div>
@@ -673,7 +671,7 @@ window.addEventListener("load", function() {
     <!-- Detail Modal -->
     <div id="detailModal" class="modal">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeDetailModal()">×</button>
+            <button class="note-builder-close-btn" onclick="closeDetailModal()">×</button>
             <div id="detailContent"></div>
         </div>
     </div>
@@ -681,16 +679,16 @@ window.addEventListener("load", function() {
     <!-- Print Info Modal -->
 <div id="printInfoModal" class="modal">
     <div class="modal-content" style="max-width: 500px;">
-        <button class="close-btn" onclick="closePrintInfoModal()">×</button>
+        <button class="note-builder-close-btn" onclick="closePrintInfoModal()">×</button>
         <h2 style="margin-bottom: 30px; color: #333;">معلومات الطباعة</h2>
         
-        <div class="form-group">
+        <div class="note-builder-form-group">
             <label>اسم الأستاذ</label>
             <input type="text" id="teacherName" list="teacherList" placeholder="أدخل اسم الأستاذ" required>
             <datalist id="teacherList"></datalist>
         </div>
         
-        <div class="form-group">
+        <div class="note-builder-form-group">
             <label>اسم الثانوية</label>
             <input type="text" id="schoolName" list="schoolList" placeholder="أدخل اسم الثانوية" required>
             <datalist id="schoolList"></datalist>
@@ -711,11 +709,11 @@ window.addEventListener("load", function() {
             <button type="button" class="prompt-close-btn" onclick="closePromptEditor()">×</button>
         </div>
         <div class="prompt-editor-body">
-            <div class="form-group">
+            <div class="note-builder-form-group">
                 <label>نص الطلب الذي سيتم إرساله إلى AI:</label>
                 <textarea id="promptEditor" rows="20" class="prompt-textarea"></textarea>
             </div>
-            <div class="form-group">
+            <div class="note-builder-form-group">
                 <small style="color: #666;">
                     💡 يمكنك تعديل النص حسب احتياجاتك. المتغيرات مثل ${area} سيتم استبدالها تلقائياً بالقيم المحددة.
                 </small>
@@ -833,9 +831,9 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-<div id="loadingOverlay">
+<div id="loadingOverlay" role="dialog" aria-modal="true" aria-live="polite" aria-label="جار إنشاء خطة الدرس">
   <div class="loader-box">
-    <div class="spinner"></div>
+    <div class="loading-spinner" aria-hidden="true"></div>
     <p>⏳ جاري إنشاء خطة الدرس بواسطة الذكاء الاصطناعي...</p>
   </div>
 </div>
@@ -955,7 +953,6 @@ document.addEventListener('DOMContentLoaded', function () {
 <script src="navigation.js"></script>
 <script src="footer.js"></script>
 <script src="main.js" defer></script>
-<script src="popup.js" defer></script>
 
 </body>
 

@@ -278,41 +278,38 @@ async function showEditModal(plan) {
     tbody.innerHTML = '';
     
     if (plan.table_data && plan.table_data.length > 0) {
-plan.table_data.forEach(row => {
-    tableRows += `
-        <tr>
-            <td style="font-weight: bold;">${row.situation || ''}</td>
-            <td><div class="formatted-text">${row.resources || ''}</div></td>
-            <td><div class="formatted-text">${row.teacherRole || ''}</div></td>
-            <td><div class="formatted-text">${row.studentRole || ''}</div></td>
-            <td>${row.bloomLevel || ''}</td>
-            <td><div class="formatted-text">${row.evaluation || ''}</div></td>
-            <td style="text-align: center;">${row.duration || ''}</td>
-        </tr>
-    `;
-});
+        plan.table_data.forEach(row => {
+            const tr = document.createElement('tr');
+            const fields = [
+                ['situation', 'input'],
+                ['resources', 'textarea'],
+                ['teacherRole', 'textarea'],
+                ['studentRole', 'textarea'],
+                ['bloomLevel', 'input'],
+                ['evaluation', 'textarea'],
+                ['duration', 'input']
+            ];
 
-    fields.forEach(f => {
-        const td = document.createElement('td');
-        const el = document.createElement(f.tag);
-        el.dataset.field = f.field;
-        el.value = f.value;
-        if (f.placeholder) el.placeholder = f.placeholder;
-        td.appendChild(el);
-        tr.appendChild(td);
-    });
+            fields.forEach(([field, tag]) => {
+                const td = document.createElement('td');
+                const input = document.createElement(tag);
+                input.dataset.field = field;
+                input.value = row[field] || '';
+                if (field === 'duration') input.placeholder = '????: 10';
+                td.appendChild(input);
+                tr.appendChild(td);
+            });
 
-    const deleteTd = document.createElement('td');
-    deleteTd.style.textAlign = 'center';
-    const delBtn = document.createElement('button');
-    delBtn.className = 'btn-danger';
-    delBtn.textContent = '✕';
-    delBtn.onclick = () => removeTableRow(delBtn);
-    deleteTd.appendChild(delBtn);
-    tr.appendChild(deleteTd);
-
-    tbody.appendChild(tr);
-});
+            const deleteTd = document.createElement('td');
+            deleteTd.style.textAlign = 'center';
+            const deleteButton = document.createElement('button');
+            deleteButton.className = 'btn-danger';
+            deleteButton.textContent = '?';
+            deleteButton.onclick = () => removeTableRow(deleteButton);
+            deleteTd.appendChild(deleteButton);
+            tr.appendChild(deleteTd);
+            tbody.appendChild(tr);
+        });
     } else {
         addTableRow();
     }

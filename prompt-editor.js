@@ -161,7 +161,7 @@ async function executeAIGeneration(promptText) {
     const aiButton = document.getElementById('generateWithAI');
     aiButton.disabled = true;
     aiButton.textContent = '⏳ جاري الإنشاء...';
-    aiButton.classList.add('loading');
+    aiButton.classList.add('is-generating');
     document.getElementById("loadingOverlay").style.display = "flex";
 
     try {
@@ -234,7 +234,7 @@ async function executeAIGeneration(promptText) {
         
         aiButtonUsed = true;
         updateAIButtonState();
-        aiButton.classList.remove('loading');
+        aiButton.classList.remove('is-generating');
         aiButton.classList.add('success');
         document.getElementById("loadingOverlay").style.display = "none";
         showToast("✓ تم إنشاء خطة الدرس بنجاح بواسطة AI!");
@@ -244,7 +244,7 @@ async function executeAIGeneration(promptText) {
         showToast("حدث خطأ أثناء إنشاء خطة الدرس: " + error.message);
         aiButton.disabled = false;
         aiButton.textContent = '🤖 إنشاء بواسطة AI';
-        aiButton.classList.remove('loading');
+        aiButton.classList.remove('is-generating');
         document.getElementById("loadingOverlay").style.display = "none";
     }
 }
