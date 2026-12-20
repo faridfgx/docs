@@ -1,0 +1,411 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220">
+  <defs>
+    <!-- Studio Lighting & Material Gradients -->
+    <linearGradient id="aluTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="aluFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="aluSide" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="rackTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="rackFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="45%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="rackSide" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090f1c"/>
+    </linearGradient>
+    <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="screenBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f294a"/>
+      <stop offset="50%" stop-color="#0b1e38"/>
+      <stop offset="100%" stop-color="#06101f"/>
+    </linearGradient>
+    <linearGradient id="glassGlare" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="accentBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="55%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="globeGrad" x1="0.25" y1="0.15" x2="0.85" y2="0.9">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="35%" stop-color="#2563eb"/>
+      <stop offset="80%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="pcbGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="50%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#022c22"/>
+    </linearGradient>
+    <linearGradient id="goldPin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="50%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#a16207"/>
+    </linearGradient>
+    <linearGradient id="paperSheet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="coaxCable" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="45%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#0f172a" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.22"/>
+    </filter>
+    <filter id="ledGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="1.8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- 1. Desktop PC -->
+    <symbol id="pc" viewBox="0 0 320 220">
+      <ellipse cx="160" cy="196" rx="108" ry="14" fill="url(#floorShadow)"/>
+      <g filter="url(#drop)">
+        <!-- Aluminum Stand -->
+        <path d="M143 145h34l6 34h-46z" fill="url(#aluSide)" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M115 178h90a4 4 0 0 1 4 4v3a3 3 0 0 1-3 3H114a3 3 0 0 1-3-3v-3a4 4 0 0 1 4-4z" fill="url(#aluFront)" stroke="#64748b" stroke-width="1.5"/>
+        <!-- Monitor Chassis -->
+        <rect x="64" y="24" width="192" height="126" rx="10" fill="url(#bezel)" stroke="#475569" stroke-width="2"/>
+        <!-- Bottom Aluminum Chin -->
+        <path d="M65 132h190v8a9 9 0 0 1-9 9H74a9 9 0 0 1-9-9z" fill="url(#aluFront)"/>
+        <circle cx="242" cy="140.5" r="2.2" fill="#22c55e" filter="url(#ledGlow)"/>
+        <rect x="152" y="139" width="16" height="3" rx="1.5" fill="#64748b" opacity="0.6"/>
+        <!-- Display Panel -->
+        <rect x="72" y="32" width="176" height="94" rx="4" fill="url(#screenBg)"/>
+        <!-- Mock Desktop UI -->
+        <rect x="84" y="42" width="96" height="62" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.45"/>
+        <path d="M84 51h96" stroke="#334155" stroke-width="1"/>
+        <circle cx="91" cy="46.5" r="1.8" fill="#ef4444"/>
+        <circle cx="97" cy="46.5" r="1.8" fill="#f59e0b"/>
+        <circle cx="103" cy="46.5" r="1.8" fill="#22c55e"/>
+        <path d="M94 88l18-16 14 10 20-20 18 14" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M94 88l18-16 14 10 20-20 18 14v10H94z" fill="url(#accentBlue)" opacity="0.25"/>
+        <!-- Side Telemetry Card -->
+        <rect x="188" y="42" width="48" height="62" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <rect x="195" y="50" width="34" height="5" rx="2" fill="#38bdf8" opacity="0.75"/>
+        <rect x="195" y="61" width="24" height="4" rx="2" fill="#64748b"/>
+        <rect x="195" y="70" width="30" height="4" rx="2" fill="#64748b"/>
+        <rect x="195" y="85" width="34" height="10" rx="2.5" fill="#22c55e" opacity="0.85"/>
+        <!-- Taskbar -->
+        <rect x="72" y="116" width="176" height="10" fill="#091322" opacity="0.85"/>
+        <rect x="132" y="119" width="56" height="4" rx="2" fill="#475569"/>
+        <!-- Glass Reflection -->
+        <path d="M72 32h110L125 126H72z" fill="url(#glassGlare)"/>
+      </g>
+    </symbol>
+
+    <!-- 2. Ultrabook Laptop -->
+    <symbol id="laptop" viewBox="0 0 320 220">
+      <ellipse cx="160" cy="190" rx="126" ry="14" fill="url(#floorShadow)"/>
+      <g filter="url(#drop)">
+        <!-- Lid / Screen Assembly -->
+        <rect x="74" y="24" width="172" height="114" rx="9" fill="url(#bezel)" stroke="#475569" stroke-width="2"/>
+        <rect x="81" y="31" width="158" height="98" rx="4" fill="url(#screenBg)"/>
+        <!-- Screen Content -->
+        <rect x="92" y="41" width="136" height="72" rx="4" fill="#132238" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <path d="M102 53h42M102 62h68M102 71h52M102 80h78" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+        <circle cx="206" cy="70" r="14" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="62 26"/>
+        <path d="M81 31h95L125 129H81z" fill="url(#glassGlare)"/>
+        <!-- Hinge -->
+        <rect x="108" y="135" width="104" height="5" rx="2" fill="#1e293b"/>
+        <!-- Unibody Base -->
+        <path d="M74 138h172l34 40c2 2.5 0 5-4 5H44c-4 0-6-2.5-4-5z" fill="url(#aluTop)" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M40 183h240v4a3 3 0 0 1-3 3H43a3 3 0 0 1-3-3z" fill="url(#aluSide)" stroke="#64748b" stroke-width="1.2"/>
+        <!-- Thumb Notch -->
+        <path d="M142 183h36c-2 2.5-5 3.5-8 3.5h-20c-3 0-6-1-8-3.5z" fill="#475569"/>
+        <!-- Keyboard Well -->
+        <path d="M83 144h154l12 18H71z" fill="#1e293b" opacity="0.88"/>
+        <g stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6 2.5" opacity="0.75">
+          <path d="M84 148h152M80 153h160M76 158h168"/>
+        </g>
+        <!-- Precision Trackpad -->
+        <path d="M131 166h58l5 12h-68z" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.2"/>
+      </g>
+    </symbol>
+
+    <!-- 3. Managed Enterprise Switch -->
+    <symbol id="switch" viewBox="0 0 320 220">
+      <ellipse cx="160" cy="176" rx="130" ry="18" fill="url(#floorShadow)"/>
+      <g filter="url(#drop)">
+        <!-- Isometric 1U Chassis -->
+        <path d="M40 96L242 56l42 22-202 44z" fill="url(#rackTop)" stroke="#475569" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M82 122l202-44v44L82 166z" fill="url(#rackFront)" stroke="#1e293b" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M40 96l42 26v44l-42-28z" fill="url(#rackSide)" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Top Ventilation Louvers -->
+        <g stroke="#1e293b" stroke-width="2" opacity="0.65">
+          <path d="M88 94l60-12M102 99l60-12M116 104l60-12"/>
+        </g>
+        <!-- Front Faceplate Accent Strip -->
+        <path d="M88 128l190-41" stroke="#38bdf8" stroke-width="1.5" opacity="0.6"/>
+        <!-- 8x RJ45 Ports (Skewed along front face) -->
+        <g transform="translate(106,133) skewY(-12.3)">
+          <rect x="0" y="0" width="14" height="12" rx="1.5" fill="#090d16" stroke="#475569" stroke-width="1"/>
+          <rect x="3" y="2" width="8" height="3" fill="url(#goldPin)"/>
+          <circle cx="3" cy="-5" r="1.8" fill="#22c55e" filter="url(#ledGlow)"/>
+          <circle cx="11" cy="-5" r="1.8" fill="#f59e0b"/>
+
+          <rect x="18" y="0" width="14" height="12" rx="1.5" fill="#090d16" stroke="#475569" stroke-width="1"/>
+          <rect x="21" y="2" width="8" height="3" fill="url(#goldPin)"/>
+          <circle cx="21" cy="-5" r="1.8" fill="#22c55e" filter="url(#ledGlow)"/>
+          <circle cx="29" cy="-5" r="1.8" fill="#22c55e"/>
+
+          <rect x="36" y="0" width="14" height="12" rx="1.5" fill="#090d16" stroke="#475569" stroke-width="1"/>
+          <rect x="39" y="2" width="8" height="3" fill="url(#goldPin)"/>
+          <circle cx="39" cy="-5" r="1.8" fill="#22c55e" filter="url(#ledGlow)"/>
+          <circle cx="47" cy="-5" r="1.8" fill="#475569"/>
+
+          <rect x="54" y="0" width="14" height="12" rx="1.5" fill="#090d16" stroke="#475569" stroke-width="1"/>
+          <rect x="57" y="2" width="8" height="3" fill="url(#goldPin)"/>
+          <circle cx="57" cy="-5" r="1.8" fill="#22c55e" filter="url(#ledGlow)"/>
+          <circle cx="65" cy="-5" r="1.8" fill="#f59e0b"/>
+
+          <rect x="72" y="0" width="14" height="12" rx="1.5" fill="#090d16" stroke="#475569" stroke-width="1"/>
+          <rect x="75" y="2" width="8" height="3" fill="url(#goldPin)"/>
+          <circle cx="75" cy="-5" r="1.8" fill="#22c55e"/>
+          <circle cx="83" cy="-5" r="1.8" fill="#22c55e"/>
+
+          <rect x="90" y="0" width="14" height="12" rx="1.5" fill="#090d16" stroke="#475569" stroke-width="1"/>
+          <rect x="93" y="2" width="8" height="3" fill="url(#goldPin)"/>
+          <circle cx="93" cy="-5" r="1.8" fill="#475569"/>
+          <circle cx="101" cy="-5" r="1.8" fill="#475569"/>
+
+          <!-- 2x SFP Fiber Uplink Cages -->
+          <rect x="116" y="-1" width="15" height="13" rx="1.5" fill="#020617" stroke="#94a3b8" stroke-width="1.2"/>
+          <rect x="135" y="-1" width="15" height="13" rx="1.5" fill="#020617" stroke="#94a3b8" stroke-width="1.2"/>
+          <circle cx="123.5" cy="-5" r="1.8" fill="#38bdf8" filter="url(#ledGlow)"/>
+          <circle cx="142.5" cy="-5" r="1.8" fill="#38bdf8"/>
+        </g>
+        <!-- Left Status LEDs (PWR / SYS) -->
+        <circle cx="93" cy="140" r="2.2" fill="#22c55e" filter="url(#ledGlow)"/>
+        <circle cx="93" cy="149" r="2.2" fill="#38bdf8"/>
+      </g>
+    </symbol>
+
+    <!-- 4. Ethernet Hub -->
+    <symbol id="hub" viewBox="0 0 320 220">
+      <ellipse cx="160" cy="172" rx="116" ry="16" fill="url(#floorShadow)"/>
+      <g filter="url(#drop)">
+        <!-- Compact Aluminum/Slate Desktop Hub -->
+        <path d="M52 102L236 68l34 19-184 37z" fill="url(#aluTop)" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M86 124l184-37v36L86 160z" fill="url(#aluFront)" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M52 102l34 22v36l-34-23z" fill="url(#aluSide)" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Recessed Dark Port Bay -->
+        <g transform="translate(106,126) skewY(-11.4)">
+          <rect x="0" y="0" width="138" height="22" rx="2.5" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+          <rect x="8" y="5" width="18" height="12" rx="1.5" fill="#090d16"/>
+          <rect x="12" y="7" width="10" height="3" fill="url(#goldPin)"/>
+          <rect x="34" y="5" width="18" height="12" rx="1.5" fill="#090d16"/>
+          <rect x="38" y="7" width="10" height="3" fill="url(#goldPin)"/>
+          <rect x="60" y="5" width="18" height="12" rx="1.5" fill="#090d16"/>
+          <rect x="64" y="7" width="10" height="3" fill="url(#goldPin)"/>
+          <rect x="86" y="5" width="18" height="12" rx="1.5" fill="#090d16"/>
+          <rect x="90" y="7" width="10" height="3" fill="url(#goldPin)"/>
+          <!-- Link / Collision LEDs -->
+          <circle cx="116" cy="7" r="2.2" fill="#22c55e" filter="url(#ledGlow)"/>
+          <circle cx="126" cy="7" r="2.2" fill="#f59e0b" filter="url(#ledGlow)"/>
+          <circle cx="116" cy="15" r="2.2" fill="#f59e0b"/>
+          <circle cx="126" cy="15" r="2.2" fill="#ef4444"/>
+        </g>
+        <!-- Top Subtle Badge -->
+        <path d="M128 98l44-8" stroke="#64748b" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+      </g>
+    </symbol>
+
+    <!-- 5. Wireless Router -->
+    <symbol id="router" viewBox="0 0 320 220">
+      <ellipse cx="160" cy="178" rx="122" ry="16" fill="url(#floorShadow)"/>
+      <g filter="url(#drop)">
+        <!-- Dual Articulated Antennas -->
+        <path d="M90 106L78 36c-.5-4 3-7 7-6s6 4 6.5 8L102 104" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+        <rect x="87" y="96" width="14" height="8" rx="2" fill="#94a3b8"/>
+        <path d="M212 84L224 22c1-4 4.5-6 8-5.5s5.5 4 4.5 8L224 88" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+        <rect x="210" y="78" width="14" height="8" rx="2" fill="#94a3b8"/>
+        <!-- Main Router Body -->
+        <path d="M44 114L244 74l36 20-200 42z" fill="url(#rackTop)" stroke="#475569" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M80 136l200-42v33L80 169z" fill="url(#rackFront)" stroke="#1e293b" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M44 114l36 22v33l-36-24z" fill="url(#rackSide)" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Top Wi-Fi Signal Emblem -->
+        <g fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round">
+          <path d="M138 102a28 28 0 0 1 38-7"/>
+          <path d="M146 109a17 17 0 0 1 24-4"/>
+          <circle cx="159" cy="112" r="2.5" fill="#38bdf8" stroke="none"/>
+        </g>
+        <!-- Front Status LED Strip -->
+        <g transform="translate(102,146) skewY(-11.8)">
+          <rect x="0" y="0" width="156" height="8" rx="4" fill="#090d16"/>
+          <circle cx="16" cy="4" r="2.3" fill="#22c55e" filter="url(#ledGlow)"/>
+          <circle cx="34" cy="4" r="2.3" fill="#38bdf8" filter="url(#ledGlow)"/>
+          <circle cx="52" cy="4" r="2.3" fill="#22c55e"/>
+          <circle cx="70" cy="4" r="2.3" fill="#22c55e"/>
+          <circle cx="88" cy="4" r="2.3" fill="#38bdf8" filter="url(#ledGlow)"/>
+          <rect x="114" y="2.2" width="28" height="3.6" rx="1.8" fill="#334155"/>
+        </g>
+      </g>
+    </symbol>
+
+    <!-- 6. USB Printer -->
+    <symbol id="printer" viewBox="0 0 320 220">
+      <ellipse cx="160" cy="186" rx="108" ry="14" fill="url(#floorShadow)"/>
+      <g filter="url(#drop)">
+        <!-- Paper Input Tray & Sheets -->
+        <path d="M104 28h112v60H104z" fill="url(#paperSheet)" stroke="#94a3b8" stroke-width="1.5"/>
+        <path d="M118 42h84M118 52h68M118 62h54" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+        <path d="M96 86V62h128v24" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Main Printer Chassis -->
+        <rect x="56" y="84" width="208" height="76" rx="14" fill="url(#aluFront)" stroke="#64748b" stroke-width="1.8"/>
+        <path d="M68 84h184v18H68z" fill="url(#aluTop)"/>
+        <!-- Control Panel Strip -->
+        <rect x="184" y="94" width="64" height="22" rx="4" fill="#1e293b"/>
+        <rect x="190" y="99" width="28" height="12" rx="2" fill="#0f294a"/>
+        <path d="M194 105h18" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="236" cy="105" r="3" fill="#22c55e" filter="url(#ledGlow)"/>
+        <!-- Output Slot & Printed Page -->
+        <rect x="88" y="128" width="144" height="10" rx="3" fill="#1e293b"/>
+        <path d="M98 133h124v50H98z" fill="url(#paperSheet)" stroke="#94a3b8" stroke-width="1.5"/>
+        <path d="M112 146h96M112 156h84M112 166h64" stroke="#94a3b8" stroke-width="2.8" stroke-linecap="round"/>
+        <rect x="178" y="160" width="28" height="14" rx="2" fill="url(#accentBlue)" opacity="0.75"/>
+      </g>
+    </symbol>
+
+    <!-- 7. Network Printer -->
+    <symbol id="nprinter" viewBox="0 0 320 220">
+      <use href="#printer"/>
+      <!-- Network RJ45 / Wireless Status Badge -->
+      <g filter="url(#drop)">
+        <rect x="226" y="128" width="44" height="28" rx="7" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+        <rect x="234" y="135" width="14" height="12" rx="1.5" fill="#090d16" stroke="#64748b" stroke-width="1"/>
+        <rect x="237" y="137" width="8" height="3" fill="url(#goldPin)"/>
+        <circle cx="258" cy="138" r="2.5" fill="#22c55e" filter="url(#ledGlow)"/>
+        <circle cx="258" cy="146" r="2.5" fill="#38bdf8"/>
+      </g>
+    </symbol>
+
+    <!-- 8. Wi-Fi / Network Interface Card (PCIe) -->
+    <symbol id="nic" viewBox="0 0 320 220">
+      <ellipse cx="160" cy="186" rx="86" ry="12" fill="url(#floorShadow)"/>
+      <g filter="url(#drop)">
+        <!-- Wireless Signal Waves -->
+        <g fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round">
+          <path d="M114 38a68 68 0 0 1 92 0" opacity="0.65"/>
+          <path d="M128 50a46 46 0 0 1 64 0"/>
+        </g>
+        <!-- Stainless I/O Bracket -->
+        <path d="M96 52h16v120h-16z" fill="url(#aluFront)" stroke="#64748b" stroke-width="1.5"/>
+        <path d="M86 52h26v6H86z" fill="url(#aluTop)" stroke="#64748b" stroke-width="1.5"/>
+        <!-- PCB Board -->
+        <rect x="112" y="62" width="108" height="92" rx="4" fill="url(#pcbGrad)" stroke="#022c22" stroke-width="2"/>
+        <!-- Copper Traces -->
+        <g stroke="#22c55e" stroke-width="1.2" opacity="0.35" fill="none">
+          <path d="M122 80h24l8 8v34M122 96h18l6 6v20M190 80h18M190 120h18"/>
+        </g>
+        <!-- Main Controller IC / Heatsink -->
+        <rect x="148" y="84" width="38" height="38" rx="3" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+        <rect x="155" y="91" width="24" height="24" rx="2" fill="#334155"/>
+        <path d="M159 98h16M159 104h12" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Capacitors & Chips -->
+        <rect x="122" y="110" width="16" height="14" rx="2" fill="#0f172a" stroke="#475569"/>
+        <circle cx="200" cy="82" r="5" fill="#cbd5e1" stroke="#64748b"/>
+        <circle cx="200" cy="138" r="5" fill="#cbd5e1" stroke="#64748b"/>
+        <!-- Gold PCIe Edge Connector -->
+        <rect x="126" y="154" width="68" height="18" rx="2" fill="url(#goldPin)" stroke="#854d0e" stroke-width="1.2"/>
+        <path d="M134 155v16m7-16v16m7-16v16m7-16v16m7-16v16m7-16v16m7-16v16m7-16v16" stroke="#713f12" stroke-width="1.5"/>
+        <!-- Activity LED on Bracket -->
+        <circle cx="104" cy="112" r="3" fill="#22c55e" filter="url(#ledGlow)"/>
+      </g>
+    </symbol>
+
+    <!-- 9. Internet Globe -->
+    <symbol id="net" viewBox="0 0 320 220">
+      <ellipse cx="160" cy="184" rx="94" ry="14" fill="url(#floorShadow)"/>
+      <g filter="url(#drop)">
+        <!-- Outer Orbit Ring -->
+        <ellipse cx="160" cy="102" rx="92" ry="30" transform="rotate(-18 160 102)" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 4" opacity="0.7"/>
+        <!-- Main 3D Globe -->
+        <circle cx="160" cy="102" r="68" fill="url(#globeGrad)" stroke="#3b82f6" stroke-width="2.5"/>
+        <!-- Latitude / Longitude Grid -->
+        <g fill="none" stroke="#e0f2fe" stroke-width="2" opacity="0.65">
+          <ellipse cx="160" cy="102" rx="34" ry="68"/>
+          <ellipse cx="160" cy="102" rx="68" ry="22"/>
+          <path d="M92 102h136M160 34v136"/>
+          <path d="M104 66h112M104 138h112"/>
+        </g>
+        <!-- Glowing Network Nodes -->
+        <circle cx="132" cy="80" r="4" fill="#38bdf8" filter="url(#ledGlow)"/>
+        <circle cx="194" cy="92" r="4" fill="#22c55e" filter="url(#ledGlow)"/>
+        <circle cx="160" cy="128" r="4" fill="#fde047" filter="url(#ledGlow)"/>
+        <circle cx="242" cy="74" r="5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5"/>
+        <!-- Specular Highlight -->
+        <circle cx="136" cy="72" r="26" fill="#ffffff" opacity="0.12"/>
+      </g>
+    </symbol>
+
+    <!-- 10. Bus Backbone Topology -->
+    <symbol id="bus" viewBox="0 0 320 220">
+      <ellipse cx="160" cy="176" rx="134" ry="14" fill="url(#floorShadow)"/>
+      <g filter="url(#drop)">
+        <!-- Coaxial / Backbone Trunk -->
+        <rect x="28" y="128" width="264" height="10" rx="5" fill="url(#coaxCable)" stroke="#78350f" stroke-width="1.2"/>
+        <!-- 50-Ohm Terminators -->
+        <rect x="20" y="125" width="12" height="16" rx="2" fill="#475569" stroke="#1e293b" stroke-width="1.2"/>
+        <rect x="288" y="125" width="12" height="16" rx="2" fill="#475569" stroke="#1e293b" stroke-width="1.2"/>
+        <!-- Drop Cables & T-Connectors -->
+        <g stroke="#334155" stroke-width="4" stroke-linecap="round">
+          <path d="M68 128V98M129 128V98M191 128V98M252 128V98"/>
+        </g>
+        <g fill="#94a3b8" stroke="#475569" stroke-width="1.2">
+          <rect x="61" y="124" width="14" height="18" rx="2"/>
+          <rect x="122" y="124" width="14" height="18" rx="2"/>
+          <rect x="184" y="124" width="14" height="18" rx="2"/>
+          <rect x="245" y="124" width="14" height="18" rx="2"/>
+        </g>
+        <!-- 4 Connected Workstation Nodes -->
+        <g fill="url(#aluFront)" stroke="#64748b" stroke-width="1.5">
+          <rect x="44" y="42" width="48" height="56" rx="6"/>
+          <rect x="105" y="42" width="48" height="56" rx="6"/>
+          <rect x="167" y="42" width="48" height="56" rx="6"/>
+          <rect x="228" y="42" width="48" height="56" rx="6"/>
+        </g>
+        <g fill="url(#screenBg)">
+          <rect x="50" y="49" width="36" height="28" rx="2.5"/>
+          <rect x="111" y="49" width="36" height="28" rx="2.5"/>
+          <rect x="173" y="49" width="36" height="28" rx="2.5"/>
+          <rect x="234" y="49" width="36" height="28" rx="2.5"/>
+        </g>
+        <g fill="#22c55e" filter="url(#ledGlow)">
+          <circle cx="68" cy="88" r="2.5"/>
+          <circle cx="129" cy="88" r="2.5"/>
+          <circle cx="191" cy="88" r="2.5"/>
+          <circle cx="252" cy="88" r="2.5"/>
+        </g>
+      </g>
+    </symbol>
+  </defs>
+</svg>
