@@ -461,193 +461,207 @@ window.addEventListener("load", function() {
 -->
 <script>
 // Add this JavaScript to your website
-function createCSDocsNotification() {
+function createCSDocsNotification(options = {}) {
+  const TZ = 'Africa/Algiers';
+  const EVENING_HOUR = 16; // العطلة تبدأ "مساءً" في يوم البداية بعد هذه الساعة
+
+  /* ---------- الرزنامة المدرسية 2026/2027 (وزارة التربية الوطنية) ---------- */
+  const SCHOOL_CALENDAR = {
+    // from = مساء هذا اليوم تبدأ العطلة | back = صباح هذا اليوم تكون العودة
+    vacations: [
+      { name: 'عطلة الخريف', from: '2026-10-27', back: '2026-11-02', tip: 'خذ قسطاً من الراحة.',                       showReturn: true  },
+      { name: 'عطلة الشتاء', from: '2026-12-17', back: '2027-01-03', tip: 'استمتع بالراحة، وحضّر ملفاتك قبل العودة.', showReturn: true  },
+      { name: 'عطلة الربيع', from: '2027-03-18', back: '2027-04-04', tip: 'استرجع نشاطك قبل الفصل الأخير.',           showReturn: true  },
+      { name: 'عطلة صيفية',  from: '2027-07-08', back: '2027-09-01', tip: 'تستحق عطلة هنيئة بعد عام من العطاء.',       showReturn: false }
+    ],
+    exams: [
+      { name: 'اختبارات الفصل الأول',                             from: '2026-12-06', to: '2026-12-10' },
+      { name: 'اختبارات الفصل الثاني',                            from: '2027-03-07', to: '2027-03-11' },
+      { name: 'اختبارات الفصل الثالث لأقسام السنة الثالثة ثانوي', from: '2027-05-09', to: '2027-05-13' },
+      { name: 'اختبارات الفصل الثالث لأقسام الرابعة متوسط',       from: '2027-05-09', to: '2027-05-11' },
+      { name: 'اختبارات الفصل الثالث',                            from: '2027-05-23', to: '2027-05-27' }
+    ],
+    specialDays: [
+      { month: 11, day: 1,  greeting: 'تحية إجلال لأرواح الشهداء في ذكرى اندلاع الثورة التحريرية المجيدة',   boost: {} },
+      { month: 1,  day: 12, greeting: 'رأس السنة الأمازيغية مبارك — Aseggas ameggaz! كل عام وأنتم بخير',     boost: {} },
+      { month: 5,  day: 1,  greeting: 'عيد العمال: تحية لكل من يبني الأجيال بصبر وإخلاص',                   boost: {} },
+      { month: 7,  day: 5,  greeting: 'عيد الاستقلال: تحيا الجزائر، والمجد والخلود لشهدائنا الأبرار',        boost: {} }
+    ]
+  };
+
+  /* ---------- الأقسام ---------- */
   const sections = [
-    { 
-      name: 'مذكرات', 
-      weight: 20,
-      message: 'هل أنت في حاجة إلى مذكرة؟ بإمكانك الإطلاع على النماذج الموجودة من',
-      link: 'https://csdocs.work.gd/notes.html',
-      color: '#3b82f6'
-    },
-    { 
-      name: 'دروس', 
-      weight: 15,
-      message: 'هل تبحث عن دروس؟ يمكنك الوصول إليها من',
-      link: 'https://csdocs.work.gd/lessons.html',
-      color: '#10b981'
-    },
-    { 
-      name: 'نماذج لفروض واختبارات', 
-      weight: 20,
-      message: 'هل تحتاج إلى نماذج فروض واختبارات؟ تصفح المجموعة الكاملة من',
-      link: 'https://csdocs.work.gd/assessment-templates.html',
-      color: '#8b5cf6'
-    },
-    { 
-      name: 'برامج وتطبيقات', 
-      weight: 14,
-      message: 'هل تحتاج إلى برامج وتطبيقات تعليمية؟ اكتشفها من',
-      link: 'https://csdocs.work.gd/programs.html',
-      color: '#f97316'
-    },
-    { 
-      name: 'كتب', 
-      weight: 9,
-      message: 'هل تبحث عن كتب مفيدة؟ تصفح المكتبة من',
-      link: 'https://csdocs.work.gd/libririe.html',
-      color: '#ef4444'
-    },
-    { 
-      name: 'وثائق إضافية', 
-      weight: 9,
-      message: 'هل تحتاج إلى وثائق وتقارير إضافية؟ يمكنك الإطلاع عليها من',
-      link: 'https://csdocs.work.gd/other-docs.html',
-      color: '#eab308'
-    },
-    { 
-      name: 'قوانين المخبر', 
-      weight: 8,
-      message: 'هل تحتاج إلى قوانين وتنظيمات المخبر؟ راجعها من',
-      link: 'https://csdocs.work.gd/lab-rules.html',
-      color: '#14b8a6'
-    },
-    { 
-      name: 'دليل تسيير المخبر', 
-      weight: 5,
-      message: 'دليل تسيير المخبر يقدم لك كل ماتحتاجه لتنظيم مخبرك يمكنك الإطلاع عليه من',
-      link: 'https://csdocs.work.gd/lab-guide.html',
-      color: '#14b8a6'
-    }
+    { key: 'notes',       name: 'مذكرات',                weight: 20, message: 'هل أنت في حاجة إلى مذكرة؟ بإمكانك الاطلاع على النماذج الموجودة من',         link: 'https://csdocs.work.gd/notes.html',                color: '#3b82f6' },
+    { key: 'lessons',     name: 'دروس',                  weight: 15, message: 'هل تبحث عن دروس؟ يمكنك الوصول إليها من',                                   link: 'https://csdocs.work.gd/lessons.html',              color: '#10b981' },
+    { key: 'assessments', name: 'نماذج لفروض واختبارات', weight: 20, message: 'هل تحتاج إلى نماذج فروض واختبارات؟ تصفح المجموعة الكاملة من',                link: 'https://csdocs.work.gd/assessment-templates.html', color: '#8b5cf6' },
+    { key: 'programs',    name: 'برامج وتطبيقات',        weight: 14, message: 'هل تحتاج إلى برامج وتطبيقات تعليمية؟ اكتشفها من',                          link: 'https://csdocs.work.gd/programs.html',             color: '#f97316' },
+    { key: 'books',       name: 'كتب',                   weight: 9,  message: 'هل تبحث عن كتب مفيدة؟ تصفح المكتبة من',                                    link: 'https://csdocs.work.gd/libririe.html',             color: '#ef4444' },
+    { key: 'docs',        name: 'وثائق إضافية',          weight: 9,  message: 'هل تحتاج إلى وثائق وتقارير إضافية؟ يمكنك الاطلاع عليها من',                 link: 'https://csdocs.work.gd/other-docs.html',           color: '#eab308' },
+    { key: 'labRules',    name: 'قوانين المخبر',         weight: 8,  message: 'هل تحتاج إلى قوانين وتنظيمات المخبر؟ راجعها من',                           link: 'https://csdocs.work.gd/lab-rules.html',            color: '#14b8a6' },
+    { key: 'labGuide',    name: 'دليل تسيير المخبر',     weight: 5,  message: 'دليل تسيير المخبر يقدم لك كل ما تحتاجه لتنظيم مخبرك، يمكنك الاطلاع عليه من', link: 'https://csdocs.work.gd/lab-guide.html',            color: '#14b8a6' }
   ];
 
-const motivationalQuotes = [
-  "التعليم هو أقوى سلاح يمكنك استخدامه لتغيير العالم - نيلسون مانديلا",
-  "المعلم الناجح هو الذي يلهم طلابه ليصبحوا أفضل مما كان يحلم به",
-  "من مهنة التعليم تولد كل المهن ",
-  "كل طفل يستحق معلماً يؤمن به ويرى فيه الإمكانات",
-  "التعليم ليس ملء دلو، بل إشعال نار",
-  "المعلم العظيم يعلم من القلب وليس من الكتاب",
-  "أفضل معلم هو الذي يقترح بدلاً من أن يفرض ويلهم التلميذ بدلاً من أن يملي عليه",
-  "التعليم الجيد يستطيع أن يغير كل شيء",
-  " تأثير المعلم لا ينتهي بانتهاء الدرس، بل يستمر مدى الحياة ",
-  "ليس هناك مهنة أنبل من أن تزرع الأمل في عقول الآخرين",
-  "المعلم الحقيقي هو من يجعل طلابه يحبون التعلم أكثر مما يحبون النقاط",
-  "العلم هو بذرة تزرعها في العقول وستثمر يوماً ما",
-  "العقول العظيمة تبدأ من معلمين يؤمنون بقدرتهم على التغيير",
-  "التعليم يبدأ من لحظة إيمان المعلم بقدرة الطالب على النجاح",
-  "المعلمون لا يصنعون الاختبارات، بل يصنعون المستقبل",
-  "الطلاب قد ينسون ما قلت، لكنهم لن ينسوا كيف جعلتهم يشعرون",
-  "العلم نور، والمعلم هو من يشعل المصباح",
-  "المدرسة ليست جدراناً، بل قلوباً تنبض بالعلم والحياة",
-  "النجاح في التعليم لا يقاس بالدرجات، بل بقدرة المعلم على الإلهام",
-  "المعلم هو المهندس الذي يبني عقول الأجيال القادمة",
-  "وراء كل طبيب ومهندس وقائد، كان هناك معلم آمن به",
-  "التدريس فن قبل أن يكون مهنة، ورسالة قبل أن يكون وظيفة",
-  "المعلم هو المرآة التي يرى فيها الطالب مستقبله",
-  "الفرق بين المعلم الجيد والعظيم هو أن العظيم يزرع الشغف في طلابه",
-  "النجاح لا يصنعه الذكاء وحده، بل من يوجه الذكاء نحو هدف نبيل",
-  "المعلم الذي يزرع الثقة يحصد الإبداع",
-  "التعليم هو المفتاح، والمعلم هو اليد التي تفتحه",
-  "المعلم هو بطل صامت يصنع الأبطال",
-  "كل يوم في الفصل هو فرصة لتغيير حياة أحدهم",
-  "المعلم لا يعلّم درساً فقط، بل يترك أثراً يدوم عمراً",
-  "حين يؤمن المعلم بطلابه، يبدأ النجاح بالتحقق",
-  "التعليم رسالة، والمعلم حاملها",
-  "المعلم الناجح يرى في كل خطأ فرصة للتعلم",
-  "العلم بدون معلم ككتاب مغلق",
-  "المعلم العظيم لا يصنع نسخة منه، بل يصنع قادة",
-  "كل فكرة عظيمة بدأت بمعلم طرح سؤالاً جيداً",
-  "المعلم هو الجسر بين الجهل والمعرفة",
-  "التدريس الحقيقي هو أن توقظ الفضول لا أن تحفظ الإجابات",
-  "المعلم الذي يحب ما يدرّس، يصنع طلاباً يحبون ما يتعلمون",
-  "التعليم استثمار لا يخسر أبداً",
-  "المعلم يزرع اليوم ما يحصدُه الوطن غداً",
-  "في كل طالب قصة نجاح تنتظر معلماً يؤمن بها",
-  "المعلم الجيد يشرح، والعظيم يُلهم",
-  "العلم يرفع الأمم، والمعلم هو من يضع الأساس",
-  "التعليم رحلة، والمعلم هو الدليل",
-  "المعلم لا يغير العقول فقط، بل يغير المسارات",
-  "أثر المعلم لا يُقاس بالوقت، بل بالأجيال",
-  "التعليم الحقيقي هو أن تجعل الطالب يفكر بنفسه",
-  "المعلم هو الشرارة الأولى لكل حلم عظيم"
-];
+  /* ---------- أقوال وحكم عربية أصيلة (ما فيه "يُنسب" نسبته مشهورة وليست قاطعة) ---------- */
+  const quotes = [
+    // القرآن الكريم
+    { t: '﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾',                                                          a: 'القرآن الكريم، سورة طه (114)' },
+    { t: '﴿هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ﴾',                        a: 'القرآن الكريم، سورة الزمر (9)' },
+    { t: '﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾',      a: 'القرآن الكريم، سورة المجادلة (11)' },
+    { t: '﴿وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ وَرَسُولُهُ وَالْمُؤْمِنُونَ﴾',             a: 'القرآن الكريم، سورة التوبة (105)' },
+    { t: '﴿إِنَّا لَا نُضِيعُ أَجْرَ مَنْ أَحْسَنَ عَمَلًا﴾',                                        a: 'القرآن الكريم، سورة الكهف (30)' },
+    // الحديث الشريف
+    { t: 'خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ',                                          a: 'حديث شريف، رواه البخاري' },
+    { t: 'مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ', a: 'حديث شريف، رواه مسلم' },
+    { t: 'إِذَا مَاتَ ابْنُ آدَمَ انْقَطَعَ عَمَلُهُ إِلَّا مِنْ ثَلَاثٍ: صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ', a: 'حديث شريف، رواه مسلم' },
+    { t: 'بَلِّغُوا عَنِّي وَلَوْ آيَةً',                                                            a: 'حديث شريف، رواه البخاري' },
+    { t: 'يَسِّرُوا وَلَا تُعَسِّرُوا، وَبَشِّرُوا وَلَا تُنَفِّرُوا',                               a: 'حديث شريف، متفق عليه' },
+    // الشعر العربي
+    { t: 'قُمْ لِلْمُعَلِّمِ وَفِّهِ التَّبْجِيلَا … كَادَ الْمُعَلِّمُ أَنْ يَكُونَ رَسُولَا',           a: 'أحمد شوقي' },
+    { t: 'وَإِنَّمَا الْأُمَمُ الْأَخْلَاقُ مَا بَقِيَتْ … فَإِنْ هُمُ ذَهَبَتْ أَخْلَاقُهُمْ ذَهَبُوا',      a: 'أحمد شوقي' },
+    { t: 'وَمَا نَيْلُ الْمَطَالِبِ بِالتَّمَنِّي … وَلَكِنْ تُؤْخَذُ الدُّنْيَا غِلَابَا',             a: 'أحمد شوقي' },
+    { t: 'عَلَى قَدْرِ أَهْلِ الْعَزْمِ تَأْتِي الْعَزَائِمُ … وَتَأْتِي عَلَى قَدْرِ الْكِرَامِ الْمَكَارِمُ', a: 'أبو الطيب المتنبي' },
+    { t: 'أَعَزُّ مَكَانٍ فِي الدُّنَى سَرْجُ سَابِحٍ … وَخَيْرُ جَلِيسٍ فِي الزَّمَانِ كِتَابُ',           a: 'أبو الطيب المتنبي' },
+    { t: 'إِذَا غَامَرْتَ فِي شَرَفٍ مَرُومٍ … فَلَا تَقْنَعْ بِمَا دُونَ النُّجُومِ',                   a: 'أبو الطيب المتنبي' },
+    { t: 'وَمَنْ لَا يُحِبُّ صُعُودَ الْجِبَالِ … يَعِشْ أَبَدَ الدَّهْرِ بَيْنَ الْحُفَرِ',             a: 'أبو القاسم الشابي' },
+    { t: 'مَنْ لَمْ يَذُقْ مُرَّ التَّعَلُّمِ سَاعَةً … تَجَرَّعَ ذُلَّ الْجَهْلِ طُولَ حَيَاتِهِ',         a: 'يُنسب إلى الإمام الشافعي' },
+    { t: 'تَعَلَّمْ فَلَيْسَ الْمَرْءُ يُولَدُ عَالِمًا … وَلَيْسَ أَخُو عِلْمٍ كَمَنْ هُوَ جَاهِلُ',      a: 'من الشعر العربي' },
+    // حِكَم مأثورة
+    { t: 'قِيمَةُ كُلِّ امْرِئٍ مَا يُحْسِنُهُ',                                                      a: 'يُنسب إلى الإمام علي بن أبي طالب' },
+    { t: 'العِلْمُ خَيْرٌ مِنَ الْمَالِ؛ الْعِلْمُ يَحْرُسُكَ وَأَنْتَ تَحْرُسُ الْمَالَ',             a: 'يُنسب إلى الإمام علي بن أبي طالب' },
+    { t: 'مَنْ جَدَّ وَجَدَ، وَمَنْ زَرَعَ حَصَدَ',                                                  a: 'من حكم العرب' },
+    { t: 'الْعِلْمُ فِي الصِّغَرِ كَالنَّقْشِ عَلَى الْحَجَرِ',                                       a: 'من أمثال العرب' },
+    { t: 'مَنْ سَارَ عَلَى الدَّرْبِ وَصَلَ',                                                        a: 'من أمثال العرب' }
+  ];
 
-  function getAlgeriaDateTime() {
-    const now = new Date();
-    const algeriaTime = new Date(now.toLocaleString('en-US', { timeZone: 'Africa/Algiers' }));
-    return algeriaTime;
+  /* ---------- أدوات التاريخ (بتوقيت الجزائر) ---------- */
+  const toDayNumber = (y, m, d) => Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+  const parseISO = (s) => { const [y, m, d] = s.split('-').map(Number); return toDayNumber(y, m, d); };
+
+  function getAlgeriaNow() {
+    const base = options.date instanceof Date ? options.date : new Date();
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: TZ, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', hourCycle: 'h23'
+    }).formatToParts(base);
+    const get = (type) => Number(parts.find((p) => p.type === type).value);
+    const year = get('year'), month = get('month'), day = get('day'), hour = get('hour');
+    const dayNumber = toDayNumber(year, month, day);
+    return { year, month, day, hour, dayNumber, weekday: new Date(dayNumber * 86400000).getUTCDay() };
   }
 
-  function getArabicDate() {
-    const days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-    const months = [
-      'جانفي', 'فيفري', 'مارس', 'أفريل', 'ماي', 'جوان',
-      'جويلية', 'اوت', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
-    ];
-    
-    const date = getAlgeriaDateTime();
-    const dayName = days[date.getDay()];
-    const day = date.getDate();
-    const month = months[date.getMonth()];
-    const year = date.getFullYear();
-    
-    return `${dayName} ${day} ${month} ${year}`;
+  const AR_DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  const AR_MONTHS = ['جانفي', 'فيفري', 'مارس', 'أفريل', 'ماي', 'جوان', 'جويلية', 'أوت', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+  function formatArabicDate(dayNumber) {
+    const d = new Date(dayNumber * 86400000);
+    return `${AR_DAYS[d.getUTCDay()]} ${d.getUTCDate()} ${AR_MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
   }
 
-  function getGreeting() {
-    const date = getAlgeriaDateTime();
-    const hour = date.getHours();
-    const dayOfWeek = date.getDay();
-    const month = date.getMonth();
-    const day = date.getDate();
-
-    const isWeekend = dayOfWeek === 5 || dayOfWeek === 6;
-    const isExamPeriod = (month === 10 && day >= 15) || (month === 11 && day <= 15);
-    const vacation = (month === 11 && day >= 15) || (month === 11 && day <= 31);
-   	
-	  if (vacation) {
-      return "عطلة سعيدة! خذ قسطاً من الراحة، ولا تنسى التحضير قبل العودة إلى العمل";
-    }
-	  
-	if (isExamPeriod) {
-      return "فترة الامتحانات قريبة! راجع نماذج الاختبارات";
-    }
-
-    if (isWeekend) {
-      return "عطلة نهاية أسبوع سعيدة! وقت مثالي لتحضير ملفاتك للأسبوع القادم";
-    }
-
-    if (hour >= 4 && hour < 13) {
-      return "صباح الخير! ابدأ يومك بمراجعة المذكرات";
-    } else if (hour >= 13 && hour <= 20) {
-      return "مساء الخير! استمر في العمل الرائع";
-    } else {
-      return "مساء الخير! لا تنسَ أخذ قسط من الراحة";
-    }
+  function arDays(n) {
+    if (n === 1) return 'يوم واحد';
+    if (n === 2) return 'يومين';
+    if (n >= 3 && n <= 10) return `${n} أيام`;
+    return `${n} يوماً`;
   }
 
-  function getRandomMotivation() {
-    return motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)];
-  }
+  /* ---------- تحديد السياق: التحية + الأقسام المفضّلة ---------- */
+  function getContext(now) {
+    const today = now.dayNumber;
+    const { vacations, exams, specialDays } = SCHOOL_CALENDAR;
 
-  function selectRandomSection() {
-    const totalWeight = sections.reduce((sum, s) => sum + s.weight, 0);
-    let random = Math.random() * totalWeight;
-    
-    for (let section of sections) {
-      random -= section.weight;
-      if (random <= 0) {
-        return section;
+    // 1) مناسبة وطنية/ثقافية
+    const special = specialDays.find((s) => s.month === now.month && s.day === now.day);
+    if (special) return { greeting: special.greeting, boost: special.boost };
+
+    // 2) نحن داخل عطلة
+    for (const v of vacations) {
+      const from = parseISO(v.from), back = parseISO(v.back);
+      const inside = (today > from && today < back) || (today === from && now.hour >= EVENING_HOUR);
+      if (inside) {
+        let text = `${v.name} سعيدة! ${v.tip}`;
+        if (v.showReturn) text += ` العودة يوم ${formatArabicDate(back)} (بعد ${arDays(back - today)}).`;
+        return { greeting: text, boost: { lessons: 2, notes: 2, programs: 1.5 } };
       }
+    }
+
+    // 3) اختبارات جارية
+    const running = exams.find((e) => today >= parseISO(e.from) && today <= parseISO(e.to));
+    if (running) {
+      return { greeting: `${running.name} جارية هذه الأيام. بالتوفيق لك ولتلاميذك!`, boost: { assessments: 3 } };
+    }
+
+    // 4) اختبارات قريبة (خلال 10 أيام)
+    const upcomingExam = exams
+      .map((e) => ({ e, diff: parseISO(e.from) - today }))
+      .filter((x) => x.diff > 0 && x.diff <= 10)
+      .sort((a, b) => a.diff - b.diff)[0];
+    if (upcomingExam) {
+      return {
+        greeting: `اقتربت ${upcomingExam.e.name} (بعد ${arDays(upcomingExam.diff)}). راجع نماذج الاختبارات وجهّز مخبرك`,
+        boost: { assessments: 3, labRules: 1.5 }
+      };
+    }
+
+    // 5) عطلة قريبة (خلال 6 أيام) أو آخر يوم قبلها
+    for (const v of vacations) {
+      const diff = parseISO(v.from) - today;
+      if (diff === 0 && now.hour < EVENING_HOUR) {
+        return { greeting: `اليوم آخر يوم قبل ${v.name}، عطلة سعيدة مقدّماً!`, boost: {} };
+      }
+      if (diff > 0 && diff <= 6) {
+        return { greeting: `تبقّى ${arDays(diff)} على ${v.name}. اصبر قليلاً، فالراحة قريبة`, boost: {} };
+      }
+    }
+
+    // 6) يوم العودة من عطلة مدرسية
+    for (const v of vacations) {
+      if (v.showReturn && today === parseISO(v.back)) {
+        return { greeting: `مرحباً بعودتك بعد ${v.name}! بداية موفقة وفصل مثمر`, boost: { labRules: 2, labGuide: 2, notes: 1.5 } };
+      }
+    }
+
+    // 7) عطلة نهاية الأسبوع (الجمعة والسبت)
+    if (now.weekday === 5 || now.weekday === 6) {
+      return { greeting: 'عطلة نهاية أسبوع سعيدة! وقت مثالي لتحضير ملفاتك للأسبوع القادم', boost: { notes: 1.5, lessons: 1.5 } };
+    }
+
+    // 8) حسب الوقت من اليوم
+    if (now.hour >= 4 && now.hour < 12)  return { greeting: 'صباح الخير! ابدأ يومك بمراجعة المذكرات', boost: {} };
+    if (now.hour >= 12 && now.hour < 18) return { greeting: 'مساء الخير! استمر في العمل الرائع', boost: {} };
+    if (now.hour >= 18 && now.hour < 22) return { greeting: 'مساء الخير! لا تنسَ أخذ قسط من الراحة', boost: {} };
+    return { greeting: 'ما زلت مستيقظاً؟ لا تنسَ أخذ قسط من الراحة', boost: {} };
+  }
+
+  /* ---------- الاختيار العشوائي ---------- */
+  function selectRandomSection(boost) {
+    const weights = sections.map((s) => s.weight * (boost[s.key] || 1));
+    let random = Math.random() * weights.reduce((a, b) => a + b, 0);
+    for (let i = 0; i < sections.length; i++) {
+      random -= weights[i];
+      if (random <= 0) return sections[i];
     }
     return sections[0];
   }
 
-  const selectedSection = selectRandomSection();
-  const arabicDate = getArabicDate();
-  const greeting = getGreeting();
-  const motivation = getRandomMotivation();
+  function pickQuote() {
+    let idx = Math.floor(Math.random() * quotes.length);
+    try { // تجنب تكرار نفس القول في زيارتين متتاليتين
+      const last = Number(localStorage.getItem('csdocs_last_quote'));
+      if (idx === last) idx = (idx + 1) % quotes.length;
+      localStorage.setItem('csdocs_last_quote', String(idx));
+    } catch (e) { /* التخزين غير متاح */ }
+    return quotes[idx];
+  }
+
+  /* ---------- بناء المحتوى ---------- */
+  const now = getAlgeriaNow();
+  const context = getContext(now);
+  const selectedSection = selectRandomSection(context.boost);
+  const arabicDate = formatArabicDate(now.dayNumber);
+  const greeting = context.greeting;
+  const quote = pickQuote();
+
+  // للاختبار: createCSDocsNotification({ date: new Date('2027-03-09T09:00:00Z'), dryRun: true })
+  if (options.dryRun) return { arabicDate, greeting, section: selectedSection.name, quote };
 
   // Create notification HTML as top banner
   const notificationHTML = `
@@ -663,7 +677,7 @@ const motivationalQuotes = [
       position: relative;
       animation: slideDown 0.5s ease-out;
     ">
-      <button onclick="this.parentElement.style.display='none'" style="
+      <button onclick="this.parentElement.style.display='none'" aria-label="إغلاق" style="
         position: absolute;
         top: 10px;
         left: 10px;
@@ -692,8 +706,8 @@ const motivationalQuotes = [
         ">${greeting}</div>
         
         <div style="
-          font-size: 14px;
-          font-style: italic;
+          font-size: 15px;
+          line-height: 1.9;
           color: #555;
           margin-bottom: 15px;
           padding: 12px;
@@ -701,7 +715,10 @@ const motivationalQuotes = [
           border-radius: 8px;
           border-right: 4px solid ${selectedSection.color};
           box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        ">${motivation}</div>
+        ">
+          ${quote.t}
+          <div style="font-size: 12px; font-weight: bold; color: ${selectedSection.color}; margin-top: 6px;">— ${quote.a}</div>
+        </div>
         
         <div style="
           padding-top: 15px;
@@ -757,11 +774,11 @@ const motivationalQuotes = [
 
 // Call the function when page loads
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', createCSDocsNotification);
+  document.addEventListener('DOMContentLoaded', () => createCSDocsNotification());
 } else {
   createCSDocsNotification();
 }
-</script>	
+</script>
 <script src="cache-refresh.js" defer></script>
 
 </body>

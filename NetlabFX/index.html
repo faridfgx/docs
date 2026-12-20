@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1829" media="(prefers-color-scheme: dark)">
+<title>NetLab 3.0 – أساسيات الشبكات والشبكة المحلية</title>
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<div id="app">
+<header>
+<div class="brand"><i><svg width="18" height="18" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><circle cx="24" cy="10" r="5"/><circle cx="10" cy="38" r="5"/><circle cx="38" cy="38" r="5"/><path d="M24 15v10M24 25L12 34M24 25l12 9"/></svg></i><div>NetLab<small>ابنِ شبكة محلية وجرّبها</small></div></div>
+<div class="tools"><button id="bSel" class="on">تحريك</button><button id="bMd" onclick="openCp()"> التحديات</button><button onclick="openGlossary()"> قاموس الشبكات</button><button id="bEx">تحميل مثال</button><button id="bBig" onclick="document.body.classList.toggle('big')">عرض كبير</button><button id="bClr" class="danger">مسح</button></div>
+</header>
+<main>
+<aside id="pal" aria-label="صندوق الأجهزة"></aside>
+<section id="cv"><svg id='ln'></svg><svg id='pk'></svg><div id='nodes'></div><div id='mb' hidden></div><div id='topoPanel' hidden></div>
+<div id="hint"><div><b>أضف أجهزتك لتبدأ</b>اضغط جهازاً في صندوق الأجهزة لإضافته (أو اسحبه إلى هنا)، ثم صِلها بالكبلات أو الواي فاي.<br><button class="pri" onclick="load()">حمّل شبكة مثال</button></div></div></section>
+<aside id='ins'><div id='ib'></div></aside><aside id='challengePanel' class='pop' hidden role='region' aria-label='تفاصيل التحدي'><div class='in'><div id='ms'></div></div></aside>
+</main>
+<div id='log' role='log' aria-live='polite'></div></div>
+<div id="info" class="pop" hidden role="dialog" aria-label="معلومات المكوّن"><div class="in"></div></div><div id="ip" class="pop" hidden role="dialog" aria-label="صورة الجهاز"><div class="in"></div></div><div id="cp" class="pop" hidden role="dialog" aria-label="اختيار الوضع"><div class="in"></div></div><div id="dk" class="pop" hidden role="dialog" aria-label="سطح المكتب"><div class="in"></div></div><div id="glossary" class="pop" hidden role="dialog" aria-label="قاموس الشبكات"><div class="in"></div></div><div id="toast"></div>
+
+
+
+
+
+
+
+
+
+<script src="app.js"></script>
+</body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
