@@ -305,6 +305,14 @@ select option{background:var(--surface)}
 .review-item{min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-alt)}
 .review-item span{display:block;margin-bottom:3px;font-size:10px;color:var(--text-muted)}.review-item strong{display:block;font-size:12px;font-weight:500;overflow-wrap:anywhere}
 @media(max-width:600px){.wizard{padding:13px}.wizard-review{grid-template-columns:1fr}.wizard-nav-hint{font-size:9px}.wizard-back,.wizard-next{padding:9px 12px}}
+
+.mode-switch{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;margin-bottom:12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-alt)}
+.mode-switch strong{display:block;font-size:12px}.mode-switch small{display:block;margin-top:2px;font-size:10px;color:var(--text-muted)}
+.mode-buttons{display:flex;gap:5px;flex-shrink:0}.mode-btn{padding:7px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text-secondary);font:11px var(--font);cursor:pointer}
+.mode-btn.active{border-color:var(--tag-indigo-border);background:var(--tag-indigo-bg);color:var(--tag-indigo-text);font-weight:600}
+.recommendation-card{padding:13px 15px;margin-bottom:14px;border:1px solid var(--tag-green-border);border-radius:var(--radius);background:var(--tag-green-bg);color:var(--tag-green-text)}
+.recommendation-card strong{display:block;font-size:12px;margin-bottom:4px}.recommendation-card p{font-size:11px;line-height:1.7}
+@media(max-width:600px){.mode-switch{align-items:flex-start;flex-direction:column}.mode-buttons{width:100%}.mode-btn{flex:1}}
 </style>
 </head>
 <body>
@@ -475,7 +483,9 @@ select option{background:var(--surface)}
   </div>
 
 </section>
-    <section class="wizard-phase" data-phase="2"><div class="phase-heading"><span>03</span><div><h2>الإعدادات البيداغوجية</h2><p>استخدم التوصيات الافتراضية أو خصّص ICDF وSTEAM.</p></div></div>    <!-- STEAM CUSTOMIZATION PANEL -->
+    <section class="wizard-phase" data-phase="2"><div class="phase-heading"><span>03</span><div><h2>الإعدادات البيداغوجية</h2><p>استخدم التوصيات الافتراضية أو خصّص ICDF وSTEAM.</p></div></div>
+      <div class="mode-switch"><div><strong>مستوى التخصيص</strong><small>ابدأ بالوضع البسيط أو افتح جميع أدوات التحكم.</small></div><div class="mode-buttons"><button type="button" class="mode-btn active" id="simpleModeBtn" onclick="setWizardMode('simple')">بسيط · موصى به</button><button type="button" class="mode-btn" id="advancedModeBtn" onclick="setWizardMode('advanced')">متقدم</button></div></div>
+      <div class="recommendation-card" id="pedagogyRecommendation"><strong>التوصية البيداغوجية</strong><p id="recommendationText">سيتم اقتراح إعدادات مناسبة تلقائياً حسب نوع المحتوى.</p></div>    <!-- STEAM CUSTOMIZATION PANEL -->
     <div class="steam-panel" id="steamPanel">
       <div class="steam-label">✦ تخصيص أبعاد STEAM المُدمجة</div>
       <div class="steam-grid">
@@ -698,6 +708,7 @@ function showInfo(d) {
   const n = toArr(d.objectives).length;
   document.getElementById('icObjectives').textContent = n + ' هدف';
   infoStrip.classList.add('open');
+  updateWizard();
   classSection.classList.remove('hidden');
   typeSection.classList.remove('hidden');
   selClass = null;
@@ -723,6 +734,7 @@ function hideAll() {
   outputBox.classList.remove('open');
   outDivider.style.display = 'none';
   curData = null;
+  updateWizard();
 }
 
 function selectClass(cls) {
@@ -756,6 +768,8 @@ function selectType(el) {
     p.classList.toggle('on', !!activeSteam[key]);
   });
   updateSteamApproach();
+  updateRecommendation();
+  setWizardMode(wizardMode);
   checkBtn(); updateWizard();
 }
 
@@ -818,12 +832,32 @@ function checkBtn() {
 }
 
 
-let wizardStep=0;
+let wizardStep=0, wizardMode='simple';
 const wizardNames=['نوع المحتوى','السياق التعليمي','الإعدادات البيداغوجية','طريقة التسليم','المراجعة والتوليد'];
 function wizardValid(n){
  if(n===0)return !!selType&&(selType!=='exam'||selectedExamUnits.size>0);
  if(n===1)return !!selClass&&(selType==='exam'||!!(areaEl.value&&unitEl.value&&curData));
  return true;
+}
+
+function setWizardMode(mode){
+ wizardMode=mode;
+ document.getElementById('simpleModeBtn').classList.toggle('active',mode==='simple');
+ document.getElementById('advancedModeBtn').classList.toggle('active',mode==='advanced');
+ document.getElementById('steamPanel').style.display=mode==='advanced'?'block':'none';
+ document.getElementById('icdfPanel').style.display=mode==='advanced'?'block':'none';
+}
+function updateRecommendation(){
+ const rec={
+  course:'وثيقة الدرس: أهداف تعلم قابلة للقياس، شرح متدرج، أمثلة محلولة، تقويم تكويني وعلاج للأخطاء الشائعة.',
+  plan:'مذكرة تحضيرية: توزيع زمني واقعي، أدوار الأستاذ والتلميذ، الوسائل، ومؤشرات تحقق التعلم.',
+  presentation:'عرض تقديمي: شرائح موجزة، عناصر مرئية، أسئلة تفاعلية وملاحظات منفصلة للأستاذ.',
+  problems:'إشكاليات: وضعيات انطلاق محفزة، أسئلة استكشاف وربط المفاهيم بسياقات قريبة من المتعلم.',
+  activities:'أنشطة تطبيقية: تعلم نشط، عمل تعاوني، تعليمات تنفيذ، نواتج واضحة ومعايير نجاح.',
+  exercises:'تمارين: تدرج من الفهم إلى التطبيق والإدماج مع تصحيح مفصل وأخطاء شائعة.',
+  exam:'امتحان: تغطية متوازنة للوحدات، أسئلة واضحة، شبكة تنقيط دقيقة وفصل نسخة التلميذ عن التصحيح.'
+ };
+ document.getElementById('recommendationText').textContent=rec[selType]||'سيتم اقتراح إعدادات مناسبة تلقائياً حسب نوع المحتوى.';
 }
 function wizardSummary(){
  const context=selType==='exam'?[...selectedExamUnits].map(k=>JSON.parse(k).unit).join('، '):(areaEl.value&&unitEl.value?areaEl.value+' / '+unitEl.value:'—');
