@@ -269,6 +269,8 @@ select option{background:var(--surface)}
 }
 
 .layout{max-width:980px;padding-top:2.25rem}.step{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:17px;margin-bottom:14px}.header-tools,.out-actions,.preset-row{display:flex;gap:7px;flex-wrap:wrap}.tool-btn,.preset-btn,.action-btn{font-family:var(--font);cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text-secondary);border-radius:6px;padding:7px 10px;font-size:11px}.tool-btn:hover,.preset-btn:hover,.action-btn:hover{border-color:var(--border-strong);color:var(--text-primary)}.history-panel{display:none;margin-top:12px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px}.history-panel.open{display:block}.history-list{display:grid;gap:6px}.history-item{display:flex;justify-content:space-between;gap:10px;text-align:right;background:var(--surface-alt);border:1px solid var(--border);border-radius:7px;padding:9px 11px;color:var(--text-primary);font-family:var(--font);cursor:pointer}.history-item small{display:block;color:var(--text-muted);font-size:10px}.history-empty{font-size:11px;color:var(--text-muted)}.preset-row{margin-top:10px}.preset-btn{padding:5px 9px}.step-label{margin-bottom:12px}.class-card:focus-visible,.type-btn:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--tag-indigo-text);outline-offset:2px}.out-actions{align-items:center}body.theme-light{color-scheme:light;--bg:#fafaf9;--surface:#fff;--surface-alt:#f5f5f3;--border:#e5e4e0;--border-strong:#cccbc7;--text-primary:#111110;--text-secondary:#6b6b68;--text-muted:#9b9b97}body.theme-dark{color-scheme:dark;--bg:#111110;--surface:#1c1c1a;--surface-alt:#222220;--border:#2e2e2b;--border-strong:#3d3d3a;--text-primary:#f0efe9;--text-secondary:#9b9b97;--text-muted:#6b6b68}@media(max-width:700px){.layout{padding:1.2rem .8rem 4rem}.step{padding:13px}.header-tools{margin-top:.8rem}}
+
+.delivery-panel{background:var(--surface);border:1px solid var(--tag-green-border);border-radius:var(--radius-lg);padding:15px;margin:12px 0}.delivery-title{font-size:13px;font-weight:600;margin-bottom:4px}.delivery-hint{font-size:11px;color:var(--text-muted);margin-bottom:11px;line-height:1.6}.delivery-options{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.delivery-option{border:1px solid var(--border);background:var(--surface-alt);border-radius:7px;padding:9px 8px;text-align:center;cursor:pointer;color:var(--text-secondary);font:inherit;font-size:11px;line-height:1.5}.delivery-option.on{border-color:var(--tag-green-text);background:var(--tag-green-bg);color:var(--tag-green-text);font-weight:600}.delivery-option small{display:block;font:10px var(--mono)}@media(max-width:600px){.delivery-options{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -276,7 +278,7 @@ select option{background:var(--surface)}
 
   <!-- HEADER -->
   <div class="header">
-    <div class="header-eyebrow"><span class="live-dot"></span>prompt engineer · v6 — ICDF + STEAM</div>
+    <div class="header-eyebrow"><span class="live-dot"></span>prompt engineer · v7 — ICDF + STEAM + DOCS</div>
     <h1>مهندس الأوامر</h1>
     <p class="header-sub">توليد أوامر بيداغوجية — مادة المعلوماتية / التعليم الثانوي · إطار ICDF + منهج STEAM</p>
     <div class="header-tools"><button class="tool-btn" id="themeBtn" type="button" onclick="toggleTheme()">◐ المظهر: تلقائي</button><button class="tool-btn" type="button" onclick="resetCustomFields()">إعادة ضبط التخصيص</button></div><div class="header-badges">
@@ -508,6 +510,7 @@ select option{background:var(--surface)}
       </div>
     </div>
 
+<div class="delivery-panel"><div class="delivery-title">طريقة تسليم النتيجة</div><div class="delivery-hint">اختر ما تريده من النموذج اللغوي: أمراً فقط، أم وثيقة تعليمية جاهزة للتحرير والطباعة. عند اختيار ملف، اطلب إنشاءه فعلياً إن كانت المنصة تدعم ذلك.</div><div class="delivery-options"><button type="button" class="delivery-option on" data-delivery="prompt" onclick="selectDelivery(this)">الأمر فقط<small>Prompt only</small></button><button type="button" class="delivery-option" data-delivery="editable" onclick="selectDelivery(this)">محتوى قابل للتحرير<small>Editable text</small></button><button type="button" class="delivery-option" data-delivery="html" onclick="selectDelivery(this)">صفحة HTML<small>.html</small></button><button type="button" class="delivery-option" data-delivery="docx" onclick="selectDelivery(this)">ملف Word<small>.docx</small></button><button type="button" class="delivery-option" data-delivery="pdf" onclick="selectDelivery(this)">ملف PDF للطباعة<small>.pdf</small></button><button type="button" class="delivery-option" data-delivery="all" onclick="selectDelivery(this)">الحزمة الكاملة<small>HTML + DOCX + PDF</small></button></div></div>
     <button class="gen-btn" id="genBtn" onclick="generatePrompt()" disabled>
       <div class="spin" id="spinner"></div>
       <span id="genBtnText">⚡ توليد الأمر بإطار ICDF</span>
@@ -613,7 +616,7 @@ const steamPanel = document.getElementById('steamPanel');
 const icdfPanel = document.getElementById('icdfPanel');
 
 let selType = null, selClass = null, curData = null, curPrompt = '';
-let outFmt = 'structured', lenMode = 'medium', strictMode = false;
+let outFmt = 'structured', lenMode = 'medium', strictMode = false, deliveryMode = 'prompt';
 let selectedExamUnits = new Set();
 let examExCount = 4, examDuration = 60;
 
@@ -755,6 +758,7 @@ function selectExCount(el) { document.querySelectorAll('#exCountPills .exam-para
 function selectExDur(el) { document.querySelectorAll('#exDurPills .exam-param-pill').forEach(b=>b.classList.remove('on')); el.classList.add('on'); examDuration=parseInt(el.dataset.dur); }
 function selectFmt(el) { document.querySelectorAll('.ctrl-pill[data-fmt]').forEach(b=>b.classList.remove('on')); el.classList.add('on'); outFmt=el.dataset.fmt; }
 function selectLen(el) { document.querySelectorAll('.ctrl-pill[data-len]').forEach(b=>b.classList.remove('on')); el.classList.add('on'); lenMode=el.dataset.len; }
+function selectDelivery(el){document.querySelectorAll('.delivery-option').forEach(b=>b.classList.remove('on'));el.classList.add('on');deliveryMode=el.dataset.delivery;}
 function toggleStrict() { strictMode=!strictMode; document.getElementById('strictToggle').classList.toggle('on',strictMode); document.getElementById('strictLabel').textContent=strictMode?'مفعّل':'غير مفعل'; }
 
 function checkBtn() {
@@ -893,6 +897,12 @@ ${lenInstr[lenMode]}
 ${strictBlock}${fmtExtra}`;
 }
 
+function buildDeliveryBlock() {
+ const common = `\n━━━━━━━━━━━━━━━━ [DOCUMENT DELIVERY — تسليم الوثيقة] ━━━━━━━━━━━━━━━━\n• أنشئ وثيقة مكتملة وجاهزة للاستعمال في القسم، لا مجرد مخطط أو أفكار أولية.\n• اجعل التخطيط مناسباً للطباعة على A4، مع هوامش مناسبة واتجاه RTL للعربية وترقيم الصفحات عند الحاجة.\n• استخدم خطوطاً عربية واضحة وتبايناً جيداً بالأبيض والأسود، وتجنب الخلفيات الداكنة والزخارف المستهلكة للحبر.\n• اترك مساحات كافية للإجابة في أوراق التلميذ، وراجع فواصل الصفحات والجداول والعناوين.\n• افصل نسخة التلميذ عن دليل الأستاذ والتصحيح متى تطلب نوع المورد ذلك.\n• لا تضع حلولاً في نسخة التلميذ، ولا تخلط ملاحظات الأستاذ بما يراه التلميذ.\n• لا تدّع إنشاء ملف أو إرفاقه إذا لم تنفذ ذلك فعلياً؛ قدم بديلاً كاملاً عند تعذر إنشاء الملفات.\n`;
+ const modes={prompt:'المخرج المطلوب: الأمر النصي فقط. لا تنشئ الوثيقة النهائية الآن؛ صغ تعليمات دقيقة للنموذج الذي سينفذها.',editable:'المخرج المطلوب: وثيقة كاملة قابلة للتحرير والنسخ مباشرة إلى Word أو LibreOffice، بعناوين وجداول منظمة.',html:'المخرج المطلوب: ملف HTML مستقل كامل للطباعة، CSS مضمّن، RTL وA4 و@media print، مع زر طباعة لا يظهر في الطباعة. أرفق الملف إن أمكن وإلا قدم الشيفرة كاملة.',docx:'المخرج المطلوب: ملف Word حقيقي بصيغة DOCX قابل للتحرير، RTL وهوامش A4. إذا تعذر إنشاء الملف فقدم محتوى منسقاً للنسخ إلى Word.',pdf:'المخرج المطلوب: ملف PDF حقيقي جاهز للطباعة A4 مع خط عربي يدعم RTL واتصال الحروف. إذا تعذر إنشاؤه فقدم HTML جاهزاً للطباعة وصرح بأنه بديل.',all:'المخرج المطلوب: حزمة متطابقة المحتوى HTML وDOCX وPDF. لا تدّع إرفاق صيغة لم يتم إنشاؤها؛ وضح التعذر وقدم بديلاً.'};
+ if(deliveryMode==='prompt')return '\\n'+modes.prompt;
+ return common+'\\n'+modes[deliveryMode]+'\\n• أخرج الوثيقة النهائية مباشرة دون مطالبة الأستاذ بإعادة صياغتها.\\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━';
+}
 function buildPrompt(type, area, unit, d, cls) {
   const P = CLASS_PROFILES[cls];
   const icdf = getICDFCustom();
@@ -901,7 +911,8 @@ function buildPrompt(type, area, unit, d, cls) {
   const CTX = buildICDFHeader(P, typeLabels[type], unit, d, icdf)
     + buildICDFDemand(typeLabels[type], type, P, icdf)
     + buildSteamBlock()
-    + buildICDFFormat(icdf);
+    + buildICDFFormat(icdf)
+    + buildDeliveryBlock();
 
   const STRUCT = `
 ━━━━━━━━━━━━━━━━ هيكل الإخراج — إلزامي ━━━━━━━━━━━━━━━━
@@ -1026,6 +1037,7 @@ ${buildSteamBlock()}
 ${fmtInstr[outFmt]}
 ${lenInstr[lenMode]}
 ${strictBlock}${fmtExtra}
+${buildDeliveryBlock()}
 
 ━━━━━━━━━━━━━━━━ هيكل الإخراج — إلزامي ━━━━━━━━━━━━━━━━
 ${typeStructure.exam}
@@ -1072,7 +1084,9 @@ function generatePrompt() {
   tagsRow.innerHTML = '';
 
   const activeDims = Object.entries(activeSteam).filter(([,v])=>v).map(([k])=>k);
+  const deliveryLabels={prompt:'الأمر فقط',editable:'وثيقة قابلة للتحرير',html:'HTML',docx:'Word DOCX',pdf:'PDF',all:'حزمة ملفات'};
   const tagItems = [
+    [deliveryLabels[deliveryMode],'tag-green'],
     clsMap[selClass],
     fmtMap[outFmt],
     lenMap[lenMode],
@@ -1134,14 +1148,14 @@ function clearOutput() {
   document.getElementById('tokenCount').textContent='~0';
 }
 
-const APP_VERSION='6.0.0',CACHE_VERSION='6';
-const HISTORY_KEY='promptc_history_v2',LEGACY_HISTORY_KEY='promptc_history_v1',THEME_KEY='promptc_theme_v1';let promptHistory=[];
-function readHistory(){try{let raw=localStorage.getItem(HISTORY_KEY);if(!raw){raw=localStorage.getItem(LEGACY_HISTORY_KEY);if(raw)localStorage.setItem(HISTORY_KEY,raw)}const v=JSON.parse(raw||'[]');promptHistory=Array.isArray(v)?v.slice(0,12):[]}catch(e){promptHistory=[]}renderHistory()}
+const APP_VERSION='7.0.0',CACHE_VERSION='7';
+const HISTORY_KEY='promptc_history_v3',LEGACY_HISTORY_KEY='promptc_history_v2',OLDER_HISTORY_KEY='promptc_history_v1',THEME_KEY='promptc_theme_v1';let promptHistory=[];
+function readHistory(){try{let raw=localStorage.getItem(HISTORY_KEY)||localStorage.getItem(LEGACY_HISTORY_KEY)||localStorage.getItem(OLDER_HISTORY_KEY);if(raw)localStorage.setItem(HISTORY_KEY,raw);const v=JSON.parse(raw||'[]');promptHistory=Array.isArray(v)?v.slice(0,12):[]}catch(e){promptHistory=[]}renderHistory()}
 function saveToHistory(prompt,label){promptHistory=[{prompt,label,date:new Date().toLocaleString('ar-DZ')},...promptHistory.filter(x=>x.prompt!==prompt)].slice(0,12);try{localStorage.setItem(HISTORY_KEY,JSON.stringify(promptHistory))}catch(e){}renderHistory()}
 function renderHistory(){const list=document.getElementById('historyList');if(!list)return;list.textContent='';if(!promptHistory.length){const e=document.createElement('div');e.className='history-empty';e.textContent='لا توجد أوامر محفوظة بعد.';list.appendChild(e);return}promptHistory.forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.className='history-item';const a=document.createElement('span');a.textContent=item.label||'أمر محفوظ';const d=document.createElement('small');d.textContent=item.date||'';a.appendChild(d);const n=document.createElement('small');n.textContent=(item.prompt||'').length.toLocaleString('ar-DZ')+' حرف';b.append(a,n);b.addEventListener('click',()=>restoreHistory(i));list.appendChild(b)})}
 function restoreHistory(i){const x=promptHistory[i];if(!x)return;curPrompt=x.prompt||'';outDivider.style.display='block';outputBox.classList.add('open');document.getElementById('outLabel').textContent=x.label||'أمر محفوظ';promptBody.textContent=curPrompt;updateCounts(curPrompt);document.getElementById('historyPanel').classList.remove('open');outputBox.scrollIntoView({behavior:'smooth',block:'start'})}
 function toggleHistory(){document.getElementById('historyPanel').classList.toggle('open');renderHistory()}
-function clearHistory(){if(!confirm('هل تريد حذف سجل الأوامر المحفوظ على هذا الجهاز؟'))return;promptHistory=[];try{localStorage.removeItem(HISTORY_KEY);localStorage.removeItem(LEGACY_HISTORY_KEY)}catch(e){}renderHistory()}
+function clearHistory(){if(!confirm('هل تريد حذف سجل الأوامر المحفوظ على هذا الجهاز؟'))return;promptHistory=[];try{localStorage.removeItem(HISTORY_KEY);localStorage.removeItem(LEGACY_HISTORY_KEY);localStorage.removeItem(OLDER_HISTORY_KEY)}catch(e){}renderHistory()}
 function downloadPrompt(){if(!curPrompt)return;const blob=new Blob(['\uFEFF'+curPrompt],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='promptc-'+new Date().toISOString().slice(0,10)+'.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function applyTheme(t){document.body.classList.remove('theme-dark','theme-light');if(t!=='auto')document.body.classList.add('theme-'+t);const names={auto:'تلقائي',dark:'داكن',light:'فاتح'};document.getElementById('themeBtn').textContent='◐ المظهر: '+names[t];try{localStorage.setItem(THEME_KEY,t)}catch(e){}}
 function toggleTheme(){let t='auto';try{t=localStorage.getItem(THEME_KEY)||'auto'}catch(e){}applyTheme(t==='auto'?'dark':t==='dark'?'light':'auto')}
