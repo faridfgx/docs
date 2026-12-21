@@ -708,12 +708,9 @@ function showInfo(d) {
   const n = toArr(d.objectives).length;
   document.getElementById('icObjectives').textContent = n + ' هدف';
   infoStrip.classList.add('open');
-  updateWizard();
   classSection.classList.remove('hidden');
   typeSection.classList.remove('hidden');
   selClass = null;
-  document.getElementById('cardJmet').className = 'class-card';
-  document.getElementById('cardJma').className = 'class-card';
   document.getElementById('cardJmet').className = 'class-card';
   document.getElementById('cardJma').className = 'class-card';
   examSection.classList.remove('open');
@@ -722,6 +719,7 @@ function showInfo(d) {
   genBtn.disabled = true;
   outputBox.classList.remove('open');
   outDivider.style.display = 'none';
+  updateWizard();
 }
 
 function hideAll() {
