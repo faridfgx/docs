@@ -265,6 +265,8 @@ select option{background:var(--surface)}
 .controls-row{grid-template-columns:1fr}
 .steam-grid{grid-template-columns:repeat(2,1fr)}
 }
+
+.layout{max-width:980px;padding-top:2.25rem}.step{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:17px;margin-bottom:14px}.header-tools,.out-actions,.preset-row{display:flex;gap:7px;flex-wrap:wrap}.tool-btn,.preset-btn,.action-btn{font-family:var(--font);cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text-secondary);border-radius:6px;padding:7px 10px;font-size:11px}.tool-btn:hover,.preset-btn:hover,.action-btn:hover{border-color:var(--border-strong);color:var(--text-primary)}.history-panel{display:none;margin-top:12px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px}.history-panel.open{display:block}.history-list{display:grid;gap:6px}.history-item{display:flex;justify-content:space-between;gap:10px;text-align:right;background:var(--surface-alt);border:1px solid var(--border);border-radius:7px;padding:9px 11px;color:var(--text-primary);font-family:var(--font);cursor:pointer}.history-item small{display:block;color:var(--text-muted);font-size:10px}.history-empty{font-size:11px;color:var(--text-muted)}.preset-row{margin-top:10px}.preset-btn{padding:5px 9px}.step-label{margin-bottom:12px}.class-card:focus-visible,.type-btn:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--tag-indigo-text);outline-offset:2px}.out-actions{align-items:center}body.theme-light{color-scheme:light;--bg:#fafaf9;--surface:#fff;--surface-alt:#f5f5f3;--border:#e5e4e0;--border-strong:#cccbc7;--text-primary:#111110;--text-secondary:#6b6b68;--text-muted:#9b9b97}body.theme-dark{color-scheme:dark;--bg:#111110;--surface:#1c1c1a;--surface-alt:#222220;--border:#2e2e2b;--border-strong:#3d3d3a;--text-primary:#f0efe9;--text-secondary:#9b9b97;--text-muted:#6b6b68}@media(max-width:700px){.layout{padding:1.2rem .8rem 4rem}.step{padding:13px}.header-tools{margin-top:.8rem}}
 </style>
 </head>
 <body>
@@ -275,7 +277,7 @@ select option{background:var(--surface)}
     <div class="header-eyebrow"><span class="live-dot"></span>prompt engineer · v5 — ICDF + STEAM</div>
     <h1>مهندس الأوامر</h1>
     <p class="header-sub">توليد أوامر بيداغوجية — مادة المعلوماتية / التعليم الثانوي · إطار ICDF + منهج STEAM</p>
-    <div class="header-badges">
+    <div class="header-tools"><button class="tool-btn" id="themeBtn" type="button" onclick="toggleTheme()">◐ المظهر: تلقائي</button><button class="tool-btn" type="button" onclick="resetCustomFields()">إعادة ضبط التخصيص</button></div><div class="header-badges">
       <span class="header-badge badge-icdf">◈ ICDF Framework</span>
       <span class="header-badge badge-steam">✦ STEAM Method</span>
       <span class="header-badge">انسخ الأمر والصقه في أي نموذج لغوي</span>
@@ -465,7 +467,7 @@ select option{background:var(--surface)}
           </div>
         </div>
       </div>
-      <div class="icdf-hint">هذه الحقول تُضاف إلى الأمر المُولَّد لتعزيز دقة النتيجة. اتركها فارغة إذا أردت الإعدادات الافتراضية.</div>
+      <div class="icdf-hint">هذه الحقول تُضاف إلى الأمر المُولَّد لتعزيز دقة النتيجة. اتركها فارغة إذا أردت الإعدادات الافتراضية.</div><div class="preset-row"><button class="preset-btn" type="button" onclick="applyPreset(&quot;lesson&quot;)">قالب إعداد درس</button><button class="preset-btn" type="button" onclick="applyPreset(&quot;activity&quot;)">قالب أنشطة</button><button class="preset-btn" type="button" onclick="applyPreset(&quot;exam&quot;)">قالب تقويم</button></div>
     </div>
 
     <!-- STEP 04 -->
@@ -519,8 +521,7 @@ select option{background:var(--surface)}
         <div class="tags" id="tagsRow"></div>
       </div>
       <div class="out-actions">
-        <button class="action-btn" id="copyBtn" onclick="copyPrompt()">نسخ الأمر</button>
-        <button class="action-btn" onclick="clearOutput()">مسح</button>
+        <button class="action-btn" id="copyBtn" onclick="copyPrompt()">نسخ الأمر</button><button class="action-btn" onclick="downloadPrompt()">تحميل TXT</button><button class="action-btn" onclick="toggleHistory()">السجل</button><button class="action-btn" onclick="clearOutput()">مسح</button>
       </div>
     </div>
     <div class="prompt-body" id="promptBody">
@@ -535,6 +536,7 @@ select option{background:var(--surface)}
       <span class="meta-hint">ChatGPT · Gemini · Claude · إلخ</span>
     </div>
   </div>
+  <div class="history-panel" id="historyPanel"><div class="history-head">الأوامر السابقة المحفوظة على هذا الجهاز <button class="action-btn" type="button" onclick="clearHistory()">مسح السجل</button></div><div class="history-list" id="historyList"><div class="history-empty">لا توجد أوامر محفوظة بعد.</div></div></div>
 
 </div>
 
@@ -1051,6 +1053,7 @@ function generatePrompt() {
   }
 
   curPrompt = prompt;
+  saveToHistory(prompt, (typeLabels[selType] || selType) + ' — ' + (selClass === 'jma' ? 'ج م أ' : 'ج م ع ت'));
   outDivider.style.display = 'block';
   outputBox.classList.add('open');
 
@@ -1128,6 +1131,25 @@ function clearOutput() {
   ['charCount','wordCount'].forEach(id=>document.getElementById(id).textContent='0');
   document.getElementById('tokenCount').textContent='~0';
 }
+
+const HISTORY_KEY='promptc_history_v1',THEME_KEY='promptc_theme_v1';let promptHistory=[];
+function readHistory(){try{const v=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');promptHistory=Array.isArray(v)?v.slice(0,12):[]}catch(e){promptHistory=[]}renderHistory()}
+function saveToHistory(prompt,label){promptHistory=[{prompt,label,date:new Date().toLocaleString('ar-DZ')},...promptHistory.filter(x=>x.prompt!==prompt)].slice(0,12);try{localStorage.setItem(HISTORY_KEY,JSON.stringify(promptHistory))}catch(e){}renderHistory()}
+function renderHistory(){const list=document.getElementById('historyList');if(!list)return;list.textContent='';if(!promptHistory.length){const e=document.createElement('div');e.className='history-empty';e.textContent='لا توجد أوامر محفوظة بعد.';list.appendChild(e);return}promptHistory.forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.className='history-item';const a=document.createElement('span');a.textContent=item.label||'أمر محفوظ';const d=document.createElement('small');d.textContent=item.date||'';a.appendChild(d);const n=document.createElement('small');n.textContent=(item.prompt||'').length.toLocaleString('ar-DZ')+' حرف';b.append(a,n);b.addEventListener('click',()=>restoreHistory(i));list.appendChild(b)})}
+function restoreHistory(i){const x=promptHistory[i];if(!x)return;curPrompt=x.prompt||'';outDivider.style.display='block';outputBox.classList.add('open');document.getElementById('outLabel').textContent=x.label||'أمر محفوظ';promptBody.textContent=curPrompt;updateCounts(curPrompt);document.getElementById('historyPanel').classList.remove('open');outputBox.scrollIntoView({behavior:'smooth',block:'start'})}
+function toggleHistory(){document.getElementById('historyPanel').classList.toggle('open');renderHistory()}
+function clearHistory(){if(!confirm('هل تريد حذف سجل الأوامر المحفوظ على هذا الجهاز؟'))return;promptHistory=[];try{localStorage.removeItem(HISTORY_KEY)}catch(e){}renderHistory()}
+function downloadPrompt(){if(!curPrompt)return;const blob=new Blob(['\uFEFF'+curPrompt],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='promptc-'+new Date().toISOString().slice(0,10)+'.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function applyTheme(t){document.body.classList.remove('theme-dark','theme-light');if(t!=='auto')document.body.classList.add('theme-'+t);const names={auto:'تلقائي',dark:'داكن',light:'فاتح'};document.getElementById('themeBtn').textContent='◐ المظهر: '+names[t];try{localStorage.setItem(THEME_KEY,t)}catch(e){}}
+function toggleTheme(){let t='auto';try{t=localStorage.getItem(THEME_KEY)||'auto'}catch(e){}applyTheme(t==='auto'?'dark':t==='dark'?'light':'auto')}
+function resetCustomFields(){['icdfIdentity','icdfContext','icdfDemand','icdfFormat'].forEach(id=>document.getElementById(id).value='')}
+function applyPreset(k){const p={
+lesson:['أنت أستاذ متمرس في تدريس مادة المعلوماتية بالثانوي الجزائري، ومصمم تعليمي يعتمد التعلم النشط والتدرج البيداغوجي.','راعِ مستوى القسم والموارد المتاحة فعلياً، وقدم أمثلة من البيئة المدرسية والحياة اليومية في الجزائر دون افتراض توفر جهاز لكل تلميذ.','ركز على الفهم العميق لا الحفظ؛ اربط كل هدف بنشاط قصير ودليل تقويم، واذكر التصورات الخاطئة الشائعة وكيفية علاجها.','استخدم عناوين واضحة وجداول عند الحاجة، وافصل وثيقة التلميذ عن ملاحظات الأستاذ والإجابات النموذجية.'],
+activity:['أنت خبير في تصميم أنشطة صفية عملية وتعاونية لمادة المعلوماتية في التعليم الثانوي الجزائري.','صمم الأنشطة لقسم قد يتوفر فيه عدد محدود من الحواسيب؛ اجعل العمل بالمجموعات والبدائل الورقية ممكنة.','اجعل المتعلم ينفذ ويلاحظ ويستنتج. لكل نشاط حدد الهدف والزمن والتعليمات والناتج ومعايير النجاح والتصحيح والتدخل العلاجي.','قدم الأنشطة في أوراق قابلة للطباعة، ثم أضف دليلاً منفصلاً للأستاذ يتضمن التنظيم والإجابات.'],
+exam:['أنت خبير تقويم تربوي ومختص في إعداد اختبارات مادة المعلوماتية للثانوي الجزائري.','التزم حصراً بالوحدات والموارد المحددة في الإعدادات، وراعِ المستوى والزمن الواقعيين.','تحقق من وضوح المعطيات وقابلية كل سؤال للحل، ووازن بين مستويات التفكير، ووزع النقاط بدقة مع قبول الإجابات البديلة الصحيحة.','افصل ورقة التلميذ عن التصحيح وسلم التنقيط، وأضف جدول مطابقة بين الأسئلة والأهداف والوحدات.']};
+if(!p[k])return;['icdfIdentity','icdfContext','icdfDemand','icdfFormat'].forEach((id,i)=>document.getElementById(id).value=p[k][i]);document.getElementById('icdfPanel').style.display='block';document.getElementById('icdfPanel').scrollIntoView({behavior:'smooth',block:'nearest'})}
+(function(){let t='auto';try{t=localStorage.getItem(THEME_KEY)||'auto'}catch(e){}applyTheme(t);readHistory()})();
+
 </script>
 </body>
 </html>
