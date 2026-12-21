@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="application-version" content="7.0.0">
-<meta name="cache-version" content="7">
+<meta name="application-version" content="8.0.0">
+<meta name="cache-version" content="8">
 <title>مهندس الأوامر — ICDF + STEAM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -280,6 +280,31 @@ select option{background:var(--surface)}
 .layout{max-width:980px;padding-top:2.25rem}.step{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:17px;margin-bottom:14px}.header-tools,.out-actions,.preset-row{display:flex;gap:7px;flex-wrap:wrap}.tool-btn,.preset-btn,.action-btn{font-family:var(--font);cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text-secondary);border-radius:6px;padding:7px 10px;font-size:11px}.tool-btn:hover,.preset-btn:hover,.action-btn:hover{border-color:var(--border-strong);color:var(--text-primary)}.history-panel{display:none;margin-top:12px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px}.history-panel.open{display:block}.history-list{display:grid;gap:6px}.history-item{display:flex;justify-content:space-between;gap:10px;text-align:right;background:var(--surface-alt);border:1px solid var(--border);border-radius:7px;padding:9px 11px;color:var(--text-primary);font-family:var(--font);cursor:pointer}.history-item small{display:block;color:var(--text-muted);font-size:10px}.history-empty{font-size:11px;color:var(--text-muted)}.preset-row{margin-top:10px}.preset-btn{padding:5px 9px}.step-label{margin-bottom:12px}.class-card:focus-visible,.type-btn:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--tag-indigo-text);outline-offset:2px}.out-actions{align-items:center}body.theme-light{color-scheme:light;--bg:#fafaf9;--surface:#fff;--surface-alt:#f5f5f3;--border:#e5e4e0;--border-strong:#cccbc7;--text-primary:#111110;--text-secondary:#6b6b68;--text-muted:#9b9b97}body.theme-dark{color-scheme:dark;--bg:#111110;--surface:#1c1c1a;--surface-alt:#222220;--border:#2e2e2b;--border-strong:#3d3d3a;--text-primary:#f0efe9;--text-secondary:#9b9b97;--text-muted:#6b6b68}@media(max-width:700px){.layout{padding:1.2rem .8rem 4rem}.step{padding:13px}.header-tools{margin-top:.8rem}}
 
 .delivery-panel{background:var(--surface);border:1px solid var(--tag-green-border);border-radius:var(--radius-lg);padding:15px;margin:12px 0}.delivery-title{font-size:13px;font-weight:600;margin-bottom:4px}.delivery-hint{font-size:11px;color:var(--text-muted);margin-bottom:11px;line-height:1.6}.delivery-options{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.delivery-option{border:1px solid var(--border);background:var(--surface-alt);border-radius:7px;padding:9px 8px;text-align:center;cursor:pointer;color:var(--text-secondary);font:inherit;font-size:11px;line-height:1.5}.delivery-option.on{border-color:var(--tag-green-text);background:var(--tag-green-bg);color:var(--tag-green-text);font-weight:600}.delivery-option small{display:block;font:10px var(--mono)}@media(max-width:600px){.delivery-options{grid-template-columns:repeat(2,1fr)}}
+
+/* FIVE-PHASE WIZARD */
+.wizard{margin-top:1.5rem;padding:18px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface)}
+.wizard-top{padding:4px 2px 18px;margin-bottom:20px;border-bottom:1px solid var(--border)}
+.wizard-progress-copy{display:flex;justify-content:space-between;margin-bottom:12px;font-size:11px;color:var(--text-muted)}
+.wizard-progress-copy span:last-child{font-weight:600;color:var(--text-primary)}
+.wizard-track{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;position:relative}
+.wizard-track:before{content:'';position:absolute;top:15px;left:8%;right:8%;height:2px;background:var(--border)}
+.wizard-dot{position:relative;width:31px;height:31px;justify-self:center;border:1px solid var(--border-strong);border-radius:50%;background:var(--surface);color:var(--text-muted);font:11px var(--mono);cursor:pointer}
+.wizard-dot.active,.wizard-dot.done{background:var(--text-primary);border-color:var(--text-primary);color:var(--bg)}
+.wizard-dot:disabled{cursor:default;opacity:.55}
+.wizard-phase{display:none;min-height:220px;animation:fadeIn .18s ease}
+.wizard-phase.active{display:block}
+.phase-heading{display:flex;gap:12px;align-items:flex-start;margin-bottom:22px}
+.phase-heading>span{padding:5px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface-alt);font:11px var(--mono);color:var(--text-muted)}
+.phase-heading h2{font-size:17px;font-weight:600}.phase-heading p{margin-top:3px;font-size:12px;color:var(--text-secondary)}
+.wizard-phase .step{margin-bottom:18px}.wizard-phase .step-label{margin-bottom:10px}
+.wizard-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid var(--border)}
+.wizard-back,.wizard-next{padding:9px 16px;border:1px solid var(--border);border-radius:var(--radius);font:500 12px var(--font);cursor:pointer}
+.wizard-back{background:var(--surface);color:var(--text-secondary)}.wizard-next{background:var(--text-primary);border-color:var(--text-primary);color:var(--bg)}
+.wizard-next:disabled{opacity:.35;cursor:not-allowed}.wizard-nav-hint{flex:1;text-align:center;font-size:10px;color:var(--text-muted)}
+.wizard-review{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.review-item{min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-alt)}
+.review-item span{display:block;margin-bottom:3px;font-size:10px;color:var(--text-muted)}.review-item strong{display:block;font-size:12px;font-weight:500;overflow-wrap:anywhere}
+@media(max-width:600px){.wizard{padding:13px}.wizard-review{grid-template-columns:1fr}.wizard-nav-hint{font-size:9px}.wizard-back,.wizard-next{padding:9px 12px}}
 </style>
 </head>
 <body>
@@ -287,7 +312,7 @@ select option{background:var(--surface)}
 
   <!-- HEADER -->
   <div class="header">
-    <div class="header-eyebrow"><span class="live-dot"></span>prompt engineer · v7 — ICDF + STEAM + DOCS</div>
+    <div class="header-eyebrow"><span class="live-dot"></span>prompt engineer · v8 — ICDF + STEAM + DOCS</div>
     <h1>مهندس الأوامر</h1>
     <p class="header-sub">توليد أوامر بيداغوجية — مادة المعلوماتية / التعليم الثانوي · إطار ICDF + منهج STEAM</p>
     <div class="header-tools"><button class="tool-btn" id="themeBtn" type="button" onclick="toggleTheme()">◐ المظهر: تلقائي</button><button class="tool-btn" type="button" onclick="resetCustomFields()">إعادة ضبط التخصيص</button></div><div class="header-badges">
@@ -323,51 +348,15 @@ select option{background:var(--surface)}
     </div>
   </details>
 
-  <!-- STEP 01 -->
-  <div class="step">
-    <div class="step-label">
-      <span class="step-num">01</span>
-      <span class="step-title">المجال والوحدة</span>
-    </div>
-    <div class="row-2">
-      <div class="sel-wrap"><select id="areaSelect"><option value="">— اختر المجال —</option></select></div>
-      <div class="sel-wrap"><select id="unitSelect" disabled><option value="">— اختر الوحدة —</option></select></div>
-    </div>
-  </div>
-
-  <!-- INFO STRIP -->
-  <div class="info-strip" id="infoStrip">
-    <div class="info-tile"><div class="info-tile-label">DURATION</div><div class="info-tile-value" id="icDuration">—</div></div>
-    <div class="info-tile"><div class="info-tile-label">COMPETENCY</div><div class="info-tile-value" id="icCompetency">—</div></div>
-    <div class="info-tile"><div class="info-tile-label">OBJECTIVES</div><div class="info-tile-value" id="icObjectives">—</div></div>
-  </div>
-
-  <!-- STEP 02 -->
-  <div class="step hidden" id="classSection">
-    <div class="step-label">
-      <span class="step-num">02</span>
-      <span class="step-title">القسم</span>
-    </div>
-    <div class="class-grid">
-      <div class="class-card" id="cardJmet" onclick="selectClass('jmet')">
-        <div class="card-check"></div>
-        <span class="card-name">ج م ع ت</span>
-        <span class="card-level">متوسط → جيد</span>
-        <span class="card-desc">تلاميذ قادرون على الاستيعاب بسرعة، يتقبّلون المفاهيم التقنية ويمكن تحدّيهم بمسائل أعمق.</span>
-        <div class="level-bar"><div class="lv on"></div><div class="lv on"></div><div class="lv on"></div><div class="lv on"></div><div class="lv"></div></div>
-      </div>
-      <div class="class-card" id="cardJma" onclick="selectClass('jma')">
-        <div class="card-check"></div>
-        <span class="card-name">ج م أ</span>
-        <span class="card-level">ضعيف → متوسط</span>
-        <span class="card-desc">تلاميذ يحتاجون تبسيطاً مكثفاً، تدرجاً بطيئاً، وأمثلة ملموسة من واقعهم اليومي.</span>
-        <div class="level-bar"><div class="lv on"></div><div class="lv on"></div><div class="lv"></div><div class="lv"></div><div class="lv"></div></div>
+  <!-- GUIDED WIZARD -->
+  <div class="wizard" id="promptWizard">
+    <div class="wizard-top"><div class="wizard-progress-copy"><span id="wizardPhaseLabel">المرحلة 1 من 5</span><span id="wizardPhaseName">نوع المحتوى</span></div>
+      <div class="wizard-track">
+        <button type="button" class="wizard-dot active" data-go="0">1</button><button type="button" class="wizard-dot" data-go="1">2</button><button type="button" class="wizard-dot" data-go="2">3</button><button type="button" class="wizard-dot" data-go="3">4</button><button type="button" class="wizard-dot" data-go="4">5</button>
       </div>
     </div>
-  </div>
-
-  <!-- STEP 03 -->
-  <div class="step hidden" id="typeSection">
+    <section class="wizard-phase active" data-phase="0"><div class="phase-heading"><span>01</span><div><h2>نوع المحتوى</h2><p>ما الذي تريد إعداده؟ اختر نوعاً للبدء.</p></div></div>  <!-- STEP 03 -->
+  <div class="step" id="typeSection">
     <div class="step-label">
       <span class="step-num">03</span>
       <span class="step-title">نوع المحتوى</span>
@@ -441,7 +430,52 @@ select option{background:var(--surface)}
       </div>
     </div>
 
-    <!-- STEAM CUSTOMIZATION PANEL -->
+  </div></section>
+    <section class="wizard-phase" data-phase="1"><div class="phase-heading"><span>02</span><div><h2>السياق التعليمي</h2><p>حدد المجال والوحدة والقسم المستهدف.</p></div></div>  <!-- STEP 01 -->
+  <div class="step">
+    <div class="step-label">
+      <span class="step-num">01</span>
+      <span class="step-title">المجال والوحدة</span>
+    </div>
+    <div class="row-2">
+      <div class="sel-wrap"><select id="areaSelect"><option value="">— اختر المجال —</option></select></div>
+      <div class="sel-wrap"><select id="unitSelect" disabled><option value="">— اختر الوحدة —</option></select></div>
+    </div>
+  </div>
+
+  <!-- INFO STRIP -->
+  <div class="info-strip" id="infoStrip">
+    <div class="info-tile"><div class="info-tile-label">DURATION</div><div class="info-tile-value" id="icDuration">—</div></div>
+    <div class="info-tile"><div class="info-tile-label">COMPETENCY</div><div class="info-tile-value" id="icCompetency">—</div></div>
+    <div class="info-tile"><div class="info-tile-label">OBJECTIVES</div><div class="info-tile-value" id="icObjectives">—</div></div>
+  </div>
+
+  <!-- STEP 02 -->
+  <div class="step" id="classSection">
+    <div class="step-label">
+      <span class="step-num">02</span>
+      <span class="step-title">القسم</span>
+    </div>
+    <div class="class-grid">
+      <div class="class-card" id="cardJmet" onclick="selectClass('jmet')">
+        <div class="card-check"></div>
+        <span class="card-name">ج م ع ت</span>
+        <span class="card-level">متوسط → جيد</span>
+        <span class="card-desc">تلاميذ قادرون على الاستيعاب بسرعة، يتقبّلون المفاهيم التقنية ويمكن تحدّيهم بمسائل أعمق.</span>
+        <div class="level-bar"><div class="lv on"></div><div class="lv on"></div><div class="lv on"></div><div class="lv on"></div><div class="lv"></div></div>
+      </div>
+      <div class="class-card" id="cardJma" onclick="selectClass('jma')">
+        <div class="card-check"></div>
+        <span class="card-name">ج م أ</span>
+        <span class="card-level">ضعيف → متوسط</span>
+        <span class="card-desc">تلاميذ يحتاجون تبسيطاً مكثفاً، تدرجاً بطيئاً، وأمثلة ملموسة من واقعهم اليومي.</span>
+        <div class="level-bar"><div class="lv on"></div><div class="lv on"></div><div class="lv"></div><div class="lv"></div><div class="lv"></div></div>
+      </div>
+    </div>
+  </div>
+
+</section>
+    <section class="wizard-phase" data-phase="2"><div class="phase-heading"><span>03</span><div><h2>الإعدادات البيداغوجية</h2><p>استخدم التوصيات الافتراضية أو خصّص ICDF وSTEAM.</p></div></div>    <!-- STEAM CUSTOMIZATION PANEL -->
     <div class="steam-panel" id="steamPanel">
       <div class="steam-label">✦ تخصيص أبعاد STEAM المُدمجة</div>
       <div class="steam-grid">
@@ -486,7 +520,8 @@ select option{background:var(--surface)}
       <div class="icdf-hint">هذه الحقول تُضاف إلى الأمر المُولَّد لتعزيز دقة النتيجة. اتركها فارغة إذا أردت الإعدادات الافتراضية.</div><div class="preset-row"><button class="preset-btn" type="button" onclick="applyPreset(&quot;lesson&quot;)">قالب إعداد درس</button><button class="preset-btn" type="button" onclick="applyPreset(&quot;activity&quot;)">قالب أنشطة</button><button class="preset-btn" type="button" onclick="applyPreset(&quot;exam&quot;)">قالب تقويم</button></div>
     </div>
 
-    <!-- STEP 04 -->
+</section>
+    <section class="wizard-phase" data-phase="3"><div class="phase-heading"><span>04</span><div><h2>طريقة التسليم والتنسيق</h2><p>اختر شكل الوثيقة ومستوى التفصيل.</p></div></div>    <!-- STEP 04 -->
     <div class="step" style="margin-top:1.5rem;margin-bottom:0">
       <div class="step-label">
         <span class="step-num">04</span>
@@ -523,8 +558,11 @@ select option{background:var(--surface)}
     </div>
 
 <div class="delivery-panel"><div class="delivery-title">طريقة تسليم النتيجة</div><div class="delivery-hint">اختر ما تريده من النموذج اللغوي: أمراً فقط، أم وثيقة تعليمية جاهزة للتحرير والطباعة. عند اختيار ملف، اطلب إنشاءه فعلياً إن كانت المنصة تدعم ذلك.</div><div class="delivery-options"><button type="button" class="delivery-option on" data-delivery="prompt" onclick="selectDelivery(this)">الأمر فقط<small>Prompt only</small></button><button type="button" class="delivery-option" data-delivery="editable" onclick="selectDelivery(this)">محتوى قابل للتحرير<small>Editable text</small></button><button type="button" class="delivery-option" data-delivery="html" onclick="selectDelivery(this)">صفحة HTML<small>.html</small></button><button type="button" class="delivery-option" data-delivery="docx" onclick="selectDelivery(this)">ملف Word<small>.docx</small></button><button type="button" class="delivery-option" data-delivery="pdf" onclick="selectDelivery(this)">ملف PDF للطباعة<small>.pdf</small></button><button type="button" class="delivery-option" data-delivery="all" onclick="selectDelivery(this)">الحزمة الكاملة<small>HTML + DOCX + PDF</small></button></div></div>
-    <button class="gen-btn" id="genBtn" onclick="generatePrompt()" disabled>
-      <div class="spin" id="spinner"></div>
+</section>
+    <section class="wizard-phase" data-phase="4"><div class="phase-heading"><span>05</span><div><h2>المراجعة والتوليد</h2><p>راجع اختياراتك ثم أنشئ الأمر النهائي.</p></div></div><div class="wizard-review" id="wizardReview"></div>    <button class="gen-btn" id="genBtn" onclick="generatePrompt()" disabled>
+      <div class="spin" id="spinner"></div></section>
+    <div class="wizard-nav"><button type="button" class="wizard-back" id="wizardBack" onclick="wizardBack()">السابق</button><span class="wizard-nav-hint" id="wizardNavHint">اختر نوع المحتوى للمتابعة</span><button type="button" class="wizard-next" id="wizardNext" onclick="wizardNext()">التالي ←</button></div>
+  </div>
       <span id="genBtnText">⚡ توليد الأمر بإطار ICDF</span>
     </button>
   </div>
@@ -662,8 +700,9 @@ function showInfo(d) {
   infoStrip.classList.add('open');
   classSection.classList.remove('hidden');
   typeSection.classList.remove('hidden');
-  selType = null; selClass = null;
-  document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+  selClass = null;
+  document.getElementById('cardJmet').className = 'class-card';
+  document.getElementById('cardJma').className = 'class-card';
   document.getElementById('cardJmet').className = 'class-card';
   document.getElementById('cardJma').className = 'class-card';
   examSection.classList.remove('open');
@@ -676,8 +715,8 @@ function showInfo(d) {
 
 function hideAll() {
   infoStrip.classList.remove('open');
-  classSection.classList.add('hidden');
-  typeSection.classList.add('hidden');
+  classSection.classList.remove('hidden');
+  typeSection.classList.remove('hidden');
   examSection.classList.remove('open');
   steamPanel.classList.remove('open');
   icdfPanel.style.display = 'none';
@@ -690,7 +729,7 @@ function selectClass(cls) {
   selClass = cls;
   document.getElementById('cardJmet').className = 'class-card' + (cls==='jmet' ? ' sel-jmet' : '');
   document.getElementById('cardJma').className = 'class-card' + (cls==='jma' ? ' sel-jma' : '');
-  checkBtn();
+  checkBtn(); updateWizard();
 }
 
 function selectType(el) {
@@ -717,7 +756,7 @@ function selectType(el) {
     p.classList.toggle('on', !!activeSteam[key]);
   });
   updateSteamApproach();
-  checkBtn();
+  checkBtn(); updateWizard();
 }
 
 function toggleSteam(el) {
@@ -757,7 +796,7 @@ function buildUnitsGrid() {
 function toggleExamUnit(key, chip) {
   if (selectedExamUnits.has(key)) { selectedExamUnits.delete(key); chip.classList.remove('selected'); }
   else { if (selectedExamUnits.size >= 6) return; selectedExamUnits.add(key); chip.classList.add('selected'); }
-  updateUnitCount(); checkBtn();
+  updateUnitCount(); checkBtn(); updateWizard();
 }
 
 function updateUnitCount() {
@@ -768,15 +807,44 @@ function updateUnitCount() {
 
 function selectExCount(el) { document.querySelectorAll('#exCountPills .exam-param-pill').forEach(b=>b.classList.remove('on')); el.classList.add('on'); examExCount=parseInt(el.dataset.count); }
 function selectExDur(el) { document.querySelectorAll('#exDurPills .exam-param-pill').forEach(b=>b.classList.remove('on')); el.classList.add('on'); examDuration=parseInt(el.dataset.dur); }
-function selectFmt(el) { document.querySelectorAll('.ctrl-pill[data-fmt]').forEach(b=>b.classList.remove('on')); el.classList.add('on'); outFmt=el.dataset.fmt; }
-function selectLen(el) { document.querySelectorAll('.ctrl-pill[data-len]').forEach(b=>b.classList.remove('on')); el.classList.add('on'); lenMode=el.dataset.len; }
-function selectDelivery(el){document.querySelectorAll('.delivery-option').forEach(b=>b.classList.remove('on'));el.classList.add('on');deliveryMode=el.dataset.delivery;}
+function selectFmt(el) { document.querySelectorAll('.ctrl-pill[data-fmt]').forEach(b=>b.classList.remove('on')); el.classList.add('on'); outFmt=el.dataset.fmt; updateWizard(); }
+function selectLen(el) { document.querySelectorAll('.ctrl-pill[data-len]').forEach(b=>b.classList.remove('on')); el.classList.add('on'); lenMode=el.dataset.len; updateWizard(); }
+function selectDelivery(el){document.querySelectorAll('.delivery-option').forEach(b=>b.classList.remove('on'));el.classList.add('on');deliveryMode=el.dataset.delivery;updateWizard();}
 function toggleStrict() { strictMode=!strictMode; document.getElementById('strictToggle').classList.toggle('on',strictMode); document.getElementById('strictLabel').textContent=strictMode?'مفعّل':'غير مفعل'; }
 
 function checkBtn() {
   if (selType === 'exam') genBtn.disabled = !(selClass && selectedExamUnits.size > 0);
   else genBtn.disabled = !(selType && selClass && curData);
 }
+
+
+let wizardStep=0;
+const wizardNames=['نوع المحتوى','السياق التعليمي','الإعدادات البيداغوجية','طريقة التسليم','المراجعة والتوليد'];
+function wizardValid(n){
+ if(n===0)return !!selType&&(selType!=='exam'||selectedExamUnits.size>0);
+ if(n===1)return !!selClass&&(selType==='exam'||!!(areaEl.value&&unitEl.value&&curData));
+ return true;
+}
+function wizardSummary(){
+ const context=selType==='exam'?[...selectedExamUnits].map(k=>JSON.parse(k).unit).join('، '):(areaEl.value&&unitEl.value?areaEl.value+' / '+unitEl.value:'—');
+ const rows=[['نوع المحتوى',typeLabels[selType]||'—'],['القسم',selClass?(selClass==='jma'?'جذع مشترك آداب':'جذع مشترك علوم وتكنولوجيا'):'—'],['المجال / الوحدات',context],['أبعاد STEAM',Object.entries(activeSteam).filter(([,v])=>v).map(([k])=>k).join(' · ')||'غير مفعّل'],['تنسيق الإخراج',outFmt],['حجم الإخراج',lenMode],['طريقة التسليم',({prompt:'الأمر فقط',editable:'محتوى قابل للتحرير',html:'HTML',docx:'Word DOCX',pdf:'PDF',all:'الحزمة الكاملة'})[deliveryMode]],['الوضع الصارم',strictMode?'مفعّل':'غير مفعّل']];
+ document.getElementById('wizardReview').innerHTML=rows.map(([k,v])=>'<div class="review-item"><span>'+k+'</span><strong>'+v+'</strong></div>').join('');
+}
+function wizardShow(n){
+ wizardStep=Math.max(0,Math.min(4,n));
+ document.querySelectorAll('.wizard-phase').forEach((p,i)=>p.classList.toggle('active',i===wizardStep));
+ document.querySelectorAll('.wizard-dot').forEach((b,i)=>{b.classList.toggle('active',i===wizardStep);b.classList.toggle('done',i<wizardStep);b.disabled=i>wizardStep;});
+ document.getElementById('wizardPhaseLabel').textContent='المرحلة '+(wizardStep+1)+' من 5';
+ document.getElementById('wizardPhaseName').textContent=wizardNames[wizardStep];
+ document.getElementById('wizardBack').style.visibility=wizardStep===0?'hidden':'visible';
+ const next=document.getElementById('wizardNext');next.style.display=wizardStep===4?'none':'inline-flex';next.disabled=!wizardValid(wizardStep);
+ document.getElementById('wizardNavHint').textContent=wizardValid(wizardStep)?'يمكنك المتابعة أو الرجوع لتعديل اختياراتك':'أكمل الاختيارات المطلوبة للمتابعة';
+ if(wizardStep===4)wizardSummary();
+}
+function wizardNext(){if(wizardValid(wizardStep))wizardShow(wizardStep+1);}
+function wizardBack(){wizardShow(wizardStep-1);}
+function updateWizard(){if(document.getElementById('wizardNext'))wizardShow(wizardStep);}
+document.querySelectorAll('.wizard-dot').forEach(b=>b.addEventListener('click',()=>{const n=+b.dataset.go;if(n<=wizardStep)wizardShow(n);}));
 
 const toArr = v => v ? (Array.isArray(v) ? v : [v]) : [];
 
@@ -1079,6 +1147,7 @@ function generatePrompt() {
   }
 
   curPrompt = prompt;
+  wizardShow(4);
   saveToHistory(prompt, (typeLabels[selType] || selType) + ' — ' + (selClass === 'jma' ? 'ج م أ' : 'ج م ع ت'));
   outDivider.style.display = 'block';
   outputBox.classList.add('open');
@@ -1160,14 +1229,14 @@ function clearOutput() {
   document.getElementById('tokenCount').textContent='~0';
 }
 
-const APP_VERSION='7.0.0',CACHE_VERSION='7';
-const HISTORY_KEY='promptc_history_v3',LEGACY_HISTORY_KEY='promptc_history_v2',OLDER_HISTORY_KEY='promptc_history_v1',THEME_KEY='promptc_theme_v1';let promptHistory=[];
-function readHistory(){try{let raw=localStorage.getItem(HISTORY_KEY)||localStorage.getItem(LEGACY_HISTORY_KEY)||localStorage.getItem(OLDER_HISTORY_KEY);if(raw)localStorage.setItem(HISTORY_KEY,raw);const v=JSON.parse(raw||'[]');promptHistory=Array.isArray(v)?v.slice(0,12):[]}catch(e){promptHistory=[]}renderHistory()}
+const APP_VERSION='8.0.0',CACHE_VERSION='8';
+const HISTORY_KEY='promptc_history_v4',LEGACY_HISTORY_KEY='promptc_history_v3',OLDER_HISTORY_KEY='promptc_history_v2',THEME_KEY='promptc_theme_v1';let promptHistory=[];
+function readHistory(){try{let raw=localStorage.getItem(HISTORY_KEY)||localStorage.getItem(LEGACY_HISTORY_KEY)||localStorage.getItem(OLDER_HISTORY_KEY)||localStorage.getItem('promptc_history_v1');if(raw)localStorage.setItem(HISTORY_KEY,raw);const v=JSON.parse(raw||'[]');promptHistory=Array.isArray(v)?v.slice(0,12):[]}catch(e){promptHistory=[]}renderHistory()}
 function saveToHistory(prompt,label){promptHistory=[{prompt,label,date:new Date().toLocaleString('ar-DZ')},...promptHistory.filter(x=>x.prompt!==prompt)].slice(0,12);try{localStorage.setItem(HISTORY_KEY,JSON.stringify(promptHistory))}catch(e){}renderHistory()}
 function renderHistory(){const list=document.getElementById('historyList');if(!list)return;list.textContent='';if(!promptHistory.length){const e=document.createElement('div');e.className='history-empty';e.textContent='لا توجد أوامر محفوظة بعد.';list.appendChild(e);return}promptHistory.forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.className='history-item';const a=document.createElement('span');a.textContent=item.label||'أمر محفوظ';const d=document.createElement('small');d.textContent=item.date||'';a.appendChild(d);const n=document.createElement('small');n.textContent=(item.prompt||'').length.toLocaleString('ar-DZ')+' حرف';b.append(a,n);b.addEventListener('click',()=>restoreHistory(i));list.appendChild(b)})}
 function restoreHistory(i){const x=promptHistory[i];if(!x)return;curPrompt=x.prompt||'';outDivider.style.display='block';outputBox.classList.add('open');document.getElementById('outLabel').textContent=x.label||'أمر محفوظ';promptBody.textContent=curPrompt;updateCounts(curPrompt);document.getElementById('historyPanel').classList.remove('open');outputBox.scrollIntoView({behavior:'smooth',block:'start'})}
 function toggleHistory(){document.getElementById('historyPanel').classList.toggle('open');renderHistory()}
-function clearHistory(){if(!confirm('هل تريد حذف سجل الأوامر المحفوظ على هذا الجهاز؟'))return;promptHistory=[];try{localStorage.removeItem(HISTORY_KEY);localStorage.removeItem(LEGACY_HISTORY_KEY);localStorage.removeItem(OLDER_HISTORY_KEY)}catch(e){}renderHistory()}
+function clearHistory(){if(!confirm('هل تريد حذف سجل الأوامر المحفوظ على هذا الجهاز؟'))return;promptHistory=[];try{localStorage.removeItem(HISTORY_KEY);localStorage.removeItem(LEGACY_HISTORY_KEY);localStorage.removeItem(OLDER_HISTORY_KEY);localStorage.removeItem('promptc_history_v1')}catch(e){}renderHistory()}
 function downloadPrompt(){if(!curPrompt)return;const blob=new Blob(['\uFEFF'+curPrompt],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='promptc-'+new Date().toISOString().slice(0,10)+'.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function applyTheme(t){document.body.classList.remove('theme-dark','theme-light');if(t!=='auto')document.body.classList.add('theme-'+t);const names={auto:'تلقائي',dark:'داكن',light:'فاتح'};document.getElementById('themeBtn').textContent='◐ المظهر: '+names[t];try{localStorage.setItem(THEME_KEY,t)}catch(e){}}
 function toggleTheme(){let t='auto';try{t=localStorage.getItem(THEME_KEY)||'auto'}catch(e){}applyTheme(t==='auto'?'dark':t==='dark'?'light':'auto')}
