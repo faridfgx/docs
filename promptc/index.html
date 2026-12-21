@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="application-version" content="6.0.0">
+<meta name="cache-version" content="6">
 <title>مهندس الأوامر — ICDF + STEAM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -274,7 +276,7 @@ select option{background:var(--surface)}
 
   <!-- HEADER -->
   <div class="header">
-    <div class="header-eyebrow"><span class="live-dot"></span>prompt engineer · v5 — ICDF + STEAM</div>
+    <div class="header-eyebrow"><span class="live-dot"></span>prompt engineer · v6 — ICDF + STEAM</div>
     <h1>مهندس الأوامر</h1>
     <p class="header-sub">توليد أوامر بيداغوجية — مادة المعلوماتية / التعليم الثانوي · إطار ICDF + منهج STEAM</p>
     <div class="header-tools"><button class="tool-btn" id="themeBtn" type="button" onclick="toggleTheme()">◐ المظهر: تلقائي</button><button class="tool-btn" type="button" onclick="resetCustomFields()">إعادة ضبط التخصيص</button></div><div class="header-badges">
@@ -1132,13 +1134,14 @@ function clearOutput() {
   document.getElementById('tokenCount').textContent='~0';
 }
 
-const HISTORY_KEY='promptc_history_v1',THEME_KEY='promptc_theme_v1';let promptHistory=[];
-function readHistory(){try{const v=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');promptHistory=Array.isArray(v)?v.slice(0,12):[]}catch(e){promptHistory=[]}renderHistory()}
+const APP_VERSION='6.0.0',CACHE_VERSION='6';
+const HISTORY_KEY='promptc_history_v2',LEGACY_HISTORY_KEY='promptc_history_v1',THEME_KEY='promptc_theme_v1';let promptHistory=[];
+function readHistory(){try{let raw=localStorage.getItem(HISTORY_KEY);if(!raw){raw=localStorage.getItem(LEGACY_HISTORY_KEY);if(raw)localStorage.setItem(HISTORY_KEY,raw)}const v=JSON.parse(raw||'[]');promptHistory=Array.isArray(v)?v.slice(0,12):[]}catch(e){promptHistory=[]}renderHistory()}
 function saveToHistory(prompt,label){promptHistory=[{prompt,label,date:new Date().toLocaleString('ar-DZ')},...promptHistory.filter(x=>x.prompt!==prompt)].slice(0,12);try{localStorage.setItem(HISTORY_KEY,JSON.stringify(promptHistory))}catch(e){}renderHistory()}
 function renderHistory(){const list=document.getElementById('historyList');if(!list)return;list.textContent='';if(!promptHistory.length){const e=document.createElement('div');e.className='history-empty';e.textContent='لا توجد أوامر محفوظة بعد.';list.appendChild(e);return}promptHistory.forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.className='history-item';const a=document.createElement('span');a.textContent=item.label||'أمر محفوظ';const d=document.createElement('small');d.textContent=item.date||'';a.appendChild(d);const n=document.createElement('small');n.textContent=(item.prompt||'').length.toLocaleString('ar-DZ')+' حرف';b.append(a,n);b.addEventListener('click',()=>restoreHistory(i));list.appendChild(b)})}
 function restoreHistory(i){const x=promptHistory[i];if(!x)return;curPrompt=x.prompt||'';outDivider.style.display='block';outputBox.classList.add('open');document.getElementById('outLabel').textContent=x.label||'أمر محفوظ';promptBody.textContent=curPrompt;updateCounts(curPrompt);document.getElementById('historyPanel').classList.remove('open');outputBox.scrollIntoView({behavior:'smooth',block:'start'})}
 function toggleHistory(){document.getElementById('historyPanel').classList.toggle('open');renderHistory()}
-function clearHistory(){if(!confirm('هل تريد حذف سجل الأوامر المحفوظ على هذا الجهاز؟'))return;promptHistory=[];try{localStorage.removeItem(HISTORY_KEY)}catch(e){}renderHistory()}
+function clearHistory(){if(!confirm('هل تريد حذف سجل الأوامر المحفوظ على هذا الجهاز؟'))return;promptHistory=[];try{localStorage.removeItem(HISTORY_KEY);localStorage.removeItem(LEGACY_HISTORY_KEY)}catch(e){}renderHistory()}
 function downloadPrompt(){if(!curPrompt)return;const blob=new Blob(['\uFEFF'+curPrompt],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='promptc-'+new Date().toISOString().slice(0,10)+'.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function applyTheme(t){document.body.classList.remove('theme-dark','theme-light');if(t!=='auto')document.body.classList.add('theme-'+t);const names={auto:'تلقائي',dark:'داكن',light:'فاتح'};document.getElementById('themeBtn').textContent='◐ المظهر: '+names[t];try{localStorage.setItem(THEME_KEY,t)}catch(e){}}
 function toggleTheme(){let t='auto';try{t=localStorage.getItem(THEME_KEY)||'auto'}catch(e){}applyTheme(t==='auto'?'dark':t==='dark'?'light':'auto')}
