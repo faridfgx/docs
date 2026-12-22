@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="application-version" content="8.0.0">
 <meta name="cache-version" content="8">
-<title>مهندس الأوامر — ICDF + STEAM</title>
+<title>مولّد الأوامر الذكية | وثائق أستاذ المعلوماتية</title>
+<meta name="description" content="أنشئ أوامر تعليمية احترافية لمادة المعلوماتية وفق إطاري ICDF وSTEAM.">
+<link rel="icon" type="image/x-icon" href="../imgs/favicon.ico">
+<link rel="stylesheet" href="../styles.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Arabic:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -313,19 +316,62 @@ select option{background:var(--surface)}
 .recommendation-card{padding:13px 15px;margin-bottom:14px;border:1px solid var(--tag-green-border);border-radius:var(--radius);background:var(--tag-green-bg);color:var(--tag-green-text)}
 .recommendation-card strong{display:block;font-size:12px;margin-bottom:4px}.recommendation-card p{font-size:11px;line-height:1.7}
 @media(max-width:600px){.mode-switch{align-items:flex-start;flex-direction:column}.mode-buttons{width:100%}.mode-btn{flex:1}}
+
+/* Match the main CSDocs visual language while keeping the generator controls self-contained. */
+:root{
+  --bg:#f3f6fb;--surface:#fff;--surface-alt:#f8fafc;--border:#e2e8f0;--border-strong:#cbd5e1;
+  --accent:#1e40af;--accent-muted:#3b82f6;--text-primary:#111827;--text-secondary:#4b5563;--text-muted:#6b7280;
+  --font:'Noto Sans Arabic',sans-serif;
+  --tag-indigo-bg:#eff6ff;--tag-indigo-text:#1e40af;--tag-indigo-border:#bfdbfe;
+  --tag-rose-bg:#ecfeff;--tag-rose-text:#0e7490;--tag-rose-border:#a5f3fc;
+}
+body{background:linear-gradient(135deg,#f8fafc 0%,#e8eef8 100%);font-family:var(--font)}
+.layout{max-width:1200px;padding:2rem 1rem 5rem}
+.header{position:relative;margin-bottom:1.75rem;padding:2rem 2rem 1.5rem;border:1px solid #e5e7eb;border-radius:16px;background:#fff;box-shadow:0 10px 24px rgba(15,23,42,.08);text-align:center;overflow:hidden}
+.header::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#1e40af,#3b82f6,#06b6d4)}
+.header-eyebrow{justify-content:center;color:#1e40af;font-family:var(--font);font-size:11px;letter-spacing:.04em}
+.header h1{color:#111827;font-size:clamp(1.7rem,4vw,2.5rem);font-weight:700;letter-spacing:-.025em}
+.header-sub{max-width:700px;margin:.55rem auto 0;color:#4b5563;font-size:1rem;font-weight:400}
+.header-tools{justify-content:center;margin-top:1.1rem}
+.tool-btn{border-radius:8px;padding:8px 13px;font-family:var(--font);font-size:12px;color:#334155;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.tool-btn:hover{border-color:#93c5fd;color:#1e40af;background:#eff6ff}
+.header-badges{justify-content:center}
+.header-badge{border-radius:999px;font-family:var(--font);letter-spacing:0}
+.badge-icdf{background:#eff6ff;color:#1e40af;border-color:#bfdbfe}
+.badge-steam{background:#ecfeff;color:#0e7490;border-color:#a5f3fc}
+.home-link{display:inline-flex;align-items:center;gap:7px;margin-bottom:1rem;padding:8px 14px;border:1px solid #bfdbfe;border-radius:9px;background:#fff;color:#1e40af;text-decoration:none;font-size:12px;font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.05);transition:background .15s,border-color .15s}
+ .home-link:hover{background:#eff6ff;border-color:#60a5fa}
+.wizard,.framework-details,.output-box{box-shadow:0 4px 14px rgba(15,23,42,.05)}
+.step{box-shadow:0 2px 8px rgba(15,23,42,.035)}
+.gen-btn{background:#1e40af;color:#fff;border-radius:9px;box-shadow:0 4px 10px rgba(30,64,175,.18)}
+.gen-btn:hover:not(:disabled){background:#1d4ed8;opacity:1}
+.wizard-next{background:#1e40af;border-color:#1e40af;color:#fff;border-radius:8px}
+.wizard-next:hover:not(:disabled){background:#1d4ed8}
+.wizard-back{border-radius:8px}
+body.theme-light{--bg:#f3f6fb;--surface:#fff;--surface-alt:#f8fafc;--border:#e2e8f0;--border-strong:#cbd5e1;--text-primary:#111827;--text-secondary:#4b5563;--text-muted:#6b7280}
+body.theme-dark .header{background:#1c1c1a;border-color:#2e2e2b;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+body.theme-dark .header h1{color:#f0efe9}
+body.theme-dark .header-sub{color:#9b9b97}
+body.theme-dark .home-link{background:#1c1c1a;border-color:#312e81;color:#a5b4fc}
+body.theme-dark .tool-btn{background:#1c1c1a;color:#c5c4be}
+body.theme-dark .tool-btn:hover{background:#1e1b4b;color:#a5b4fc}
+body.theme-dark .gen-btn,body.theme-dark .wizard-next{background:#3b82f6;border-color:#3b82f6;color:#fff}
+@media(max-width:700px){.layout{padding:1rem .75rem 3rem}.header{padding:1.6rem 1rem 1.25rem;margin-bottom:1.2rem}.header-sub{font-size:.9rem}.home-link{margin-bottom:.75rem}}
 </style>
 </head>
 <body>
 <div class="layout">
+
+  <a class="home-link" href="../index.html" aria-label="العودة إلى الصفحة الرئيسية"> العودة إلى الصفحة الرئيسية</a>
 
   <!-- HEADER -->
   <div class="header">
     <div class="header-eyebrow"><span class="live-dot"></span>prompt engineer · v8 — ICDF + STEAM + DOCS</div>
     <h1>مهندس الأوامر</h1>
     <p class="header-sub">توليد أوامر بيداغوجية — مادة المعلوماتية / التعليم الثانوي · إطار ICDF + منهج STEAM</p>
-    <div class="header-tools"><button class="tool-btn" id="themeBtn" type="button" onclick="toggleTheme()">◐ المظهر: تلقائي</button><button class="tool-btn" type="button" onclick="resetCustomFields()">إعادة ضبط التخصيص</button></div><div class="header-badges">
-      <span class="header-badge badge-icdf">◈ ICDF Framework</span>
-      <span class="header-badge badge-steam">✦ STEAM Method</span>
+    <div class="header-tools"><!--<button class="tool-btn" id="themeBtn" type="button" onclick="toggleTheme()">◐ المظهر: تلقائي</button><button class="tool-btn" type="button" onclick="resetCustomFields()">إعادة ضبط التخصيص</button></div><div class="header-badges">-->
+      <span class="header-badge badge-icdf"> ICDF Framework</span>
+      <span class="header-badge badge-steam"> STEAM Method</span>
       <span class="header-badge">انسخ الأمر والصقه في أي نموذج لغوي</span>
     </div>
   </div>
@@ -569,12 +615,15 @@ select option{background:var(--surface)}
 
 <div class="delivery-panel"><div class="delivery-title">طريقة تسليم النتيجة</div><div class="delivery-hint">اختر ما تريده من النموذج اللغوي: أمراً فقط، أم وثيقة تعليمية جاهزة للتحرير والطباعة. عند اختيار ملف، اطلب إنشاءه فعلياً إن كانت المنصة تدعم ذلك.</div><div class="delivery-options"><button type="button" class="delivery-option on" data-delivery="prompt" onclick="selectDelivery(this)">الأمر فقط<small>Prompt only</small></button><button type="button" class="delivery-option" data-delivery="editable" onclick="selectDelivery(this)">محتوى قابل للتحرير<small>Editable text</small></button><button type="button" class="delivery-option" data-delivery="html" onclick="selectDelivery(this)">صفحة HTML<small>.html</small></button><button type="button" class="delivery-option" data-delivery="docx" onclick="selectDelivery(this)">ملف Word<small>.docx</small></button><button type="button" class="delivery-option" data-delivery="pdf" onclick="selectDelivery(this)">ملف PDF للطباعة<small>.pdf</small></button><button type="button" class="delivery-option" data-delivery="all" onclick="selectDelivery(this)">الحزمة الكاملة<small>HTML + DOCX + PDF</small></button></div></div>
 </section>
-    <section class="wizard-phase" data-phase="4"><div class="phase-heading"><span>05</span><div><h2>المراجعة والتوليد</h2><p>راجع اختياراتك ثم أنشئ الأمر النهائي.</p></div></div><div class="wizard-review" id="wizardReview"></div>    <button class="gen-btn" id="genBtn" onclick="generatePrompt()" disabled>
-      <div class="spin" id="spinner"></div></section>
+    <section class="wizard-phase" data-phase="4">
+      <div class="phase-heading"><span>05</span><div><h2>المراجعة والتوليد</h2><p>راجع اختياراتك ثم أنشئ الأمر النهائي.</p></div></div>
+      <div class="wizard-review" id="wizardReview"></div>
+      <button class="gen-btn" id="genBtn" onclick="generatePrompt()" disabled>
+        <div class="spin" id="spinner"></div>
+        <span id="genBtnText">⚡ توليد الأمر بإطار ICDF</span>
+      </button>
+    </section>
     <div class="wizard-nav"><button type="button" class="wizard-back" id="wizardBack" onclick="wizardBack()">السابق</button><span class="wizard-nav-hint" id="wizardNavHint">اختر نوع المحتوى للمتابعة</span><button type="button" class="wizard-next" id="wizardNext" onclick="wizardNext()">التالي ←</button></div>
-  </div>
-      <span id="genBtnText">⚡ توليد الأمر بإطار ICDF</span>
-    </button>
   </div>
 
   <!-- OUTPUT -->
