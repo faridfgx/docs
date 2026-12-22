@@ -1,6 +1,5 @@
-// AlgoFX Service Worker – Offline First
-// v2 – added supabase-auth.js, smarter fetch strategy
-const CACHE_NAME = 'algofx-cache-v2';
+
+const CACHE_NAME = 'algofx-cache-v4';
 
 const FILES_TO_CACHE = [
   './',
@@ -14,6 +13,7 @@ const FILES_TO_CACHE = [
   './files/stepsyntax.js',
   './files/LineNumberAutosave.js',
   './files/indentation.js',
+  './files/guided-mode.js',
   './files/autocomplete.js',
   './files/error-highlighting.js',
   './files/error-highlighting.css',

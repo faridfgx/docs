@@ -168,11 +168,40 @@
         height: 11px;
         left: 3px;
     }
+
+    .error-indicator::before {
+        width: max-content;
+        max-width: calc(100vw - 56px);
+        white-space: normal;
+        overflow-wrap: anywhere;
+        font-size: 8px;
+        line-height: 1.35;
+        padding: 8px 10px;
+    }
     
-    /* Hide tooltips on mobile - they don't work well on touch */
+    /* Touch users open the tooltip by tapping an indicator. */
     .error-indicator::before,
     .error-indicator::after {
         display: none !important;
+    }
+
+    .error-indicator.active-tip {
+        z-index: 1001;
+    }
+
+    .error-indicator.active-tip::before,
+    .error-indicator.active-tip::after {
+        display: block !important;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .error-indicator.active-tip::before {
+        left: 20px;
+    }
+
+    .error-indicator.active-tip::after {
+        left: 13px;
     }
 }
 

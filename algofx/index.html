@@ -77,11 +77,14 @@
 <label class="menu-checkbox secondary">
     <input type="checkbox" id="syntaxHighlightToggle" checked onchange="toggleSyntaxHighlight()">Coloration
 </label>
+<label class="menu-checkbox secondary">
+    <input type="checkbox" id="guidedModeToggle" onchange="toggleGuidedMode()">Mode guidé
+</label>
         <div class="menu-divider secondary"></div>
         <select class="menu-select secondary" id="templateSelect" onchange="loadTemplate()">
             <option value="">📚 Exemples</option>
         </select>
-		<button class="menu-btn" onclick="downoff()">📦 Télécharger AlgoFX.zip</button>
+        <button class="menu-btn secondary" onclick="downoff()">⬇ Télécharger AlgoFX hors ligne</button>
 		<button class="menu-btn" id="loginMenuBtn" onclick="openLoginModal()">PRO</button>
         <button class="menu-btn secondary" onclick="window.open('aide.html', '_blank')"> Aide</button>
 		<button class="menu-btn secondary" onclick="openAboutModal()">À propos</button>
@@ -100,7 +103,8 @@
                 <button class="dropdown-item" onclick="    const cb = document.getElementById('syntaxHighlightToggle');    cb.checked = !cb.checked;    toggleSyntaxHighlight();    closeDropdown();">Coloration</button>
                 <div class="dropdown-divider"></div>
                 <button class="dropdown-item" onclick="openTemplateModal(); closeDropdown()">📚 Exemples</button>
-                <button class="dropdown-item" onclick="downoff(); closeDropdown()">📦 AlgoFX hors ligne</button>
+                <button class="dropdown-item" onclick="downoff(); closeDropdown()">⬇ Télécharger hors ligne</button>
+				<button class="dropdown-item" id="guidedModeMobileToggle" aria-pressed="false" onclick="toggleGuidedModeFromMenu(); closeDropdown()">Mode guidé</button>
 				<button class="dropdown-item" id="loginMobileBtn" onclick="openLoginModal()">PRO</button>
                 <button class="dropdown-item" onclick="window.open('aide.html', '_blank'); closeDropdown()">📖 Aide</button>
 				<button class="dropdown-item" onclick="openAboutModal(); closeDropdown()">À propos</button>
@@ -125,6 +129,18 @@
                     <textarea id="codeEditor" spellcheck="false"></textarea>
                 </div>
                 <div id="autocompleteBox" class="autocomplete-box"></div>
+            </div>
+            <div id="guidedPalette" class="guided-palette" hidden aria-label="Instructions guidées">
+                <span class="guided-palette-title">Choisir une instruction :</span>
+                <button type="button" onclick="openInstructionDialog('variable')">Variable</button>
+                <button type="button" onclick="openInstructionDialog('constant')">Constante</button>
+                <button type="button" onclick="openInstructionDialog('lire')">Lire</button>
+                <button type="button" onclick="openInstructionDialog('ecrire')">Écrire</button>
+                <button type="button" onclick="openInstructionDialog('si')">Si</button>
+                <button type="button" onclick="openInstructionDialog('pour')">Pour</button>
+                <button type="button" onclick="openInstructionDialog('tantque')">Tant que</button>
+                <button type="button" onclick="insertGuidedText('')">Ligne vide</button>
+                <button type="button" onclick="insertGuidedText('sortir;')">Sortir</button>
             </div>
             <div class="controls" style="padding-bottom: 1px;">
                 <button class="btn-check" onclick="checkSyntaxOnly()">⚙️ Compiler</button>
@@ -154,10 +170,7 @@
 <!-- Browser Warning Modal -->
 <div id="browserWarning" class="browser-warning">
     <div class="warning-box">
-        <h3>⚠️ Important / هام</h3>
-        <p class="offline-browser-note">
-            Offline ZIP: extract all files, then open <strong>AlgoFX.html</strong> in an up-to-date Chrome, Edge, Firefox, or other modern browser. Older browsers may not run the app correctly.
-        </p>
+        <h3> Important / هام</h3>
         <p dir="rtl">
             <strong>العربية :</strong><br>
             النسخة غير المتصلة بالأنترنت من AlgoFX تتطلب متصفحًا حديثًا مثل Chrome أو Edge أو Firefox.<br>
@@ -179,6 +192,7 @@
             <button class="menu-btn btn-run download-option" onclick="installPWA()">
                 🌐 Installer PWA<br><small>Application web / تطبيق ويب</small>
             </button>
+
         </div>
         <div class="firefox-downloads" style="text-align: center; margin: 15px 0;">
             <p><strong>Mozilla Firefox :</strong></p>
@@ -189,6 +203,20 @@
             <button class="menu-btn btn-cancel" onclick="closeWarning()">Annuler / إلغاء</button>
         </div>
     </div>
+</div>
+
+<div id="instructionModal" class="syntax-modal guided-dialog" aria-hidden="true">
+    <form class="modal-box guided-modal-box" id="instructionForm">
+        <div class="modal-header guided-modal-header">
+            <div class="modal-header-left"><h3 id="instructionTitle">Ajouter une instruction</h3></div>
+            <button class="modal-close-btn" type="button" onclick="closeInstructionDialog()" aria-label="Fermer">×</button>
+        </div>
+        <div class="guided-dialog-fields" id="instructionFields"></div>
+        <div class="modal-footer">
+            <button class="modal-btn guided-cancel" type="button" onclick="closeInstructionDialog()">Annuler</button>
+            <button class="modal-btn" type="submit">Insérer</button>
+        </div>
+    </form>
 </div>
 
 <!-- Syntax Error Modal -->
@@ -253,7 +281,11 @@
 			<button class="modal-btn" onclick="closeLoginModal()">Annuler</button>
         </form>
         <div class="request-key-link">
-            <a onclick="showRequestKeyForm()">Demander une clé →</a>
+            <button type="button" class="offer-key-btn" onclick="showRequestKeyForm()">
+                <span class="offer-key-badge">OFFRE PRO</span>
+                <span class="offer-key-copy"><strong>Débloquez AlgoFX PRO</strong><small>Choisir une formule et demander votre clé</small></span>
+                <span class="offer-key-arrow" aria-hidden="true">→</span>
+            </button>
         </div>
 
     </div>
@@ -276,12 +308,12 @@
                     <label class="plan-card" id="label1year">
                         <input type="radio" name="keyType" value="1year" required onchange="highlightPlan()">
                         <div class="plan-title">1 An</div>
-                        <div class="plan-price">800 DA</div>
+                        <div class="plan-price">1000 DA</div>
                     </label>
                     <label class="plan-card featured" id="labelLifetime">
                         <input type="radio" name="keyType" value="lifetime" required onchange="highlightPlan()">
                         <div class="plan-title">A vie</div>
-                        <div class="plan-price">1 000 DA</div>
+                        <div class="plan-price">3 000 DA</div>
                     </label>
                 </div>
             </div>
@@ -397,6 +429,7 @@
 <script src="files/LineNumberAutosave.js"></script>
 <script src="files/ui.js"></script>
 <script src="files/indentation.js" defer></script>
+<script src="files/guided-mode.js" defer></script>
 <script src="files/autocomplete.js" defer></script>
 <script src="files/error-highlighting.js" defer></script>
 <script src="files/supabase-auth.js"></script>
