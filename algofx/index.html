@@ -132,15 +132,16 @@
             </div>
             <div id="guidedPalette" class="guided-palette" hidden aria-label="Instructions guidées">
                 <span class="guided-palette-title">Choisir une instruction :</span>
-                <button type="button" onclick="openInstructionDialog('variable')">Variable</button>
-                <button type="button" onclick="openInstructionDialog('constant')">Constante</button>
-                <button type="button" onclick="openInstructionDialog('lire')">Lire</button>
-                <button type="button" onclick="openInstructionDialog('ecrire')">Écrire</button>
-                <button type="button" onclick="openInstructionDialog('si')">Si</button>
-                <button type="button" onclick="openInstructionDialog('pour')">Pour</button>
-                <button type="button" onclick="openInstructionDialog('tantque')">Tant que</button>
-                <button type="button" onclick="insertGuidedText('')">Ligne vide</button>
-                <button type="button" onclick="insertGuidedText('sortir;')">Sortir</button>
+                <button type="button" title="Déclarer une variable." onclick="openInstructionDialog('variable')">Variable</button>
+                <button type="button" title="Déclarer une constante." onclick="openInstructionDialog('constant')">Constante</button>
+                <button type="button" title="Lire une valeur saisie." onclick="openInstructionDialog('lire')">Lire</button>
+                <button type="button" title="Afficher un résultat." onclick="openInstructionDialog('ecrire')">Écrire</button>
+                <button type="button" title="Créer une condition." onclick="openInstructionDialog('si')">Si</button>
+                <button type="button" title="Répéter avec un compteur." onclick="openInstructionDialog('pour')">Pour</button>
+                <button type="button" title="Répéter tant qu’une condition est vraie." onclick="openInstructionDialog('tantque')">Tant que</button>
+                <button type="button" title="Affecter une valeur à une variable." onclick="openInstructionDialog('affectation')">Affectation &lt;-</button>
+                <button type="button" title="Insérer une ligne vide." onclick="insertGuidedText('')">Ligne vide</button>
+                <button type="button" title="Quitter la boucle en cours." onclick="insertGuidedText('sortir;')">Sortir</button>
             </div>
             <div class="controls" style="padding-bottom: 1px;">
                 <button class="btn-check" onclick="checkSyntaxOnly()">⚙️ Compiler</button>

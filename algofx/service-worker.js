@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'algofx-cache-v4';
+const CACHE_NAME = 'algofx-cache-v7';
 
 const FILES_TO_CACHE = [
   './',
@@ -14,6 +14,7 @@ const FILES_TO_CACHE = [
   './files/LineNumberAutosave.js',
   './files/indentation.js',
   './files/guided-mode.js',
+  './files/app-update.js',
   './files/autocomplete.js',
   './files/error-highlighting.js',
   './files/error-highlighting.css',
@@ -38,7 +39,10 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => cache.addAll(FILES_TO_CACHE))
   );
-  self.skipWaiting();
+});
+
+self.addEventListener('message', event => {
+  if (event.data?.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 // ── ACTIVATE – delete stale caches ───────────────────────────────────────────
