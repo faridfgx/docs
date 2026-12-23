@@ -25,7 +25,7 @@
     };
 
     let registration;
-    navigator.serviceWorker.register('./service-worker.js').then(result => {
+    navigator.serviceWorker.register('./service-worker.js', { updateViaCache: 'none' }).then(result => {
         registration = result;
         if (registration.waiting && navigator.serviceWorker.controller) showUpdateNotice();
         registration.addEventListener('updatefound', () => {
@@ -35,7 +35,12 @@
                 if (worker.state === 'installed' && navigator.serviceWorker.controller) showUpdateNotice();
             });
         });
-        window.setInterval(() => registration.update().catch(() => {}), 60 * 60 * 1000);
+        const checkForUpdate = () => registration.update().catch(() => {});
+        window.setInterval(checkForUpdate, 60 * 60 * 1000);
+        window.addEventListener('focus', checkForUpdate);
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') checkForUpdate();
+        });
     }).catch(error => console.error('AlgoFX service worker registration failed:', error));
 
     navigator.serviceWorker.addEventListener('controllerchange', () => {
