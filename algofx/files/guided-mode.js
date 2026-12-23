@@ -29,6 +29,7 @@
         si: { title: 'Ajouter une condition Si', fields: [['condition', 'Condition', '', 'text'], ['sinon', 'Ajouter un bloc sinon', '', 'checkbox']] },
         pour: { title: 'Ajouter une boucle Pour', fields: [['variable', 'Variable de boucle', '', 'text'], ['start', 'Valeur de début', '', 'text'], ['end', 'Valeur de fin', '', 'text'], ['step', 'Pas (facultatif)', '', 'text']] },
         tantque: { title: 'Ajouter une boucle Tant que', fields: [['condition', 'Condition', '', 'text']] }
+        ,affectation: { title: 'Ajouter une affectation', fields: [['variable', 'Variable déclarée', '', 'variables'], ['expression', 'Valeur à affecter', '', 'variable-expression']] }
     };
 
     window.openInstructionDialog = function (kind) {
@@ -45,6 +46,10 @@
             if (type === 'variables') {
                 const variables = getDeclaredVariables();
                 return `<label class="guided-field" for="${id}"><span>${escapeHtml(label)}</span><select id="${id}" name="${name}" multiple size="${Math.min(Math.max(variables.length, 2), 6)}" ${variables.length ? 'required' : 'disabled'}>${variables.length ? variables.map(variable => `<option value="${escapeHtml(variable)}">${escapeHtml(variable)}</option>`).join('') : '<option>Aucune variable déclarée</option>'}</select><small>Sélectionnez une ou plusieurs variables avec Ctrl ou Cmd.</small></label>`;
+            }
+            if (type === 'variable-expression') {
+                const variables = getDeclaredVariables();
+                return `<label class="guided-field" for="${id}"><span>${escapeHtml(label)}</span><input id="${id}" name="${name}" type="text" list="guided-expression-variables" autocomplete="off" required><datalist id="guided-expression-variables">${variables.map(variable => `<option value="${escapeHtml(variable)}"></option>`).join('')}</datalist>${variables.length ? '<small>Choisissez une variable déclarée ou saisissez une expression.</small>' : '<small>Aucune variable déclarée : saisissez une expression.</small>'}</label>`;
             }
             return `<label class="guided-field" for="${id}"><span>${escapeHtml(label)}</span><input id="${id}" name="${name}" type="text" autocomplete="off" ${name === 'step' ? '' : 'required'}></label>`;
         }).join('');
@@ -153,6 +158,7 @@
             case 'si': code = `si ${value('condition')} alors\n    ${form.get('sinon') ? '\nsinon\n    ' : ''}\nfinsi`; break;
             case 'pour': code = `pour ${value('variable')} de ${value('start')} a ${value('end')}${value('step') ? ` pas ${value('step')}` : ''} faire\n    \nfinpour`; break;
             case 'tantque': code = `tantque ${value('condition')} faire\n    \nfintantque`; break;
+            case 'affectation': code = `${values('variable')[0] || ''} <- ${value('expression')};`; break;
         }
         if (code) insertInSection(code, 'body');
         savedSelection = null;

@@ -3,23 +3,31 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
-    margin: 10px 0;
-    padding: 10px 12px;
-    border-radius: 10px;
+    gap: 9px;
+    margin: 12px 0;
+    padding: 12px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
     background: var(--bg-panel);
 }
 .guided-palette[hidden] { display: none; }
-.guided-palette-title { color: var(--text-muted); font-size: .9rem; margin-right: 4px; }
+.guided-palette-title { color: var(--text-main); font-size: .88rem; font-weight: 700; margin-right: 5px; }
 .guided-palette button {
-    padding: 7px 11px;
+    min-height: 38px;
+    padding: 8px 13px;
     border: 1px solid var(--border-strong);
-    border-radius: 7px;
+    border-radius: 9px;
     background: var(--bg-editor);
     color: var(--text-main);
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 600;
     cursor: pointer;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .16s ease, box-shadow .16s ease;
 }
-.guided-palette button:hover { border-color: var(--accent-primary); }
+.guided-palette button:hover { border-color: var(--accent-primary); background: color-mix(in srgb, var(--accent-primary) 10%, var(--bg-editor)); transform: translateY(-1px); }
+.guided-palette button:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent-primary) 38%, transparent); outline-offset: 2px; }
+.guided-palette button:active { transform: translateY(0); }
 .guided-modal-box { border-color: #64748b; }
 .guided-modal-header { background: linear-gradient(135deg, #475569, #334155); }
 .guided-dialog-fields { display: grid; gap: 15px; padding: 20px; }
@@ -52,9 +60,9 @@
     .guided-modal-header { padding: 10px 12px; }
     .guided-dialog-fields { gap: 9px; padding: 12px; }
     .guided-modal-box .modal-footer { padding: 0 12px 12px; }
-    .guided-palette { gap: 6px; padding: 8px 0; }
+    .guided-palette { gap: 7px; padding: 10px; }
     .guided-palette-title { width: 100%; }
-    .guided-palette button { padding: 7px 9px; }
+    .guided-palette button { min-height: 40px; padding: 8px 11px; }
 }
 
 @font-face {
