@@ -1,10 +1,11 @@
 
-const CACHE_NAME = 'algofx-cache-v8';
+const CACHE_NAME = 'algofx-cache-v7';
 
 const FILES_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
+  './version.json',
   './aide.html',
   // Core files
   './files/styles.css',
