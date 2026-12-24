@@ -21,7 +21,7 @@
 
 
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="preload" href="files/Cascadia.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="files/styles.css">
     <link rel="stylesheet" href="files/error-highlighting.css">
     <script src="files/theme.js"></script>
@@ -260,7 +260,7 @@
 <div class="login-modal" id="loginModal">
     <div class="login-content">
         <button class="close-modal-btn" onclick="closeLoginModal()">×</button>
-<div class="login-header" style="max-width: 340px; margin: 1 auto;">
+<div class="login-header" style="max-width: 340px; margin: 0 auto;">
     <h2 style="text-align: center;">Connexion PRO</h2>
     <p style="text-align: justify; line-height: 1.6; margin-top: 10px;">
         Saisissez votre clé pour débloquer 10 slots de stockage cloud, accessibles partout, et profiter des fonctionnalités exclusives de la prochaine mise à jour. 
@@ -279,7 +279,7 @@
                 <input type="email" id="loginEmail" placeholder="votre@email.com">
             </div>
             <button type="submit" class="login-btn" id="loginSubmitBtn">Se connecter</button>
-			<button class="modal-btn" onclick="closeLoginModal()">Annuler</button>
+			<button type="button" class="modal-btn" onclick="closeLoginModal()">Annuler</button>
         </form>
         <div class="request-key-link">
             <button type="button" class="offer-key-btn" onclick="showRequestKeyForm()">
@@ -323,7 +323,7 @@
                 <input type="email" id="requestEmail" placeholder="votre@email.com" required>
             </div>
             <button type="submit" class="login-btn" id="requestBtn">Envoyer la demande</button>
-			<button class="modal-btn" onclick="closeRequestKeyModal()">Annuler</button>
+			<button type="button" class="modal-btn" onclick="closeRequestKeyModal()">Annuler</button>
         </form>
         <div class="request-key-link">
             <a onclick="showLoginForm()">← Retour à la connexion</a>
@@ -433,6 +433,7 @@
 <script src="files/guided-mode.js" defer></script>
 <script src="files/autocomplete.js" defer></script>
 <script src="files/error-highlighting.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="files/supabase-auth.js"></script>
 <script>
 function openAboutModal()  {
