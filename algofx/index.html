@@ -33,7 +33,7 @@
 
     <div class="header">
         <div class="header-title">
-            <img src="files/fxlogo.png" alt="AlgoFX Logo" class="app-logo">
+            <img src="files/fxlogo.png" alt="AlgoFX Logo" class="app-logo" width="48" height="48" fetchpriority="high" decoding="async">
             <div class="title-text">
                 <h1 class="app-title">
                     AlgoFX
@@ -81,7 +81,7 @@
     <input type="checkbox" id="guidedModeToggle" onchange="toggleGuidedMode()">Mode guidé
 </label>
         <div class="menu-divider secondary"></div>
-        <select class="menu-select secondary" id="templateSelect" onchange="loadTemplate()">
+        <select class="menu-select secondary" id="templateSelect" aria-label="Choisir un exemple" onchange="loadTemplate()">
             <option value="">📚 Exemples</option>
         </select>
         <button class="menu-btn secondary" onclick="downoff()">⬇ Télécharger AlgoFX hors ligne</button>
@@ -118,7 +118,7 @@
         <div id="variableList"></div>
     </div>
 
-    <div class="main-content">
+    <main class="main-content">
         <div class="editor-section">
             <div class="section-title"> Éditeur d'Algorithme</div>
             <div class="editor-wrapper">
@@ -126,7 +126,7 @@
                 <div id="lineNumbers">1</div>
                 <div class="code-area">
                     <div id="highlightLayer"></div>
-                    <textarea id="codeEditor" spellcheck="false"></textarea>
+                <textarea id="codeEditor" aria-label="Éditeur d'algorithme" spellcheck="false"></textarea>
                 </div>
                 <div id="autocompleteBox" class="autocomplete-box"></div>
             </div>
@@ -161,7 +161,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </main>
 </div>
 
 <footer class="footer" style="margin-top: 20px;">
@@ -352,7 +352,7 @@
     <button class="about-close-btn" onclick="closeAboutModal()" aria-label="Fermer">×</button>
 
     <div class="about-hero">
-      <img src="files/fxlogo.png" alt="AlgoFX Logo" class="app-logo">
+      <img src="files/fxlogo.png" alt="AlgoFX Logo" class="app-logo" width="48" height="48" loading="lazy" decoding="async">
       <div class="about-hero-text">
 
         <h2>AlgoFX</h2>
