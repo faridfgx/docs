@@ -6,7 +6,7 @@
 
         function updateLineNumbers() {
             const lines = editor.value.split('\n').length;
-            lineNumbers.textContent = Array.from({length: lines}, (_, i) => i + 1).join('\n');
+            lineNumbers.textContent = Array.from({length: lines}, (_, i) => i + 1).join('\n') + '\n ';
         }
 
         // Sync scrolling between editor and line numbers
@@ -87,6 +87,7 @@ function showRestoreNotification(timestamp) {
     `;
 
     const menuBar = document.querySelector('.menu-bar');
+    banner.style.setProperty('--autosave-banner-top', `${menuBar.getBoundingClientRect().bottom}px`);
     menuBar.parentNode.insertBefore(banner, menuBar.nextSibling);
 }
 

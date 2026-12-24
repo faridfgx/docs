@@ -159,6 +159,7 @@
         /* ===== HEADER ===== */
         .header {
             padding: 10px 12px;
+            min-height: 69px;
             border-bottom: 1px solid var(--border-soft);
             background: var(--bg-editor);
             transition: background-color 0.3s ease, border-color 0.3s ease;
@@ -370,6 +371,7 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             min-height: 496px;
+            align-items: stretch;
         }
 
         /* ===== SECTIONS ===== */
@@ -410,8 +412,8 @@
 /* ===== EDITOR WITH LINE NUMBERS ===== */
 .editor-wrapper {
     flex: 1 1 auto;
-height: calc(var(--editor-lines) * var(--editor-line-height));
-max-height: calc(var(--editor-lines) * var(--editor-line-height));
+            height: calc(var(--editor-lines) * var(--editor-line-height));
+            max-height: calc(var(--editor-lines) * var(--editor-line-height));
     min-height: 240px;
     display: flex;
     position: relative;
@@ -598,7 +600,7 @@ box-sizing: border-box;
         /* ===== OUTPUT ===== */
         #output {
             flex: 1;
-			min-height:260px;
+            min-height: 260px;
             background: var(--bg-output);
             border: 1px solid var(--border-soft);
             border-radius: 8px;
@@ -689,31 +691,31 @@ box-sizing: border-box;
         }
 
         .btn-run {
-            background: var(--accent-success);
+            background: #047857;
             border: none;
             color: white;
         }
 
         .btn-run:hover {
-            background: #059669;
+            background: #065f46;
         }
         .btn-check {
-            background: #959595;
+            background: #4b5563;
             border: none;
             color: white;
         }
 
         .btn-check:hover {
-            background: #7a7a7a;
+            background: #374151;
         }
         .btn-clear {
-            background: var(--accent-danger);
+            background: #b91c1c;
             border: none;
             color: white;
         }
 
         .btn-clear:hover {
-            background: #dc2626;
+            background: #991b1b;
         }
 		
 
@@ -898,7 +900,7 @@ box-sizing: border-box;
 }
 
 .btn-step {
-    background: var(--accent-primary);
+    background: #1d4ed8;
     border: none;
     color: white;
     padding: 8px 14px;
@@ -906,7 +908,7 @@ box-sizing: border-box;
 }
 
 .btn-step:hover:not(:disabled) {
-    background: #2563eb;
+    background: #1e40af;
 }
 
 .btn-step:disabled {
@@ -1274,21 +1276,35 @@ gap: 8px;
 		============================================ */
 
 		.autosave-banner {
+		position: fixed;
+		top: var(--autosave-banner-top, 120px);
+		left: 50%;
+		width: max-content;
+		max-width: calc(100vw - 32px);
+		transform: translateX(-50%);
 		background: var(--bg-editor, #f9fafb);
-		color: var(--text-primary, #1f2937);
+		color: var(--text-main, #1f2937);
 		padding: 10px 16px;
 		display: flex;
 		justify-content: center;
 		align-items: center;
 		border-bottom: 1px solid var(--border-soft, #e5e7eb);
+		border: 1px solid var(--border-soft, #e5e7eb);
+		border-radius: 10px;
 		font-size: 13px;
-		z-index: 100;
+		z-index: 10000;
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
 		}
 
 		.banner-content {
 		display: flex;
 		align-items: center;
 		gap: 16px;
+		}
+
+		@media (max-width: 520px) {
+		.autosave-banner { max-width: calc(100vw - 20px); }
+		.banner-content { align-items: flex-start; flex-direction: column; gap: 8px; }
 		}
 
 		.banner-actions {
@@ -1316,13 +1332,13 @@ gap: 8px;
 		}
 
 		.btn-ignore {
-		background: transparent;
-		color: #6b7280;
-		border-color: #d1d5db;
+		background: var(--bg-panel, #ffffff);
+		color: var(--text-main, #1f2937);
+		border-color: var(--border-strong, #64748b);
 		}
 
 		.btn-ignore:hover {
-		background: #f3f4f6;
+		background: var(--bg-editor, #f3f4f6);
 		}
 
 		/* ============================================
