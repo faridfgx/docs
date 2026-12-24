@@ -13,14 +13,6 @@ class GlobalRatingSystem {
 		this.autoInterval = null;
 		this.closeInterval = null;
         
-        // Ad configuration
-        this.adConfig = {
-            publisherId: 'ca-pub-3226170133878150',
-            adSlotId: '2205854958',
-            minWaitTime: 6000,  // Minimum 5 seconds
-            maxWaitTime: 10000, // Maximum 10 seconds (auto-close)
-            skipAfter: 6000     // Can close after 5 seconds
-        };
         
         this.pendingDownload = null;
         this.adModalCreated = false;
@@ -49,8 +41,7 @@ class GlobalRatingSystem {
             this.userFingerprint = await this.generateUserFingerprint();
             
             // Create ad modal
-            this.createAdModal();
-            
+
             // Wait for DOM to be fully loaded
             if (document.readyState === 'loading') {
                 document.addEventListener('DOMContentLoaded', () => this.initializeAfterDOM());
@@ -95,20 +86,7 @@ sanitizeDownloadButtons() {
                             سيبدأ التحميل تلقائياً بعد <span id="auto-countdown" class="countdown-number">10</span> ثواني
                         </p>
                     </div>
-                    
-                    <!-- AdSense Ad Unit -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3226170133878150"
-     crossorigin="anonymous"></script>
-<!-- Downloadad -->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-3226170133878150"
-     data-ad-slot="2205854958"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
+
                     
                     <div class="ad-modal-footer">
                         <button id="close-ad-btn" class="close-ad-btn" disabled>
@@ -611,8 +589,7 @@ sanitizeDownloadButtons() {
 					fileId: fileId.trim(),
 					url
 				};
-
-				this.showAdModal();
+                this.startDownload();
 			});
 		});
 	}
@@ -625,21 +602,10 @@ sanitizeDownloadButtons() {
         document.body.style.overflow = 'hidden';
         
         modal.style.display = 'flex';
-        
-        // Load AdSense ad
-        this.loadAd();
-        
-        // Start countdown timers
+// Start countdown timers
         this.startAdCountdowns();
     }
 
-    loadAd() {
-        try {
-            (adsbygoogle = window.adsbygoogle || []).push({});
-        } catch (e) {
-            console.warn('AdSense not loaded:', e);
-        }
-    }
 
 startAdCountdowns() {
     this.clearAdTimers();

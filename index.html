@@ -67,8 +67,7 @@
     <link rel="dns-prefetch" href="//www.mediafire.com">
     
     <!-- Fonts -->
-	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=optional">
 		
     <!-- Stylesheets -->
     <link rel="stylesheet" href="styles.css">
@@ -140,8 +139,6 @@
         }
     }
     </script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3226170133878150"
-     crossorigin="anonymous"></script>
 
 </head>
 <body data-page="main">
@@ -269,6 +266,11 @@
                     <h2>البرامج</h2>
                     <p>البرمجيات التعليمية والأدوات</p>
                 </a>
+				<a href="algofx/index.html" class="document-card">
+					<img class="icon" src="algofx/files/fxlogo.png" alt="AlgoFX" loading="lazy" decoding="async">
+					<h2>AlgoFX</h2>
+					<p>نفّذ خوارزمياتك خطوة بخطوة، وتتبّع تغيّر قيم المتغيرات أثناء التنفيذ.</p>
+				</a>
 				<a href="lab-rules.html" class="document-card" >
                     <div class="status-badge status-complete">مكتمل</div>
                     <span class="icon">⚖️</span>
@@ -704,13 +706,19 @@ function createCSDocsNotification(options = {}) {
     <div id="cs-notification" style="
       width: calc(100% - 40px);
       max-width: 1150px;
-      margin: 20px auto;
+      position: fixed;
+      top: 20px;
+      left: 0;
+      right: 0;
+      z-index: 10000;
+      margin: 0 auto;
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
       background: white;
       border: 2px solid ${selectedSection.color};
       border-radius: 12px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.15);
       padding: 20px;
-      position: relative;
       animation: slideDown 0.5s ease-out;
     ">
       <button onclick="this.parentElement.style.display='none'" aria-label="إغلاق" style="
@@ -803,9 +811,11 @@ function createCSDocsNotification(options = {}) {
       }
     </style>
   `;
-
-  // Insert notification at the top of the body
-  document.body.insertAdjacentHTML('afterbegin', notificationHTML);
+  // Keep the notification fixed at the top without moving page content.
+  const notificationAnchor = document.querySelector('.footer');
+  if (notificationAnchor) {
+    notificationAnchor.insertAdjacentHTML('beforebegin', notificationHTML);
+  }
 }
 
 // Call the function when page loads
