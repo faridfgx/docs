@@ -671,6 +671,7 @@ box-sizing: border-box;
         /* ===== BUTTONS ===== */
         .controls {
             display: flex;
+            flex-wrap: wrap;
             gap: 10px;
             margin-top: 14px;
         }
@@ -716,6 +717,16 @@ box-sizing: border-box;
 
         .btn-clear:hover {
             background: #991b1b;
+        }
+
+        .btn-flowchart {
+            background: #1d4ed8;
+            border: none;
+            color: white;
+        }
+
+        .btn-flowchart:hover {
+            background: #1e40af;
         }
 		
 
@@ -2606,5 +2617,632 @@ css.error-indicator.active-tip::after {
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+/* ===== FLOWCHART DIALOG ===== */
+dialog.flowchart-dialog {
+  margin: auto;
+  width: min(94vw, 1180px);
+  height: min(90vh, 860px);
+  max-width: 96vw;
+  max-height: 92vh;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--bg-panel);
+  color: var(--text-main);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: pwaFadeIn 0.2s ease;
+}
+
+dialog.flowchart-dialog::backdrop {
+  background: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+:root[data-theme="light"] dialog.flowchart-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.flowchart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--bg-editor);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.flowchart-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.flowchart-title-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.flowchart-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-title);
+}
+
+.flowchart-algo-name {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  font-family: 'Cascadia', monospace;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 260px;
+}
+
+.flowchart-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.flowchart-close-btn:hover {
+  background: var(--accent-danger);
+  border-color: var(--accent-danger);
+  color: #ffffff;
+}
+
+.flowchart-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 18px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.flowchart-zoom-group,
+.flowchart-export-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.flowchart-tool-btn,
+.flowchart-zoom-level {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-editor);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.flowchart-tool-btn[hidden] {
+  display: none;
+}
+
+.flowchart-tool-btn:hover,
+.flowchart-zoom-level:hover {
+  border-color: var(--accent-primary);
+  background: var(--bg-main);
+}
+
+.flowchart-tool-btn:active,
+.flowchart-zoom-level:active {
+  transform: translateY(1px);
+}
+
+.flowchart-tool-btn[aria-pressed="true"] {
+  border-color: var(--accent-primary);
+  background: color-mix(in srgb, var(--accent-primary) 16%, var(--bg-editor));
+  color: var(--text-title);
+}
+
+.flowchart-zoom-level {
+  min-width: 56px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.flowchart-primary-btn {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.flowchart-primary-btn:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.flowchart-viewport {
+  flex: 1;
+  overflow: auto;
+  padding: 24px;
+  display: flex;
+  background-color: var(--bg-editor);
+  background-image: radial-gradient(var(--border-soft) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.flowchart-sheet {
+  margin: auto;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.25);
+  line-height: 0;
+  overflow: hidden;
+}
+
+.flowchart-sheet svg {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  dialog.flowchart-dialog {
+    width: 96vw;
+    height: 92vh;
+    border-radius: 12px;
+  }
+
+  .flowchart-header,
+  .flowchart-toolbar {
+    padding: 10px 12px;
+  }
+
+  .flowchart-algo-name {
+    max-width: 120px;
+  }
+
+  .flowchart-viewport {
+    padding: 14px;
+  }
+}
+
+/* ===== DESSIN (DRAG & DROP FLOWCHART EDITOR) ===== */
+:root,
+dialog.dessin-dialog[data-dessin-theme="dark"] {
+  --dessin-canvas-bg: #0f172a;
+  --dessin-fill-debut: #1e293b;
+  --dessin-fill-fin: #1e293b;
+  --dessin-fill-sortir: #1e293b;
+  --dessin-fill-lire: #1e293b;
+  --dessin-fill-ecrire: #1e293b;
+  --dessin-fill-si: #1e293b;
+  --dessin-fill-tantque: #1e293b;
+  --dessin-fill-pour: #1e293b;
+  --dessin-fill-action: #1e293b;
+  --dessin-stroke-debut: #34d399;
+  --dessin-stroke-fin: #34d399;
+  --dessin-stroke-sortir: #f87171;
+  --dessin-stroke-lire: #fbbf24;
+  --dessin-stroke-ecrire: #fbbf24;
+  --dessin-stroke-si: #a78bfa;
+  --dessin-stroke-tantque: #fb923c;
+  --dessin-stroke-pour: #fb923c;
+  --dessin-stroke-action: #60a5fa;
+  --dessin-stroke-sel: #f8fafc;
+  --dessin-text: #f1f5f9;
+  --dessin-edge: #94a3b8;
+  --dessin-edge-del: #f87171;
+  --dessin-dot-next: #94a3b8;
+  --dessin-dot-oui: #34d399;
+  --dessin-dot-non: #f87171;
+  --dessin-dot-active: #60a5fa;
+  --dessin-dot-stroke: #0f172a;
+  --dessin-label-oui: #34d399;
+  --dessin-label-non: #f87171;
+}
+
+:root[data-theme="light"],
+dialog.dessin-dialog[data-dessin-theme="light"] {
+  --dessin-canvas-bg: #ffffff;
+  --dessin-fill-debut: #dcfce7;
+  --dessin-fill-fin: #dcfce7;
+  --dessin-fill-sortir: #fee2e2;
+  --dessin-fill-lire: #fef3c7;
+  --dessin-fill-ecrire: #fef3c7;
+  --dessin-fill-si: #ede9fe;
+  --dessin-fill-tantque: #ffedd5;
+  --dessin-fill-pour: #ffedd5;
+  --dessin-fill-action: #e0f2fe;
+  --dessin-stroke-debut: #334155;
+  --dessin-stroke-fin: #334155;
+  --dessin-stroke-sortir: #334155;
+  --dessin-stroke-lire: #334155;
+  --dessin-stroke-ecrire: #334155;
+  --dessin-stroke-si: #334155;
+  --dessin-stroke-tantque: #334155;
+  --dessin-stroke-pour: #334155;
+  --dessin-stroke-action: #334155;
+  --dessin-stroke-sel: #2563eb;
+  --dessin-text: #0f172a;
+  --dessin-edge: #334155;
+  --dessin-edge-del: #dc2626;
+  --dessin-dot-next: #0f172a;
+  --dessin-dot-oui: #16a34a;
+  --dessin-dot-non: #dc2626;
+  --dessin-dot-active: #2563eb;
+  --dessin-dot-stroke: #ffffff;
+  --dessin-label-oui: #15803d;
+  --dessin-label-non: #b91c1c;
+}
+
+dialog.dessin-dialog {
+  width: 98vw;
+  height: 95vh;
+  max-width: 98vw;
+  max-height: 95vh;
+  border-radius: 10px;
+}
+
+dialog.dessin-dialog .flowchart-header {
+  padding: 8px 14px;
+}
+
+dialog.dessin-dialog .flowchart-toolbar {
+  padding: 6px 12px;
+  gap: 8px;
+}
+
+dialog.dessin-dialog.is-bw {
+  --dessin-canvas-bg: #ffffff;
+  --dessin-fill-debut: #ffffff;
+  --dessin-fill-fin: #ffffff;
+  --dessin-fill-sortir: #ffffff;
+  --dessin-fill-lire: #ffffff;
+  --dessin-fill-ecrire: #ffffff;
+  --dessin-fill-si: #ffffff;
+  --dessin-fill-tantque: #ffffff;
+  --dessin-fill-pour: #ffffff;
+  --dessin-fill-action: #ffffff;
+  --dessin-stroke-debut: #000000;
+  --dessin-stroke-fin: #000000;
+  --dessin-stroke-sortir: #000000;
+  --dessin-stroke-lire: #000000;
+  --dessin-stroke-ecrire: #000000;
+  --dessin-stroke-si: #000000;
+  --dessin-stroke-tantque: #000000;
+  --dessin-stroke-pour: #000000;
+  --dessin-stroke-action: #000000;
+  --dessin-text: #000000;
+  --dessin-edge: #000000;
+  --dessin-label-oui: #000000;
+  --dessin-label-non: #000000;
+}
+
+.dessin-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+.dessin-palette {
+  width: 172px;
+  flex-shrink: 0;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border-soft);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  user-select: none;
+}
+
+.dessin-palette-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.dessin-palette-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-editor);
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: grab;
+  touch-action: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+
+.dessin-palette-item:hover {
+  border-color: var(--accent-primary);
+  background: var(--bg-main);
+  transform: translateY(-1px);
+}
+
+.dessin-palette-item:active {
+  cursor: grabbing;
+}
+
+.dessin-palette-swatch {
+  width: 24px;
+  height: 16px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dessin-palette-hint {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.dessin-viewport {
+  padding: 10px;
+}
+
+.dessin-canvas-wrap {
+  margin: auto;
+  flex-shrink: 0;
+  background: var(--dessin-canvas-bg);
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.22);
+  line-height: 0;
+  overflow: hidden;
+}
+
+.dessin-svg {
+  display: block;
+  user-select: none;
+}
+
+.dessin-ghost {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 2px dashed var(--accent-primary);
+  background: rgba(59, 130, 246, 0.16);
+  color: var(--text-title);
+  font-size: 12.5px;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.dessin-status {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-right: auto;
+  padding: 0 6px;
+}
+
+.dessin-status.is-error {
+  color: var(--accent-danger);
+  font-weight: 600;
+}
+
+.dessin-tool-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.dessin-edit-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 20;
+}
+
+.dessin-edit-backdrop[hidden] {
+  display: none;
+}
+
+.dessin-edit-card {
+  width: min(420px, 100%);
+  background: var(--bg-panel);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dessin-edit-card h4 {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--text-title);
+}
+
+.dessin-edit-card label {
+  font-size: 13.5px;
+  color: var(--text-main);
+}
+
+.dessin-edit-card label small {
+  color: var(--text-muted);
+}
+
+.dessin-edit-card input,
+.dessin-edit-card select {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-editor);
+  color: var(--text-main);
+  font-family: 'Cascadia', monospace;
+  font-size: 13.5px;
+  outline: none;
+}
+
+.dessin-edit-card select {
+  cursor: pointer;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] .dessin-edit-card select {
+  color-scheme: light;
+}
+
+.dessin-edit-card select option {
+  background: var(--bg-editor);
+  color: var(--text-main);
+}
+
+.dessin-edit-card select option:disabled {
+  color: var(--text-muted);
+}
+
+.dessin-edit-card input:focus,
+.dessin-edit-card select:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 22%, transparent);
+}
+
+.dessin-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+dialog.dessin-console-dialog {
+  width: min(92vw, 720px);
+  height: min(78vh, 520px);
+}
+
+.dessin-console-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  background: var(--bg-panel);
+  overflow: hidden;
+  min-height: 0;
+}
+
+.dessin-console-output {
+  flex: 1;
+  background: var(--bg-output);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: 'Cascadia', "JetBrains Mono", monospace;
+  font-size: 14px;
+  color: var(--text-main);
+  overflow-y: auto;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.dessin-console-prompt {
+  color: var(--accent-warning);
+  font-weight: 600;
+  font-family: 'Cascadia', "JetBrains Mono", monospace;
+}
+
+.dessin-console-field {
+  flex: 1;
+  padding: 10px;
+  background: var(--bg-editor);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  font-family: 'Cascadia', "JetBrains Mono", monospace;
+  font-size: 14px;
+  outline: none;
+}
+
+.dessin-console-field:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 22%, transparent);
+}
+
+.dessin-console-footer {
+  justify-content: flex-end;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: none;
+}
+
+@media (max-width: 720px) {
+  .dessin-body {
+    flex-direction: column;
+  }
+
+  .dessin-palette {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border-soft);
+    padding: 8px 10px;
+  }
+
+  .dessin-palette-title,
+  .dessin-palette-hint {
+    display: none;
+  }
+
+  .dessin-palette-item {
+    flex-shrink: 0;
+    padding: 6px 10px;
+    touch-action: pan-x;
   }
 }

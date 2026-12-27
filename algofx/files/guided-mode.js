@@ -27,7 +27,7 @@
         lire: { title: 'Lire une valeur', fields: [['values', 'Variable(s) déclarée(s)', '', 'variables']] },
         ecrire: { title: 'Afficher un résultat', fields: [['values', 'Expression(s), séparées par des virgules', '', 'text']] },
         si: { title: 'Ajouter une condition Si', fields: [['condition', 'Condition', '', 'text'], ['sinon', 'Ajouter un bloc sinon', '', 'checkbox']] },
-        pour: { title: 'Ajouter une boucle Pour', fields: [['variable', 'Variable de boucle', '', 'text'], ['start', 'Valeur de début', '', 'text'], ['end', 'Valeur de fin', '', 'text'], ['step', 'Pas (facultatif)', '', 'text']] },
+        pour: { title: 'Ajouter une boucle Pour', fields: [['variable', 'Variable de boucle', '', 'variables'], ['start', 'Valeur de début', '1', 'variable-expression'], ['end', 'Valeur de fin', '10', 'variable-expression'], ['step', 'Pas (facultatif)', '2', 'text']] },
         tantque: { title: 'Ajouter une boucle Tant que', fields: [['condition', 'Condition', '', 'text']] }
         ,affectation: { title: 'Ajouter une affectation', fields: [['variable', 'Variable déclarée', '', 'variables'], ['expression', 'Valeur à affecter', '', 'variable-expression']] }
     };
@@ -45,14 +45,34 @@
             if (type === 'select') return `<label class="guided-field" for="${id}"><span>${escapeHtml(label)}</span><select id="${id}" name="${name}"><option>entier</option><option>reel</option><option>chaine</option><option>booleen</option></select></label>`;
             if (type === 'variables') {
                 const variables = getDeclaredVariables();
-                return `<label class="guided-field" for="${id}"><span>${escapeHtml(label)}</span><select id="${id}" name="${name}" multiple size="${Math.min(Math.max(variables.length, 2), 6)}" ${variables.length ? 'required' : 'disabled'}>${variables.length ? variables.map(variable => `<option value="${escapeHtml(variable)}">${escapeHtml(variable)}</option>`).join('') : '<option>Aucune variable déclarée</option>'}</select><small>Sélectionnez une ou plusieurs variables avec Ctrl ou Cmd.</small></label>`;
+                const multiple = name === 'values';
+                const selectionHint = multiple ? 'Sélectionnez une ou plusieurs variables avec Ctrl ou Cmd.' : 'Sélectionnez une variable.';
+                return `<label class="guided-field" for="${id}"><span>${escapeHtml(label)}</span><select id="${id}" name="${name}" ${multiple ? `multiple size="${Math.min(Math.max(variables.length, 2), 6)}"` : ''} ${variables.length ? 'required' : 'disabled'}>${variables.length ? variables.map(variable => `<option value="${escapeHtml(variable)}">${escapeHtml(variable)}</option>`).join('') : '<option>Aucune variable déclarée</option>'}</select><small>${selectionHint}</small></label>`;
             }
             if (type === 'variable-expression') {
                 const variables = getDeclaredVariables();
-                return `<label class="guided-field" for="${id}"><span>${escapeHtml(label)}</span><input id="${id}" name="${name}" type="text" list="guided-expression-variables" autocomplete="off" required><datalist id="guided-expression-variables">${variables.map(variable => `<option value="${escapeHtml(variable)}"></option>`).join('')}</datalist>${variables.length ? '<small>Choisissez une variable déclarée ou saisissez une expression.</small>' : '<small>Aucune variable déclarée : saisissez une expression.</small>'}</label>`;
+                const listId = `${id}-variables`;
+                const placeholderAttr = placeholder ? ` placeholder="${escapeHtml(placeholder)}"` : '';
+                const hint = variables.length
+                    ? `Choisissez une variable déclarée ou saisissez une expression${placeholder ? ` (ex. ${escapeHtml(placeholder)})` : ''}.`
+                    : `Aucune variable déclarée : saisissez une expression${placeholder ? ` (ex. ${escapeHtml(placeholder)})` : ''}.`;
+                return `<label class="guided-field" for="${id}"><span>${escapeHtml(label)}</span><input id="${id}" name="${name}" type="text" list="${listId}"${placeholderAttr} autocomplete="off" required><datalist id="${listId}">${variables.map(variable => `<option value="${escapeHtml(variable)}"></option>`).join('')}</datalist><small>${hint}</small></label>`;
             }
-            return `<label class="guided-field" for="${id}"><span>${escapeHtml(label)}</span><input id="${id}" name="${name}" type="text" autocomplete="off" ${name === 'step' ? '' : 'required'}></label>`;
+            const placeholderAttr = placeholder ? ` placeholder="${escapeHtml(placeholder)}"` : '';
+            const stepHint = name === 'step' ? '<small id="guided-step-hint">Facultatif : saisissez un pas (ex. 2).</small>' : '';
+            return `<label class="guided-field" for="${id}"><span>${escapeHtml(label)}</span><input id="${id}" name="${name}" type="text"${placeholderAttr} autocomplete="off" ${name === 'step' ? '' : 'required'}>${stepHint}</label>`;
         }).join('');
+        const stepInput = document.getElementById('guided-step');
+        const stepHintEl = document.getElementById('guided-step-hint');
+        if (stepInput && stepHintEl) {
+            stepInput.addEventListener('input', () => {
+                const isOne = stepInput.value.trim() === '1';
+                stepHintEl.textContent = isOne
+                    ? 'Le pas 1 n’est pas nécessaire : la boucle Pour fonctionne déjà avec un pas de 1 sans l’ajouter.'
+                    : 'Facultatif : saisissez un pas (ex. 2).';
+                stepHintEl.style.color = isOne ? 'var(--accent-primary)' : '';
+            });
+        }
         modal().classList.add('active');
         modal().setAttribute('aria-hidden', 'false');
         document.getElementById('instructionFields').querySelector('input, select')?.focus();
@@ -77,6 +97,20 @@
                 const before = code.slice(0, at).replace(/\s*$/, '\n    ');
                 e.value = before + declaration + '\n' + code.slice(at);
                 const cursor = before.length + declaration.length + 1;
+                e.setSelectionRange(cursor, cursor);
+                e.dispatchEvent(new Event('input', { bubbles: true }));
+                e.focus();
+                return;
+            }
+        }
+        if (kind === 'constant') {
+            const debut = /\bDebut\b/i.exec(code);
+            if (debut) {
+                const at = debut.index;
+                const before = code.slice(0, at).replace(/\s*$/, '\n');
+                const block = `Const\n    ${declaration}\n`;
+                e.value = before + block + code.slice(at);
+                const cursor = before.length + block.length;
                 e.setSelectionRange(cursor, cursor);
                 e.dispatchEvent(new Event('input', { bubbles: true }));
                 e.focus();
@@ -149,14 +183,23 @@
                 return;
             }
         }
+        if ((activeKind === 'pour' || activeKind === 'affectation') && !value('variable')) {
+            window.alert('Veuillez d’abord déclarer une variable dans la section Var.');
+            return;
+        }
         let code = '';
         switch (activeKind) {
             case 'variable': insertDeclaration(`${value('name')}: ${value('type')};`, 'variable'); break;
-            case 'constant': insertInSection(`${value('name')} = ${value('value')};`, 'declaration'); break;
+            case 'constant': insertDeclaration(`${value('name')} = ${value('value')};`, 'constant'); break;
             case 'lire': code = `lire(${values('values').join(', ')});`; break;
             case 'ecrire': code = `ecrire(${value('values')});`; break;
             case 'si': code = `si ${value('condition')} alors\n    ${form.get('sinon') ? '\nsinon\n    ' : ''}\nfinsi`; break;
-            case 'pour': code = `pour ${value('variable')} de ${value('start')} a ${value('end')}${value('step') ? ` pas ${value('step')}` : ''} faire\n    \nfinpour`; break;
+            case 'pour': {
+                const step = value('step');
+                const stepClause = step && step !== '1' ? ` pas ${step}` : '';
+                code = `pour ${value('variable')} de ${value('start')} a ${value('end')}${stepClause} faire\n    \nfinpour`;
+                break;
+            }
             case 'tantque': code = `tantque ${value('condition')} faire\n    \nfintantque`; break;
             case 'affectation': code = `${values('variable')[0] || ''} <- ${value('expression')};`; break;
         }
