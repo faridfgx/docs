@@ -367,16 +367,33 @@ function escapeHtml(text) {
     return div.innerHTML;
 }
 
+let activeConsole = null;
+let activeRunId = 0;
+let dynamicVars = new Set();
+const consoleEl = (key, id) => (activeConsole && activeConsole[key]) || document.getElementById(id);
+
+function cancelExecution() {
+    executionCancelled = true;
+    waitingForInput = false;
+    if (inputResolve) {
+        const resolve = inputResolve;
+        inputResolve = null;
+        resolve('');
+    }
+}
+
 function updateOutput() {
-    document.getElementById('output').innerHTML = output.join('\n');
-    document.getElementById('output').scrollTop = document.getElementById('output').scrollHeight;
+    const outEl = consoleEl('output', 'output');
+    if (!outEl) return;
+    outEl.innerHTML = output.join('\n');
+    outEl.scrollTop = outEl.scrollHeight;
 }
 
 async function readInput(prompt = '') {
     return new Promise((resolve) => {
-        const inputArea = document.getElementById('inputArea');
-        const inputPrompt = document.getElementById('inputPrompt');
-        const userInput = document.getElementById('userInput');
+        const inputArea = consoleEl('inputArea', 'inputArea');
+        const inputPrompt = consoleEl('inputPrompt', 'inputPrompt');
+        const userInput = consoleEl('userInput', 'userInput');
 
         inputPrompt.textContent = prompt || 'Entrez une valeur:';
         inputArea.classList.add('active');
@@ -391,7 +408,7 @@ async function readInput(prompt = '') {
 function submitInput() {
     if (!waitingForInput) return;
 
-    const userInput = document.getElementById('userInput');
+    const userInput = consoleEl('userInput', 'userInput');
     const value = userInput.value.trim();
 
     if (value === '') {
@@ -401,7 +418,7 @@ function submitInput() {
 
     print(`> ${value}`, 'info');
 
-    const inputArea = document.getElementById('inputArea');
+    const inputArea = consoleEl('inputArea', 'inputArea');
     inputArea.classList.remove('active');
 
     waitingForInput = false;
@@ -456,6 +473,11 @@ function checkTypeAssignment(varName, value) {
     }
     
     checkVariableDeclared(varName);
+    
+    if (dynamicVars.has(varName)) {
+        variableTypes[varName] = getValueType(value);
+        return;
+    }
     
     const expectedType = variableTypes[varName];
     if (!isTypeCompatible(value, expectedType)) {
@@ -592,13 +614,17 @@ async function executeLines(lines, start, end) {
             
             for (let varName of varNames) {
                 checkVariableDeclared(varName);
+                const isDynamic = dynamicVars.has(varName);
                 const expectedType = variableTypes[varName];
-                const value = await readInput(`Entrez ${varName} (${expectedType}):`);
+                const value = await readInput(isDynamic ? `Entrez ${varName}:` : `Entrez ${varName} (${expectedType}):`);
                 
                 try {
                     let parsedValue;
-                    // For chaine and caractere types, accept raw input without quotes
-                    if (expectedType === TYPES.CHAINE || expectedType === TYPES.CARACTERE) {
+                    if (isDynamic) {
+                        const normalized = /^(vrai|faux)$/i.test(value.trim()) ? value.trim().toLowerCase() : value;
+                        parsedValue = parseValue(normalized, null);
+                        variableTypes[varName] = getValueType(parsedValue);
+                    } else if (expectedType === TYPES.CHAINE || expectedType === TYPES.CARACTERE) {
                         parsedValue = value;
                     } else {
                         parsedValue = parseValue(value, expectedType);
@@ -770,19 +796,23 @@ function lowercasePreservingStrings(code) {
     return result;
 }
 
-async function runAlgorithm() {
+async function runAlgorithm(customCode, customConsole, dynamicVarList) {
     executionCancelled = false;
 	if (!stepMode) {
     hideStepUI();
 }
-    const code = document.getElementById('codeEditor').value;
+    const code = typeof customCode === 'string' ? customCode : document.getElementById('codeEditor').value;
+    const myRunId = ++activeRunId;
+    activeConsole = customConsole || null;
+    dynamicVars = new Set((dynamicVarList || []).map(v => String(v).toLowerCase()));
+    const outEl = consoleEl('output', 'output');
     
     variables = {};
     variableTypes = {};
     constants = {};
     output = [];
     
-    document.getElementById('output').innerHTML = '';
+    if (outEl) outEl.innerHTML = '';
     
     try {
         const processedCode = lowercasePreservingStrings(code);
@@ -892,6 +922,11 @@ async function runAlgorithm() {
     } catch (e) {
         if (e.message !== 'BREAK' && e.message !== 'EXECUTION_CANCELLED') {
             print(`\n❌ Erreur: ${e.message}`, 'error');
+        }
+    } finally {
+        if (activeRunId === myRunId) {
+            activeConsole = null;
+            dynamicVars = new Set();
         }
     }
 }
