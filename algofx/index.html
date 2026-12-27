@@ -16,6 +16,7 @@
     <meta name="application-name" content="AlgoFX">
     <meta name="apple-mobile-web-app-title" content="AlgoFX">
     <meta name="format-detection" content="telephone=no,email=no">
+    <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" sizes="32x32" href="files/fxlogo.png">
     <link rel="apple-touch-icon" sizes="180x180" href="files/fxlogo.png">
 
@@ -64,6 +65,8 @@
         <button class="btn-step" onclick="runStepByStep()">▶ Pas à Pas</button>
         <button class="btn-step" onclick="nextStep()" id="nextStepBtn" disabled>➜ Suivant</button>
         <button class="btn-step" onclick="stopStepExecution()" id="stopStepBtn" disabled>⏹ Arrêter</button>
+        <div class="menu-divider"></div>
+        <button class="menu-btn" onclick="openDrawing()" title="Dessiner un organigramme"> Dessiner Organigramme</button>
 
         <div class="menu-divider secondary"></div>
         <button class="menu-btn secondary" onclick="fixIndentation()">↹ Indenter</button>
@@ -84,7 +87,7 @@
         <select class="menu-select secondary" id="templateSelect" aria-label="Choisir un exemple" onchange="loadTemplate()">
             <option value="">📚 Exemples</option>
         </select>
-        <button class="menu-btn secondary" onclick="downoff()">⬇ Télécharger AlgoFX hors ligne</button>
+        <button class="menu-btn secondary" onclick="downoff()">⬇ Télécharger AlgoFX</button>
 		<button class="menu-btn" id="loginMenuBtn" onclick="openLoginModal()">PRO</button>
         <button class="menu-btn secondary" onclick="window.open('aide.html', '_blank')"> Aide</button>
 		<button class="menu-btn secondary" onclick="openAboutModal()">À propos</button>
@@ -147,6 +150,7 @@
                 <button class="btn-check" onclick="checkSyntaxOnly()">⚙️ Compiler</button>
                 <button class="btn-run" onclick="validateAndRun()">▶ Exécuter</button>
                 <button class="btn-clear" onclick="clearEditor()">🗑️ Effacer</button>
+                <button class="btn-flowchart" onclick="openFlowchart()" title="Générer l'organigramme">🔀 Organigramme</button>
             </div>
         </div>
 
@@ -367,21 +371,23 @@
         <p class="about-desc">
           AlgoFX est un outil pédagogique conçu pour apprendre la logique algorithmique pas à pas.
           Il permet d'écrire, d'exécuter et de visualiser des algorithmes en pseudo-code français,
-          avec un suivi en temps réel des variables, une auto-complétion intelligente et un mode
-          d'exécution ligne par ligne.
+          avec un mode guidé pour insérer les instructions, un suivi en temps réel des variables,
+          une auto-complétion intelligente, la détection d'erreurs et l'exécution ligne par ligne.
         </p>
       </div>
 
       <div class="about-section">
         <div class="about-section-title"> Fonctionnalités</div>
         <div class="about-features">
+          <span class="about-pill"> Mode guidé</span>
           <span class="about-pill"> Exécution pas à pas</span>
           <span class="about-pill"> Visualisation des variables</span>
           <span class="about-pill"> Auto-complétion</span>
+          <span class="about-pill"> Détection d'erreurs</span>
           <span class="about-pill"> Stockage cloud PRO</span>
           <span class="about-pill"> PWA / Android</span>
           <span class="about-pill"> Thème sombre / clair</span>
-          <span class="about-pill"> 23 exemples inclus</span>
+          <span class="about-pill"> 24 exemples inclus</span>
         </div>
       </div>
 
@@ -447,6 +453,17 @@ document.getElementById('aboutModal')?.addEventListener('click', function(e) {
   if (e.target === this) closeAboutModal();
 });
 </script>
+<script src="files/organigramme.js" defer></script>
+<script src="files/dessin.js" defer></script>
 <script src="files/app-update.js" defer></script>
+<script>
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js').catch(error => {
+            console.error('AlgoFX service worker registration failed:', error);
+        });
+    });
+}
+</script>
 </body>
 </html>

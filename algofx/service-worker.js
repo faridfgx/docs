@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'algofx-cache-v7';
+const CACHE_NAME = 'algofx-cache-v16';
 
 const FILES_TO_CACHE = [
   './',
@@ -10,11 +10,16 @@ const FILES_TO_CACHE = [
   // Core files
   './files/styles.css',
   './files/core.js',
+  './files/theme.js',
+  './files/ui.js',
+  './files/Cascadia.woff2',
   './files/templates.js',
   './files/stepsyntax.js',
   './files/LineNumberAutosave.js',
   './files/indentation.js',
   './files/guided-mode.js',
+  './files/organigramme.js',
+  './files/dessin.js',
   './files/app-update.js',
   './files/autocomplete.js',
   './files/error-highlighting.js',
@@ -35,10 +40,16 @@ const FILES_TO_CACHE = [
   './assets/icons/icon-512-maskable.png'
 ];
 
-// ── INSTALL – pre-cache all local assets ──────────────────────────────────────
+const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(FILES_TO_CACHE))
+    caches.open(CACHE_NAME).then(async cache => {
+      // 'reload' bypasses the HTTP cache, so a new version gets new files
+      await cache.addAll(FILES_TO_CACHE.map(u => new Request(u, { cache: 'reload' })));
+      // A CDN failure must not block the installation
+      await cache.add(SUPABASE_JS).catch(() => {});
+    })
   );
 });
 
@@ -46,70 +57,61 @@ self.addEventListener('message', event => {
   if (event.data?.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
-// ── ACTIVATE – delete stale caches ───────────────────────────────────────────
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
+    caches.keys()
+      .then(keys => Promise.all(
         keys
-          .filter(key => key !== CACHE_NAME)
-          .map(key => caches.delete(key))
-      )
-    )
+          .filter(k => k.startsWith('algofx-cache-') && k !== CACHE_NAME)
+          .map(k => caches.delete(k))
+      ))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
-function isExternal(url) {
-  return !url.startsWith(self.location.origin);
+async function fetchAndStore(event, key) {
+  const response = await fetch(event.request);
+  // Never store errors (404, 500...)
+  if (response.ok || response.type === 'opaque') {
+    const copy = response.clone();
+    event.waitUntil(caches.open(CACHE_NAME).then(c => c.put(key, copy)));
+  }
+  return response;
 }
 
-function isApiCall(url) {
-  // Supabase REST / Auth / Realtime endpoints – never serve from cache
-  return url.includes('supabase.co') || url.includes('supabase.io');
-}
-
-// ── FETCH ─────────────────────────────────────────────────────────────────────
 self.addEventListener('fetch', event => {
   const { request } = event;
-  const url = request.url;
-
-  // 1. Never intercept non-GET requests (POST/PUT/DELETE to Supabase, etc.)
   if (request.method !== 'GET') return;
 
-  // 2. Supabase API calls → always go to network, never cache
-  if (isApiCall(url)) {
-    event.respondWith(fetch(request));
-    return;
-  }
+  const url = new URL(request.url);
 
-  // 3. External CDN (jsdelivr, etc.) → network-first, fall back to cache
-  if (isExternal(url)) {
+  // Supabase API: leave it to the browser
+  if (/\.supabase\.(co|io)$/.test(url.hostname)) return;
+
+  // External files: network first
+  if (url.origin !== self.location.origin) {
     event.respondWith(
-      fetch(request)
-        .then(networkResponse => {
-          const clone = networkResponse.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, clone));
-          return networkResponse;
-        })
-        .catch(() => caches.match(request))
+      fetchAndStore(event, request).catch(async () =>
+        (await caches.match(request)) || Response.error())
     );
     return;
   }
 
-  // 4. Local assets → cache-first, fall back to network then offline page
-  event.respondWith(
-    caches.match(request).then(cached => {
-      if (cached) return cached;
+  // version.json: network first, so updates can be detected
+  if (url.pathname.endsWith('/version.json')) {
+    event.respondWith(
+      fetchAndStore(event, './version.json').catch(async () =>
+        (await caches.match('./version.json')) || Response.error())
+    );
+    return;
+  }
 
-      return fetch(request)
-        .then(networkResponse => {
-          const clone = networkResponse.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, clone));
-          return networkResponse;
-        })
-        .catch(() => caches.match('./index.html'));
-    })
+  // Local files: cache first
+  event.respondWith(
+    caches.match(request, { ignoreSearch: request.mode === 'navigate' }).then(cached =>
+      cached || fetchAndStore(event, request).catch(async () =>
+        // index.html is a fallback for pages only, not for scripts or images
+        (request.mode === 'navigate' && await caches.match('./index.html')) || Response.error())
+    )
   );
 });
