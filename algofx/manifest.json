@@ -9,7 +9,10 @@
   "background_color": "#ffffff",
   "theme_color": "#007acc",
   "lang": "fr",
-  "categories": ["education", "productivity"],
+  "categories": [
+    "education",
+    "productivity"
+  ],
   "icons": [
     {
       "src": "assets/icons/icon-72.png",
@@ -51,10 +54,12 @@
       "sizes": "512x512",
       "type": "image/png"
     },
-	{
-    "src": "assets/icons/icon-512.png",
-    "sizes": "512x512",
-    "type": "image/png"
+    {
+      "src": "assets/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "./index.html"
 }
