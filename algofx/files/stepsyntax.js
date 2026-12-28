@@ -247,7 +247,7 @@ async function executeLines(lines, start, end) {
             
             const outputParts = [];
             for (let part of parts) {
-                if (part.startsWith('"') && part.endsWith('"')) {
+                if (/^"[^"]*"$/.test(part)) {
                     outputParts.push(part.slice(1, -1));
                 } else {
                     outputParts.push(evaluateExpression(part));

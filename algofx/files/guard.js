@@ -1,14 +1,15 @@
 /* AlgoFX : gardes avant et pendant l'exécution. Charger APRÈS stepsyntax.js */
 (function (g) {
   // ---------- 1. Vérification du dessin avant exécution ----------
-  const clean = s => String(s || '').replace(/"[^"]*"|'[^']*'/g, '0').replace(/←/g, '<-');
+  const clean = s => g.AlgoText.stripComment(String(s || '')).replace(/"[^"]*"|'[^']*'/g, '0').replace(/←/g, '<-');
   const ports = n => ['si', 'tantque', 'pour'].includes(n.kind) ? ['oui', 'non']
     : ['fin', 'sortir'].includes(n.kind) ? [] : ['next'];
   const writes = n => {
     const t = clean(n.text);
     if (n.kind === 'lire') return t.split(',').map(v => v.trim().toLowerCase());
-    const m = n.kind === 'pour' ? t.match(/^\s*(\w+)/) : n.kind === 'action' ? t.match(/^\s*(\w+)\s*(?:<-|=)/) : null;
-    return m ? [m[1].toLowerCase()] : [];
+    if (n.kind !== 'pour' && n.kind !== 'action') return [];
+    return g.AlgoText.split(t).map(s => s.match(n.kind === 'pour' ? /^(\w+)/ : /^(\w+)\s*(?:<-|=)/))
+      .filter(Boolean).map(m => m[1].toLowerCase());
   };
 
   g.checkDiagram = function (nodes) {

@@ -96,6 +96,13 @@
   }
 
   function toCode(nodes, algoName, chosen = {}) {
+    const { stripComment, split } = globalThis.AlgoText;
+    nodes = nodes.map(n => ({ ...n, text: stripComment(n.text || '').trim() }));
+    // Un bloc « a <- 1; b <- 2 » est analysé comme deux instructions
+    const expand = list => list.flatMap(n => {
+      const s = n.kind === 'action' ? split(n.text) : [];
+      return s.length > 1 ? s.map(text => ({ ...n, text, multi: true })) : [n];
+    });
     const by = new Map(nodes.map(n => [n.id, n])), lines = [], seen = new Set();
     const mainLine = new Map();                // forme hors si / boucle -> numéro de ligne
     const to = (n, p) => {
@@ -141,7 +148,7 @@
           if (join == null) return;
           id = join;
         } else {
-          const text = n.kind === 'action' ? normAction(t) : t;
+          const text = n.kind === 'action' ? split(t).map(normAction).join('; ') : t;
           if (depth === 1) mainLine.set(n.id, lines.length);
           add((n.kind === 'action' ? text : n.kind + '(' + text + ')') + ';');
           id = to(n, 'next');
@@ -152,11 +159,13 @@
     walk(to(start, 'next'), new Set(), 1, new Set());
 
     // Types : ceux que le dessin prouve, puis le choix de l'utilisateur
-    const { vars, unsure } = inferVars(nodes.filter(n => seen.has(n.id)), chosen);
+    const { vars, unsure } = inferVars(expand(nodes.filter(n => seen.has(n.id))), chosen);
     // Constante : une seule affectation, d'une valeur fixe, hors si / boucle, jamais lue ni modifiée
     const writes = new Map(), dropped = new Set();
     const write = (v, id, value) => writes.set(v, [...(writes.get(v) || []), { id, value }]);
-    nodes.filter(n => seen.has(n.id)).forEach(n => {
+    const multi = new Set();
+    expand(nodes.filter(n => seen.has(n.id))).forEach(n => {
+      if (n.multi) multi.add(n.id);
       const t = n.text.trim().replace(/;$/, '');
       if (n.kind === 'lire') t.split(',').forEach(v => write(v.trim().split('[')[0], n.id));
       if (n.kind === 'pour') write(t.split(/\s|<|←|=/)[0], n.id);
@@ -168,7 +177,7 @@
     const consts = [];
     writes.forEach((list, v) => {
       const { id, value } = list[0];
-      if (list.length > 1 || !mainLine.has(id) || !vars.has(v)) return;
+      if (list.length > 1 || multi.has(id) || !mainLine.has(id) || !vars.has(v)) return;
       if (!/^(-?\d+(\.\d+)?|"[^"]*"|'[^']*'|vrai|faux)$/i.test(value || '')) return;
       consts.push('    ' + v + ' = ' + value + ';');
       dropped.add(mainLine.get(id));

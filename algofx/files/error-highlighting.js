@@ -200,7 +200,7 @@ class AlgoErrorHighlighter {
 
         lines.forEach((rawLine, i) => {
             const lineNum = i + 1;
-            const originalLine = rawLine.trim();
+            const originalLine = window.AlgoText.stripComment(rawLine).trim();
             
             // Skip empty lines
             if (!originalLine) return;

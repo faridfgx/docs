@@ -31,7 +31,8 @@ function fixIndentation() {
     ];
 
     for (let rawLine of lines) {
-        let line = rawLine.trim();
+        const full = rawLine.trim();
+        const line = window.AlgoText.stripComment(full).trim() || full;
 
         if (line === "") {
             result.push("");
@@ -42,35 +43,35 @@ function fixIndentation() {
         if (/^algorithme\b/i.test(line)) {
             section = null;
             indentLevel = 0;
-            result.push(line);
+            result.push(full);
             continue;
         }
 
         if (/^var$/i.test(line)) {
             section = "var";
             indentLevel = 1;
-            result.push(line);
+            result.push(full);
             continue;
         }
 
         if (/^const$/i.test(line)) {
             section = "const";
             indentLevel = 1;
-            result.push(line);
+            result.push(full);
             continue;
         }
 
         if (/^debut$/i.test(line)) {
             section = "debut";
             indentLevel = 1;
-            result.push(line);
+            result.push(full);
             continue;
         }
 
         if (/^fin$/i.test(line)) {
             section = null;
             indentLevel = 0;
-            result.push(line);
+            result.push(full);
             continue;
         }
 
@@ -79,7 +80,7 @@ function fixIndentation() {
             indentLevel = Math.max(indentLevel - 1, 1);
         }
 
-        result.push(" ".repeat(indentLevel * indentSize) + line);
+        result.push(" ".repeat(indentLevel * indentSize) + full);
 
         /* ===== CONTROL STRUCTURE OPENING ===== */
         if (
