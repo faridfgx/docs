@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'algofx-cache-v20';
+const CACHE_NAME = 'algofx-cache-v21';
 
 const FILES_TO_CACHE = [
   './',
@@ -52,6 +52,9 @@ self.addEventListener('install', event => {
       await cache.addAll(FILES_TO_CACHE.map(u => new Request(u, { cache: 'reload' })));
       // A CDN failure must not block the installation
       await cache.add(SUPABASE_JS).catch(() => {});
+      // Migration : les pages d'avant la v21 sont bloquées sur l'ancien script, on active tout de suite
+      const old = (await caches.keys()).some(k => Number(k.match(/^algofx-cache-v(\d+)$/)?.[1]) <= 20);
+      if (old) self.skipWaiting();
     })
   );
 });
