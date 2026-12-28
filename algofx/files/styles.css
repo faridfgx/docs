@@ -3246,3 +3246,5 @@ dialog.dessin-console-dialog {
     touch-action: pan-x;
   }
 }
+
+.dessin-confirm-msg { white-space: pre-line; }

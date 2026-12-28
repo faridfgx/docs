@@ -149,6 +149,8 @@
             <div class="controls" style="padding-bottom: 1px;">
                 <button class="btn-check" onclick="checkSyntaxOnly()">⚙️ Compiler</button>
                 <button class="btn-run" onclick="validateAndRun()">▶ Exécuter</button>
+                <button onclick="undo()" title="Annuler (Ctrl+Z)">↶ Annuler</button>
+                <button onclick="redo()" title="Refaire (Ctrl+Y)">↷ Refaire</button>
                 <button class="btn-clear" onclick="clearEditor()">🗑️ Effacer</button>
                 <button class="btn-flowchart" onclick="openFlowchart()" title="Générer l'organigramme">🔀 Organigramme</button>
             </div>
@@ -437,7 +439,9 @@
 <!-- Scripts -->
 <script src="files/templates.js" defer></script>
 <script src="files/core.js"></script>
+<script src="files/history.js"></script>
 <script src="files/stepsyntax.js"></script>
+<script src="files/guard.js"></script>
 <script src="files/LineNumberAutosave.js"></script>
 <script src="files/ui.js"></script>
 <script src="files/indentation.js" defer></script>

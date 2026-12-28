@@ -7,7 +7,8 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 
 // Use window.supabaseClient so it can be rebuilt after tab suspend
 window.supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
+          lock: async (name, timeout, fn) => fn() }   // évite le blocage après mise en veille
 });
 
 let currentUser = null;
@@ -25,17 +26,14 @@ async function initAuth() {
     renderUI();
   }
 
-  window.supabaseClient.auth.onAuthStateChange(async (event, session) => {
+  // Pas d'appel Supabase direct dans ce rappel : risque de blocage
+  window.supabaseClient.auth.onAuthStateChange((event, session) => {
     if (event === 'INITIAL_SESSION') return;
-    if (session?.user) {
-      currentUser = session.user;
-      await refreshProfile();
+    setTimeout(async () => {
+      currentUser = session?.user ?? null;
+      if (currentUser) await refreshProfile(); else userProfile = null;
       renderUI();
-    } else {
-      currentUser = null;
-      userProfile  = null;
-      renderUI();
-    }
+    }, 0);
   });
 }
 
@@ -451,49 +449,4 @@ window.addEventListener('unhandledrejection', (e) => {
   if (e?.reason?.message?.includes('LockManager')) e.preventDefault();
 });
 
-// ─── Tab recovery ─────────────────────────────────────────────────────────────
-
-document.addEventListener('visibilitychange', async () => {
-  if (document.visibilityState !== 'visible') return;
-
-  try {
-    const raw = localStorage.getItem('sb-elyndlcrgzgqlyfhsxbv-auth-token');
-    if (!raw) return;
-
-    const stored = JSON.parse(raw);
-    const user   = stored?.user;
-    const expiry = stored?.expires_at;
-
-    if (!user || (expiry && expiry * 1000 < Date.now())) {
-      currentUser = null;
-      userProfile  = null;
-      renderUI();
-      return;
-    }
-
-    // ── Build a lock-free client — never touches LockManager ─────────────────
-    window.supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-      auth: {
-        persistSession:     false, // ← no lock needed
-        autoRefreshToken:   false, // ← no lock needed
-        detectSessionInUrl: false
-      }
-    });
-
-    // ── Inject tokens manually so API calls (rpc, from) work ─────────────────
-    await window.supabaseClient.auth.setSession({
-      access_token:  stored.access_token,
-      refresh_token: stored.refresh_token
-    });
-
-    // ── Restore UI instantly ──────────────────────────────────────────────────
-    currentUser = user;
-    renderUI();
-
-    // ── Background profile refresh ────────────────────────────────────────────
-    refreshProfile().then(() => renderUI()).catch(() => {});
-
-  } catch (err) {
-    console.warn('[Auth] Tab recovery error:', err.message);
-  }
-});
+initAuth();

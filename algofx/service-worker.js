@@ -1,5 +1,4 @@
-
-const CACHE_NAME = 'algofx-cache-v16';
+const CACHE_NAME = 'algofx-cache-v19';
 
 const FILES_TO_CACHE = [
   './',
@@ -10,6 +9,8 @@ const FILES_TO_CACHE = [
   // Core files
   './files/styles.css',
   './files/core.js',
+  './files/history.js',
+  './files/guard.js',
   './files/theme.js',
   './files/ui.js',
   './files/Cascadia.woff2',

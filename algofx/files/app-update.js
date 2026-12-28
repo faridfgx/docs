@@ -1,30 +1,36 @@
+/* AlgoFX : active la nouvelle version sans attendre la fermeture des onglets */
 (function () {
-    const VERSION_URL = './version.json';
-    const VERSION_KEY = 'algofx-app-version';
-    const checkVersion = async () => {
-        try {
-            const response = await fetch(`${VERSION_URL}?t=${Date.now()}`, { cache: 'no-store' });
-            if (!response.ok) return;
-            const data = await response.json();
-            const latest = Number(data.version);
-            if (!Number.isFinite(latest)) return;
-            const current = Number(localStorage.getItem(VERSION_KEY) || 0);
-            if (latest > current) {
-                localStorage.setItem(VERSION_KEY, String(latest));
-                window.location.reload();
-            } else if (!current) {
-                localStorage.setItem(VERSION_KEY, String(latest));
-            }
-        } catch (error) {
-            console.warn('AlgoFX version check failed:', error);
-        }
-    };
+  if (!('serviceWorker' in navigator)) return;
+  const sw = navigator.serviceWorker;
+  const hadController = !!sw.controller;   // faux à la toute première visite
+  let reloading = false, asked = false;
 
-    checkVersion();
-    window.setInterval(checkVersion, 5 * 60 * 1000);
-    window.addEventListener('focus', checkVersion);
-    document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') checkVersion();
-    });
+  sw.addEventListener('controllerchange', () => {
+    if (!hadController || reloading) return;
+    reloading = true;
+    if (typeof saveToLocalStorage === 'function') saveToLocalStorage();
+    location.reload();
+  });
 
+  function offer(worker) {
+    if (!worker || asked || !sw.controller) return;
+    asked = true;
+    if (confirm('Une nouvelle version d’AlgoFX est disponible. Mettre à jour maintenant ?'))
+      worker.postMessage({ type: 'SKIP_WAITING' });
+  }
+
+  function watch(worker) {
+    if (!worker) return;
+    worker.addEventListener('statechange', () => { if (worker.state === 'installed') offer(worker); });
+  }
+
+  sw.ready.then(reg => {
+    offer(reg.waiting);
+    watch(reg.installing);
+    reg.addEventListener('updatefound', () => watch(reg.installing));
+    const check = () => reg.update().catch(() => {});   // hors ligne : on ignore
+    check();
+    setInterval(check, 5 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+  });
 })();

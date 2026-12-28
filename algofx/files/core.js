@@ -333,25 +333,6 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Sync scrolling
     editor.addEventListener('scroll', syncScroll);
-    
-    // Add keyboard shortcuts for undo/redo
-    document.addEventListener('keydown', function(e) {
-        // Ctrl+Z or Cmd+Z for undo
-        if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !e.shiftKey) {
-            e.preventDefault();
-            undo();
-        }
-        // Ctrl+Shift+Z or Cmd+Shift+Z for redo
-        else if ((e.ctrlKey || e.metaKey) && e.key === 'z' && e.shiftKey) {
-            e.preventDefault();
-            redo();
-        }
-        // Alternative: Ctrl+Y or Cmd+Y for redo
-        else if ((e.ctrlKey || e.metaKey) && e.key === 'y') {
-            e.preventDefault();
-            redo();
-        }
-    });
 });
 
 // Algorithm execution functions

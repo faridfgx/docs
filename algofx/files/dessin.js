@@ -262,6 +262,8 @@
       </div>
       <div class="flowchart-toolbar">
         <div class="flowchart-zoom-group">
+          <button type="button" class="flowchart-tool-btn dessin-tool-btn" data-a="undo" disabled title="Annuler (Ctrl+Z)">↶ Annuler</button>
+          <button type="button" class="flowchart-tool-btn dessin-tool-btn" data-a="redo" disabled title="Refaire (Ctrl+Y)">↷ Refaire</button>
           <button type="button" class="flowchart-tool-btn dessin-tool-btn" data-a="edit" disabled title="Modifier le bloc sélectionné (Entrée)"> Modifier</button>
           <button type="button" class="flowchart-tool-btn dessin-tool-btn" data-a="del" disabled title="Supprimer le bloc sélectionné (Suppr)">🗑️ Supprimer</button>
           <button type="button" class="flowchart-tool-btn" data-a="nouveau" title="Créer un nouveau diagramme">📄 Nouveau</button>
@@ -678,6 +680,25 @@
       return form + `<text x="${x}" y="${y + 4}" text-anchor="middle" fill="var(--dessin-text)" pointer-events="none">${esc(n.text ? (title && n.kind !== 'si' ? title : '') + n.text : KINDS[n.kind])}</text>`;
     }
 
+    const hist = [];
+    let pos = -1;
+    function record() {
+      if (drag) return;                    // un déplacement = une seule étape
+      const state = JSON.stringify(nodes);
+      if (state === hist[pos]) return;
+      hist.splice(pos + 1);
+      hist.push(state);
+      if (hist.length > 100) hist.shift();
+      pos = hist.length - 1;
+    }
+    function stepDraw(delta) {
+      if (drag || !hist[pos + delta]) return;
+      pos += delta;
+      nodes = JSON.parse(hist[pos]);
+      sel = selEdge = link = null; pointerPos = null;
+      render();
+    }
+
     function render() {
       let maxX = BASE_W, maxY = BASE_H;
       nodes.forEach(n => {
@@ -761,7 +782,10 @@
         + '<marker id="da-active" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--dessin-stroke-sel)"/></marker>'
         + '<marker id="da-del" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--dessin-edge-del)"/></marker>'
         + '</defs>' + edges + preview + nodes.map(shape).join('') + dots;
+      record();
       syncButtons();
+      box.querySelector('[data-a="undo"]').disabled = pos <= 0;
+      box.querySelector('[data-a="redo"]').disabled = pos >= hist.length - 1;
       try { localStorage.setItem(KEY, JSON.stringify({ name: algoName, nodes })); } catch (e) { /* stockage indisponible */ }
     }
 
@@ -981,9 +1005,9 @@
           render();
         }
       }
-      drag = null;
+      if (drag) { drag = null; render(); }
     };
-    svg.onpointercancel = () => { drag = null; };
+    svg.onpointercancel = () => { drag = null; render(); };
 
     const deleteSelected = () => {
       if (selEdge) {
@@ -1205,6 +1229,8 @@
       if (!btn) return;
       const a = btn.dataset.a;
       if (a === 'close') return box.close();
+      if (a === 'undo') return stepDraw(-1);
+      if (a === 'redo') return stepDraw(1);
       if (a === 'code' || a === 'run') {
         const generate = ask => {
           let code;
@@ -1214,6 +1240,16 @@
           else if (a === 'run') openRunConsole(code, toCode.unsure);
           else applyToEditor(code, false);
         };
+        const check = checkDiagram(nodes);
+        const found = check.errors.length ? check.errors : check.warnings;
+        if (a === 'run' && found.length) {
+          sel = nodes.find(n => n.id === found[0].id) || null;
+          render();
+          const msg = found.slice(0, 6).map(x => x.msg).join('\n');
+          if (check.errors.length) showErrorDialog('Erreurs à corriger', msg);
+          else openConfirmModal('Attention', msg, () => generate(false), { okLabel: 'Exécuter quand même' });
+          return;
+        }
         generate(a === 'code');
         return;
       }
@@ -1277,6 +1313,12 @@
       }
       if (!editBackdrop.hidden) {
         if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeEditModal(false); }
+        return;
+      }
+      const k = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && (k === 'z' || k === 'y')) {
+        e.preventDefault();
+        stepDraw(k === 'y' || e.shiftKey ? 1 : -1);
         return;
       }
       if (e.key === 'Escape' && link) {
