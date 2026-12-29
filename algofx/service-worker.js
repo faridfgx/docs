@@ -27,7 +27,7 @@ const FILES_TO_CACHE = [
   './files/autocomplete.js',
   './files/error-highlighting.js',
   './files/error-highlighting.css',
-  './files/supabase-auth.js',   // ← NEW
+  './files/supabase-auth.js',   
   // Assets
   './files/fxlogo.png',
   './assets/og-image.png',
