@@ -257,7 +257,8 @@ function openTextEditor(element, fieldType) {
         'bloomLevel': 'تحرير مستوى بلوم'
     };
     
-    editorTitle.textContent = titles[fieldType] || 'محرر النص';
+    const column = typeof getLessonModel === 'function' && getLessonModel().columns.find(c => c[0] === fieldType);
+    editorTitle.textContent = titles[fieldType] || (column ? `تحرير ${column[1]}` : 'محرر النص');
     
     // إظهار مساعد بلوم فقط لحقل بلوم
     bloomHelper.style.display = fieldType === 'bloomLevel' ? 'block' : 'none';
@@ -384,7 +385,10 @@ function enhanceTableInputs() {
 
 // إضافة أيقونات المحرر
 function addEditorIcons() {
-    const fields = ['resources', 'teacherRole', 'studentRole', 'evaluation', 'bloomLevel'];
+    const fields = typeof LESSON_MODELS === 'undefined'
+        ? ['resources', 'teacherRole', 'studentRole', 'evaluation', 'bloomLevel']
+        : [...new Set(LESSON_MODELS.flatMap(m => m.columns.map(c => c[0])))]
+            .filter(key => key !== 'situation' && key !== 'duration');
     
     fields.forEach(field => {
         const elements = document.querySelectorAll(`[data-field="${field}"]`);
