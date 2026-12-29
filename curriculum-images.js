@@ -239,7 +239,7 @@ function closeCurriculumImage() {
 // إضافة زر التدرج إلى النموذج
 function addCurriculumButton() {
     // البحث عن المكان المناسب لإضافة الزر (بعد اختيار الوحدة)
-    const unitFormGroup = document.querySelector('#unit').closest('.form-group');
+    const unitFormGroup = document.querySelector('#unit').closest('.note-builder-form-group, .form-group');
     
     if (unitFormGroup && !document.getElementById('viewCurriculumBtn')) {
         const button = document.createElement('button');
