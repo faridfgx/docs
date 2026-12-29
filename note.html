@@ -373,6 +373,23 @@ window.addEventListener("load", function() {
         width: 100%;
     }
 }
+
+.extra-file-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.extra-upload {
+    display: flex; justify-content: center; align-items: center;
+    width: 100%; box-sizing: border-box; margin-bottom: 10px; padding: 14px 24px;
+    background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+    color: #fff !important; border-radius: 10px; font-weight: 600; cursor: pointer; transition: all 0.3s;
+}
+.extra-upload:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(30, 64, 175, 0.3); }
+.extra-upload:active { transform: translateY(0); }
+.extra-file-input:focus-visible + .extra-upload { outline: 3px solid #93c5fd; outline-offset: 2px; }
+#extraMaterial {
+    width: 100%; box-sizing: border-box; padding: 12px; resize: vertical;
+    border: 2px solid #e2e8f0; border-radius: 10px; font-family: inherit;
+}
+#extraMaterial:focus { outline: none; border-color: #3b82f6; }
+#extraCount { display: block; margin-top: 6px; color: #64748b; }
 </style>
 </head>
 <body class="note-builder-page" data-page="sub">
@@ -492,7 +509,7 @@ window.addEventListener("load", function() {
         <label for="areaFilter" style="display: block; font-weight: 600; margin-bottom: 10px; color: #1e293b;">تصفية حسب المجال التعليمي:</label>
         <select id="areaFilter" onchange="filterByArea()" style="width: 100%; max-width: 400px; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 1em;">
             <option value="">جميع المجالات</option>
-            <option value="بيئة التعامل مع الحاسوب">بيئة التعامل مع الحاسوب</option>
+            <option value="بيئة التعامل مع الحاسوب" selected>بيئة التعامل مع الحاسوب</option>
             <option value="المخططات الانسيابية والخوارزميات">المخططات الانسيابية والخوارزميات</option>
             <option value="تقنيات الويب">تقنيات الويب</option>
             <option value="المكتبية">المكتبية</option>
@@ -561,7 +578,20 @@ window.addEventListener("load", function() {
             </div>
         </div>
 
-        <!-- AI GENERATION SECTION -->
+        <div class="note-builder-form-group">
+    <label for="lessonModel">نموذج المذكرة</label>
+    <select id="lessonModel" style="width:100%;padding:10px;"></select>
+</div>
+
+<div class="note-builder-form-group">
+    <label for="extraMaterial">دروس وأنشطة إضافية (اختياري)</label>
+    <input type="file" id="extraFile" class="extra-file-input" accept=".docx,.txt" multiple>
+    <label for="extraFile" class="extra-upload">📎 رفع ملف (.docx أو .txt)</label>
+    <textarea id="extraMaterial" rows="6" placeholder="ارفع ملف .docx أو .txt، أو الصق النص هنا"></textarea>
+    <small id="extraCount"></small>
+</div>
+
+<!-- AI GENERATION SECTION -->
 <div class="ai-generation-section">
     <p style="color: white; margin-bottom: 15px; font-size: 1.1em;">
          استخدم الذكاء الاصطناعي للمساعدة في بناء خطة الدرس بناءً على المنهاج
@@ -945,7 +975,10 @@ document.addEventListener('DOMContentLoaded', function () {
 <script src="curriculum-data.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
-<script src="printUtils.js"></script>
+<script src="lesson-models.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<script src="lesson-extra.js"></script>
+<script src="printUtils.js?v=2026-12-29"></script>
 <script src="textEditorModal.js"></script>
 <script src="curriculum-images.js"></script> 
 
@@ -954,6 +987,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <script src="footer.js"></script>
 <script src="main.js" defer></script>
 
+<script src="cache-refresh.js" defer></script>
 </body>
 
 </html>

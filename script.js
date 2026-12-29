@@ -1,4 +1,3 @@
-
 function showToast(message, type = "success") {
     const container = document.getElementById("toastContainer");
     const toast = document.createElement("div");
@@ -262,6 +261,8 @@ async function showEditModal(plan) {
     if (existingIndicator) existingIndicator.remove();
     modalContent.insertBefore(lockIndicator, modalContent.children[1]);
     
+    document.getElementById('lessonModel').value = planModel(plan).id;
+    applyLessonHeaders();
     document.getElementById('area').value = plan.area;
     updateUnits();
     document.getElementById('unit').value = plan.unit;
@@ -280,18 +281,7 @@ async function showEditModal(plan) {
     if (plan.table_data && plan.table_data.length > 0) {
         plan.table_data.forEach(row => {
             const tr = document.createElement('tr');
-            tr.innerHTML = `
-                <td><input type="text" value="${row.situation || ''}" data-field="situation"></td>
-                <td><textarea data-field="resources">${row.resources || ''}</textarea></td>
-                <td><textarea data-field="teacherRole">${row.teacherRole || ''}</textarea></td>
-                <td><textarea data-field="studentRole">${row.studentRole || ''}</textarea></td>
-                <td><input type="text" value="${row.bloomLevel || ''}" data-field="bloomLevel"></td>
-                <td><textarea data-field="evaluation">${row.evaluation || ''}</textarea></td>
-                <td><input type="text" value="${row.duration || ''}" data-field="duration" placeholder="مثال: 10"></td>
-                <td style="text-align: center;">
-                    <button class="btn-danger" onclick="removeTableRow(this)">✕</button>
-                </td>
-            `;
+            tr.innerHTML = lessonRowHTML(planModel(plan), row);
             tbody.appendChild(tr);
         });
     } else {
@@ -324,17 +314,7 @@ function showDetailModal(plan) {
         let tableRows = '';
         if (plan.table_data) {
             plan.table_data.forEach(row => {
-                tableRows += `
-                    <tr>
-                        <td style="font-weight: bold;">${row.situation || ''}</td>
-                        <td>${row.resources || ''}</td>
-                        <td>${row.teacherRole || ''}</td>
-                        <td>${row.studentRole || ''}</td>
-                        <td>${row.bloomLevel || ''}</td>
-                        <td>${row.evaluation || ''}</td>
-                        <td style="text-align: center;">${row.duration || ''}</td>
-                    </tr>
-                `;
+                tableRows += `<tr>${lessonCellsHTML(planModel(plan), row)}</tr>`;
             });
         }
 
@@ -403,20 +383,7 @@ function showDetailModal(plan) {
             <h3 style="margin: 20px 0; color: #333;">السير المنهجي للدرس</h3>
             <div style="overflow-x: auto;">
                 <table>
-                    <thead>
-                        <tr>
-                            <th rowspan="2">الوضعيات التعليمية</th>
-                            <th colspan="3">السير المنهجي للدرس</th>
-                            <th rowspan="2">مستوى بلوم/<br>المهارة المستهدفة</th>
-                            <th rowspan="2">التقويم المرحلي</th>
-                            <th rowspan="2">المدة<br>(دقيقة)</th>
-                        </tr>
-                        <tr>
-                            <th>الموارد</th>
-                            <th>دور المعلم</th>
-                            <th>دور المتعلم</th>
-                        </tr>
-                    </thead>
+                    <thead>${lessonTheadHTML(planModel(plan))}</thead>
                     <tbody>
                         ${tableRows}
                     </tbody>
@@ -449,18 +416,7 @@ function closePrintInfoModal() {
 function addTableRow() {
     const tbody = document.getElementById('tableBody');
     const row = document.createElement('tr');
-    row.innerHTML = `
-        <td><input type="text" data-field="situation"></td>
-        <td><textarea data-field="resources"></textarea></td>
-        <td><textarea data-field="teacherRole"></textarea></td>
-        <td><textarea data-field="studentRole"></textarea></td>
-        <td><input type="text" data-field="bloomLevel"></td>
-        <td><textarea data-field="evaluation"></textarea></td>
-        <td><input type="text" data-field="duration" placeholder="مثال: 10"></td>
-        <td style="text-align: center;">
-            <button class="btn-danger" onclick="removeTableRow(this)">✕</button>
-        </td>
-    `;
+    row.innerHTML = lessonRowHTML(getLessonModel());
     tbody.appendChild(row);
     updateDeleteButtons();
 }
@@ -487,24 +443,13 @@ function resetForm() {
     document.getElementById('usedResources').value = '';
     document.getElementById('lessonDuration').value = '';
     document.getElementById('usedStrategies').value = '';
+    const extraBox = document.getElementById('extraMaterial');
+    if (extraBox) { extraBox.value = ''; updateExtraCount(); }
     document.querySelector('input[name="classType"][value="ج م ع ت"]').checked = true;
     document.querySelector('input[name="planType"][value="تطبيقية"]').checked = true;
     
-    const tbody = document.getElementById('tableBody');
-    tbody.innerHTML = `
-        <tr>
-            <td><input type="text" value="وضعية الانطلاق" data-field="situation"></td>
-            <td><textarea data-field="resources"></textarea></td>
-            <td><textarea data-field="teacherRole"></textarea></td>
-            <td><textarea data-field="studentRole"></textarea></td>
-            <td><input type="text" data-field="bloomLevel"></td>
-            <td><textarea data-field="evaluation"></textarea></td>
-            <td><input type="text" data-field="duration" placeholder="مثال: 10"></td>
-            <td style="text-align: center;">
-                <button class="btn-danger" onclick="removeTableRow(this)" disabled>✕</button>
-            </td>
-        </tr>
-    `;
+    document.getElementById('lessonModel').selectedIndex = 0;
+    applyLessonModel(true);
 }
 
 async function saveCoursePlan() {
@@ -554,7 +499,7 @@ async function saveCoursePlan() {
         used_resources: usedResources,
         lesson_duration: lessonDuration,
         used_strategies: usedStrategies,
-        table_data: tableData,
+        table_data: tableData.map((row, i) => i === 0 ? { ...row, model: getLessonModel().id } : row),
         created_by: getUserFingerprint()
     };
 
@@ -573,6 +518,7 @@ async function saveCoursePlan() {
         }
         closeCreateModal();
         closeDetailModal();
+        document.getElementById('areaFilter').value = coursePlan.area;
         loadCoursePlans();
     } catch (error) {
         console.error('Error saving plan:', error);
@@ -601,78 +547,129 @@ async function deletePlan(planId) {
     }
 }
 
-async function loadCoursePlans(filterArea = '') {
+const PAGE_SIZE = 15;
+let loadedCount = 0;
+let loadRequest = 0; // لتجاهل الردود القديمة عند تغيير المجال بسرعة
+
+// بدون مجال: تظهر بطاقات المجالات فقط، ولا يتم تحميل أي مذكرة
+async function loadCoursePlans(filterArea = document.getElementById('areaFilter').value) {
+    const request = ++loadRequest;
+    const container = document.getElementById('plansContainer');
+    const loading = document.getElementById('loading');
+
+    loadedCount = 0;
+    container.innerHTML = '';
+    container.style.display = 'grid';
+    document.getElementById('emptyState').style.display = 'none';
+    loading.style.display = 'none';
+    getLoadMoreButton().style.display = 'none';
+
+    if (!filterArea) {
+        showAreaCards(container);
+        return;
+    }
+    await loadNextPlans(filterArea, request);
+}
+
+function showAreaCards(container) {
+    [...document.getElementById('areaFilter').options].filter(o => o.value).forEach(option => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'plan-card';
+        card.style.cssText = 'border:none; padding:0; font:inherit; cursor:pointer;';
+        card.innerHTML = `<div class="plan-header"><h3>📁 ${escapeHtml(option.textContent)}</h3></div>`;
+        card.onclick = () => {
+            document.getElementById('areaFilter').value = option.value;
+            filterByArea();
+        };
+        container.appendChild(card);
+    });
+}
+
+function getLoadMoreButton() {
+    let button = document.getElementById('loadMoreBtn');
+    if (!button) {
+        button = document.createElement('button');
+        button.type = 'button';
+        button.id = 'loadMoreBtn';
+        button.className = 'btn';
+        button.textContent = 'عرض المزيد';
+        button.style.cssText = 'display:none; margin:20px auto;';
+        button.onclick = () => loadNextPlans(document.getElementById('areaFilter').value, loadRequest);
+        document.getElementById('plansContainer').after(button);
+    }
+    return button;
+}
+
+async function loadNextPlans(area, request) {
+    const container = document.getElementById('plansContainer');
+    const loading = document.getElementById('loading');
+    const button = getLoadMoreButton();
+    button.disabled = true;
+    loading.textContent = 'جاري التحميل...';
+    loading.style.display = 'block';
+
     try {
-        let endpoint = 'course_plans?order=created_at.desc';
-        
-        if (filterArea) {
-            endpoint = `course_plans?area=eq.${encodeURIComponent(filterArea)}&order=created_at.desc`;
-        }
-        
-        const data = await supabaseRequest(endpoint);
-        
-        const container = document.getElementById('plansContainer');
-        const emptyState = document.getElementById('emptyState');
-        const loading = document.getElementById('loading');
+        // أعمدة البطاقة فقط، ومذكرة إضافية واحدة لمعرفة إن بقي المزيد
+        const data = await supabaseRequest(
+            `course_plans?select=id,lesson_name,plan_type,class_type,area,unit,created_at&area=eq.${encodeURIComponent(area)}` +
+            `&order=created_at.desc,id.desc&limit=${PAGE_SIZE + 1}&offset=${loadedCount}`);
+        if (request !== loadRequest) return;
 
+        const plans = (data || []).slice(0, PAGE_SIZE);
+        plans.forEach(plan => container.appendChild(createPlanCard(plan)));
+        loadedCount += plans.length;
         loading.style.display = 'none';
+        button.style.display = data && data.length > PAGE_SIZE ? 'block' : 'none';
 
-        if (data && data.length > 0) {
-            container.style.display = 'grid';
-            emptyState.style.display = 'none';
-            
-            container.innerHTML = data.map(plan => `
-                <div class="plan-card" onclick='showDetailModal(${JSON.stringify(plan).replace(/'/g, "&apos;")})'>
-                    <div class="plan-header ${plan.plan_type === 'تطبيقية' ? 'practical' : ''}">
-                        <h3>${plan.lesson_name}</h3>
-                        <div class="plan-badges">
-                            <span class="badge">${plan.plan_type}</span>
-                            <span class="badge">${plan.class_type}</span>
-                        </div>
-                    </div>
-                    <div class="plan-body">
-                        <div class="plan-info">
-                            <p><strong>المجال:</strong> ${plan.area}</p>
-                            <p><strong>الوحدة:</strong> ${plan.unit}</p>
-                            <p style="font-size: 0.8em; color: #999; margin-top: 10px;">
-                                ${new Date(plan.created_at).toLocaleDateString('en-GB')}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        } else {
+        if (loadedCount === 0) {
             container.style.display = 'none';
-            emptyState.style.display = 'block';
-            if (filterArea) {
-                document.querySelector('#emptyState h2').textContent = 'لا توجد مذكرات في هذا المجال';
-                document.querySelector('#emptyState p').textContent = 'جرب تصفية مجال آخر أو أنشئ مذكرة جديدة';
-            } else {
-                document.querySelector('#emptyState h2').textContent = 'لا توجد مذكرات بعد';
-                document.querySelector('#emptyState p').textContent = 'ابدأ بإنشاء مذكرتك الأولى!';
-            }
+            document.getElementById('emptyState').style.display = 'block';
+            document.querySelector('#emptyState h2').textContent = 'لا توجد مذكرات في هذا المجال';
+            document.querySelector('#emptyState p').textContent = 'جرب تصفية مجال آخر أو أنشئ مذكرة جديدة';
         }
     } catch (error) {
+        if (request !== loadRequest) return;
         console.error('Error loading plans:', error);
-        document.getElementById('loading').textContent = 'حدث خطأ في التحميل';
+        loading.textContent = 'حدث خطأ في التحميل';
+    } finally {
+        button.disabled = false;
     }
 }
 
-window.onclick = function(event) {
-    const createModal = document.getElementById('createModal');
-    const detailModal = document.getElementById('detailModal');
-    const printInfoModal = document.getElementById('printInfoModal');
-    
-    if (event.target === createModal) {
-        closeCreateModal();
+function createPlanCard(plan) {
+    const card = document.createElement('div');
+    card.className = 'plan-card';
+    card.onclick = () => openPlan(plan.id);
+    card.innerHTML = `
+        <div class="plan-header ${plan.plan_type === 'تطبيقية' ? 'practical' : ''}">
+            <h3>${escapeHtml(plan.lesson_name)}</h3>
+            <div class="plan-badges">
+                <span class="badge">${escapeHtml(plan.plan_type)}</span>
+                <span class="badge">${escapeHtml(plan.class_type)}</span>
+            </div>
+        </div>
+        <div class="plan-body">
+            <div class="plan-info">
+                <p><strong>المجال:</strong> ${escapeHtml(plan.area)}</p>
+                <p><strong>الوحدة:</strong> ${escapeHtml(plan.unit)}</p>
+                <p style="font-size: 0.8em; color: #999; margin-top: 10px;">${new Date(plan.created_at).toLocaleDateString('en-GB')}</p>
+            </div>
+        </div>`;
+    return card;
+}
+
+// المحتوى الكامل للمذكرة يُحمّل عند فتحها فقط
+async function openPlan(id) {
+    try {
+        const data = await supabaseRequest(`course_plans?id=eq.${encodeURIComponent(id)}`);
+        if (!data || !data[0]) return showToast('لم يتم العثور على المذكرة');
+        showDetailModal(data[0]);
+    } catch (error) {
+        console.error('Error opening plan:', error);
+        showToast('حدث خطأ في التحميل');
     }
-    if (event.target === detailModal) {
-        closeDetailModal();
-    }
-    if (event.target === printInfoModal) {
-        closePrintInfoModal();
-    }
-};
+}
 
 function filterByArea() {
     const selectedArea = document.getElementById('areaFilter').value;
@@ -723,7 +720,7 @@ async function generateLessonPlanWithAI() {
         return;
     }
     
-    const promptText = customPromptText || buildPromptText(area, unit, curriculumData);
+    const promptText = (customPromptKey === promptKey() && customPromptText) || buildPromptText(area, unit, curriculumData);
     await executeAIGeneration(promptText);
 }
 
