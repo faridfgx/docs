@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Redirecting to the forum...</title>
-  <meta http-equiv="refresh" content="3; url=https://naturals-confidential-radiation-intermediate.trycloudflare.com">
+  <!-- No static meta-refresh anymore: the URL now comes from Supabase at load time -->
   <style>
     :root {
       --bg: #f5f6f8;
@@ -92,26 +92,67 @@
       font-weight: 600;
     }
   </style>
-  <script>
-    window.location.replace("https://naturals-confidential-radiation-intermediate.trycloudflare.com");
-  </script>
 </head>
 <body>
   <div class="card">
-    <div class="spinner"></div>
-    <h1>Taking you to the forum</h1>
+    <div class="spinner" id="spinner"></div>
+    <h1 id="heading">Looking up the forum's current address</h1>
     <p>
-      This page is just a redirect. It points your browser to a temporary
-      public tunnel URL (created with <strong>Cloudflare Tunnel</strong>) that
-      forwards traffic to a forum running on a local or private server.
-      Instead of giving out a changing local address, this link acts as a
-      stable door to it.
+      This page doesn't hardcode the forum's address. Instead, it looks up
+      the current link from a small database (Supabase) and forwards you
+      there. The forum runs behind a <strong>Cloudflare Tunnel</strong>,
+      whose temporary address can change whenever it restarts — storing the
+      live address separately means this page keeps working without needing
+      to be re-uploaded every time that happens.
     </p>
-    <a class="url" href="https://naturals-confidential-radiation-intermediate.trycloudflare.com">
-      https://naturals-confidential-radiation-intermediate.trycloudflare.com
-    </a>
-    <p>You should be redirected automatically in a moment.</p>
-    <a class="btn" href="https://naturals-confidential-radiation-intermediate.trycloudflare.com">Go now</a>
+    <a class="url" id="urlDisplay" href="#">Fetching latest link…</a>
+    <p id="status">Please wait a moment.</p>
+    <a class="btn" id="goBtn" href="#" style="display:none;">Go now</a>
   </div>
+
+  <script src="config.js"></script>
+  <script>
+    // SUPABASE_URL and SUPABASE_ANON_KEY come from config.js, loaded above.
+
+    const headingEl = document.getElementById("heading");
+    const statusEl = document.getElementById("status");
+    const urlDisplayEl = document.getElementById("urlDisplay");
+    const goBtnEl = document.getElementById("goBtn");
+    const spinnerEl = document.getElementById("spinner");
+
+    async function fetchForumUrl() {
+      const endpoint = `${SUPABASE_URL}/rest/v1/forum_link?id=eq.1&select=url`;
+      const response = await fetch(endpoint, {
+        headers: {
+          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
+        }
+      });
+      if (!response.ok) {
+        throw new Error(`Supabase request failed: ${response.status}`);
+      }
+      const rows = await response.json();
+      if (!rows.length || !rows[0].url) {
+        throw new Error("No forum URL found in the database.");
+      }
+      return rows[0].url;
+    }
+
+    fetchForumUrl()
+      .then((url) => {
+        urlDisplayEl.href = url;
+        urlDisplayEl.textContent = url;
+        goBtnEl.href = url;
+        goBtnEl.style.display = "inline-block";
+        headingEl.textContent = "Taking you to the forum";
+        statusEl.textContent = "You should be redirected automatically in a moment.";
+        setTimeout(() => window.location.replace(url), 1200);
+      })
+      .catch((err) => {
+        spinnerEl.style.display = "none";
+        headingEl.textContent = "Couldn't reach the forum link";
+        statusEl.textContent = "Something went wrong looking up the current address: " + err.message;
+      });
+  </script>
 </body>
 </html>
